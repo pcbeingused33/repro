@@ -1,0 +1,28 @@
+{
+  "588689": {
+    "pdb": "3EVG",
+    "ref_name": "SAH",
+    "ref_smiles": "N[C@@H](CCSC[C@H]1O[C@H]([C@H](O)[C@@H]1O)n2cnc3c(N)ncnc23)C(O)=O",
+    "n_sub": 100,
+    "pub_aucs_on_sub100": {
+      "score_boltz2": 0.8984,
+      "score_boltzina": 0.7956,
+      "score_boltzina_recycle1": 0.744,
+      "score_vina": 0.5812,
+      "neg_docking_score_boltzina": 0.5354
+    }
+  },
+  "434954-2097": {
+    "pdb": "1J1B",
+    "ref_name": "ANP",
+    "ref_smiles": "Nc1ncnc2n(cnc12)[C@@H]3O[C@H](CO[P](O)(=O)O[P](O)(=O)N[P](O)(O)=O)[C@@H](O)[C@H]3O",
+    "n_sub": 100,
+    "pub_aucs_on_sub100": {
+      "score_boltz2": 0.8648,
+      "score_boltzina": 0.8944,
+      "score_boltzina_recycle1": 0.834,
+      "score_vina": 0.4408,
+      "neg_docking_score_boltzina": 0.4302
+    }
+  }
+}

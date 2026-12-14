@@ -1,0 +1,23 @@
+[
+  {
+    "dataset": "AML",
+    "mode": "tuned",
+    "device": "cpu",
+    "encode_mode": "sorted",
+    "n_syn": 128,
+    "tstr_acc_mean": 85.54285714285714,
+    "tstr_acc_std": 6.814523638986357,
+    "tstr_auc_mean": 90.68444444444445,
+    "tstr_auc_std": 9.331199756134732,
+    "trtr_acc_mean": 98.03809523809524,
+    "trtr_acc_std": 3.148105286267286,
+    "trtr_auc_mean": 99.56444444444445,
+    "trtr_auc_std": 0.8720176688661858,
+    "nan_frac_mean": 9.876034506943469e-05,
+    "elapsed_sec": 2487.79,
+    "rss_gib": 0.456,
+    "pub_acc": 95.56,
+    "pub_acc_std": 8.31,
+    "delta_acc": -10.0171
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "COL",
+    "mode": "gobs",
+    "device": "cpu",
+    "encode_mode": "sorted",
+    "n_syn": 64,
+    "tstr_acc_mean": 83.56410256410257,
+    "tstr_acc_std": 10.080021706665002,
+    "tstr_auc_mean": 88.525,
+    "tstr_auc_std": 9.717702917871076,
+    "trtr_acc_mean": 86.12820512820514,
+    "trtr_acc_std": 8.563641934487745,
+    "trtr_auc_mean": 87.44999999999999,
+    "trtr_auc_std": 10.562196741208716,
+    "nan_frac_mean": 0.00010312499999999999,
+    "elapsed_sec": 1422.12,
+    "rss_gib": 0.425,
+    "pub_acc": 82.87,
+    "pub_acc_std": 9.94,
+    "delta_acc": 0.6941,
+    "pub_auc": 88.78,
+    "pub_auc_std": 9.61,
+    "delta_auc": -0.255
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "n_lig": 8,
+  "n_ok_boltzina": 8,
+  "msa_reused": "/content/boltzina_repro/results/588689/boltz_base/boltz_results_3evg/msa/3evg_0.csv",
+  "boltz2_returncode": 0,
+  "boltz2_total_s": 518.46,
+  "boltz2_per_lig_s": 64.81,
+  "boltzina_c5_total_s": 166.82,
+  "boltzina_c5_per_lig_s": 20.85,
+  "boltzina_c5_score_only_per_lig_s": 10.24,
+  "boltzina_c1_score_only_per_lig_s": 6.98,
+  "vina_est_per_lig_s": 10.61,
+  "boltzina_c1_total_est_per_lig_s": 17.59,
+  "speedup_c5_total": 3.11,
+  "speedup_c1_total_est": 3.69,
+  "speedup_c5_score_only": 6.33,
+  "speedup_c1_score_only": 9.29
+}

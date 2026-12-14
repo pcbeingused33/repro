@@ -1,0 +1,23 @@
+[
+  {
+    "dataset": "ARC",
+    "mode": "tuned",
+    "device": "cpu",
+    "encode_mode": "sorted",
+    "n_syn": 200,
+    "tstr_acc_mean": 65.3,
+    "tstr_acc_std": 5.929586832149435,
+    "tstr_auc_mean": 73.45377044098272,
+    "tstr_auc_std": 7.374692756700001,
+    "trtr_acc_mean": 86.7,
+    "trtr_acc_std": 6.193545026880811,
+    "trtr_auc_mean": 91.9119067917022,
+    "trtr_auc_std": 4.6761902283371,
+    "nan_frac_mean": 9.884000000000001e-05,
+    "elapsed_sec": 1105.6,
+    "rss_gib": 0.517,
+    "pub_acc": 85.3,
+    "pub_acc_std": 6.05,
+    "delta_acc": -20.0
+  }
+]

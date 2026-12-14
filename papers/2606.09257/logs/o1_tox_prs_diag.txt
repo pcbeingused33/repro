@@ -1,0 +1,14 @@
+# Sensitivity diagnostics (5-fold CV, 1 repeat, random_state=0) for TOX and PRS
+# From task-232 (varying n_syn and use_ema with Table A16.2 hyperparameters):
+TOX [inner+ema ] (5 folds, n_syn=64 ): Acc=73.68±6.45 | AUC=90.83±4.41
+TOX [200+ema   ] (5 folds, n_syn=200): Acc=71.38±5.16 | AUC=90.17±4.34
+TOX [200+noema ] (5 folds, n_syn=200): Acc=71.95±5.94 | AUC=89.93±4.05
+PRS [inner+ema ] (5 folds, n_syn=256): Acc=74.57±12.89 | AUC=80.24±11.75
+PRS [200+ema   ] (5 folds, n_syn=200): Acc=73.57±11.92 | AUC=82.27±10.88
+PRS [200+noema ] (5 folds, n_syn=200): Acc=76.57±9.36 | AUC=82.98±8.88
+
+# From task-265 (default-like diffusion 2000 epochs & FlowPrior, n_syn=200):
+TOX [M=32,diff,2000ep,lr1e-3 ]: Acc=69.61±6.98 | AUC=89.32±3.84
+TOX [M=16,flow,300ep,lr3e-3  ]: Acc=67.85±6.36 | AUC=88.62±3.88
+PRS [M=32,diff,2000ep,lr1e-3 ]: Acc=71.62±13.04 | AUC=78.22±11.23
+PRS [M=16,flow,300ep,lr3e-3  ]: Acc=73.57±12.77 | AUC=82.18±11.61

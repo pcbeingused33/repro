@@ -1,0 +1,32 @@
+[
+  {
+    "dataset": "ARC",
+    "tag": "seed123_n200",
+    "folds": 5,
+    "n_syn": 200,
+    "acc_mean": 65.0,
+    "acc_std": 4.47,
+    "auc_mean": 71.08,
+    "auc_std": 6.32
+  },
+  {
+    "dataset": "SMK",
+    "tag": "n200",
+    "folds": 5,
+    "n_syn": 200,
+    "acc_mean": 64.79,
+    "acc_std": 7.36,
+    "auc_mean": 70.18,
+    "auc_std": 9.8
+  },
+  {
+    "dataset": "AML",
+    "tag": "n200",
+    "folds": 5,
+    "n_syn": 200,
+    "acc_mean": 83.43,
+    "acc_std": 5.31,
+    "auc_mean": 91.2,
+    "auc_std": 5.84
+  }
+]

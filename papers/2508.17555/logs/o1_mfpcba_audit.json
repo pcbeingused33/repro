@@ -1,0 +1,244 @@
+{
+  "per_assay": {
+    "1053173-743445": {
+      "n": 49995,
+      "actives": 144,
+      "auc": {
+        "score_boltz2": 0.8418171567939126,
+        "score_boltzina": 0.771786521054966,
+        "score_boltzina_recycle1": 0.7651928441199218,
+        "score_boltzina_mask": 0.7696240351803931,
+        "score_gnina": 0.54722238938704,
+        "score_vina": 0.44015457730704166
+      },
+      "ap": {
+        "score_boltz2": 0.02188448711279722,
+        "score_boltzina": 0.010932349254868787,
+        "score_boltzina_recycle1": 0.010577137091565776,
+        "score_boltzina_mask": 0.010196988712130635,
+        "score_gnina": 0.003558640937146175,
+        "score_vina": 0.002560467807787197
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 0,
+        "score_vina": 0
+      }
+    },
+    "434954-2097": {
+      "n": 49915,
+      "actives": 522,
+      "auc": {
+        "score_boltz2": 0.8880367042873666,
+        "score_boltzina": 0.8818731236289008,
+        "score_boltzina_recycle1": 0.8429555687269505,
+        "score_boltzina_mask": 0.8388874073008779,
+        "score_gnina": 0.6696599010842199,
+        "score_vina": 0.44862564483015377
+      },
+      "ap": {
+        "score_boltz2": 0.19785743777521764,
+        "score_boltzina": 0.1565823304636213,
+        "score_boltzina_recycle1": 0.13425414567294605,
+        "score_boltzina_mask": 0.11053829704083952,
+        "score_gnina": 0.03328975917741529,
+        "score_vina": 0.008742736418219708
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 0,
+        "score_vina": 0
+      }
+    },
+    "463203-2650": {
+      "n": 49882,
+      "actives": 612,
+      "auc": {
+        "score_boltz2": 0.835624894704516,
+        "score_boltzina": 0.8173849974331117,
+        "score_boltzina_recycle1": 0.7849558787049087,
+        "score_boltzina_mask": 0.7861816507944088,
+        "score_gnina": 0.6814983066496336,
+        "score_vina": 0.4870074990282968
+      },
+      "ap": {
+        "score_boltz2": 0.11289790600916749,
+        "score_boltzina": 0.09145983857115297,
+        "score_boltzina_recycle1": 0.07320445807977412,
+        "score_boltzina_mask": 0.06731056500820921,
+        "score_gnina": 0.02606526813390285,
+        "score_vina": 0.01160442747445288
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 0,
+        "score_vina": 0
+      }
+    },
+    "493248-485317": {
+      "n": 49980,
+      "actives": 976,
+      "auc": {
+        "score_boltz2": 0.6410741102098055,
+        "score_boltzina": 0.5880929362909151,
+        "score_boltzina_recycle1": 0.5813945453265107,
+        "score_boltzina_mask": 0.5774626878903161,
+        "score_gnina": 0.512493208985282,
+        "score_vina": 0.48222081820687773
+      },
+      "ap": {
+        "score_boltz2": 0.03720873273729464,
+        "score_boltzina": 0.0296435868047943,
+        "score_boltzina_recycle1": 0.030987144987414467,
+        "score_boltzina_mask": 0.027315655253173317,
+        "score_gnina": 0.020480546759691052,
+        "score_vina": 0.017940383178748166
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 0,
+        "score_vina": 0
+      }
+    },
+    "504329": {
+      "n": 49982,
+      "actives": 466,
+      "auc": {
+        "score_boltz2": 0.8389059529724124,
+        "score_boltzina": 0.7700717191339203,
+        "score_boltzina_recycle1": 0.7516589340177727,
+        "score_boltzina_mask": 0.7487033497127733,
+        "score_gnina": 0.4552627862972691,
+        "score_vina": 0.44292305628512524
+      },
+      "ap": {
+        "score_boltz2": 0.05347419114488849,
+        "score_boltzina": 0.031168220694504624,
+        "score_boltzina_recycle1": 0.02696615731469956,
+        "score_boltzina_mask": 0.02712718235738483,
+        "score_gnina": 0.008307256123981954,
+        "score_vina": 0.008302108587320473
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 37656,
+        "score_vina": 37656
+      }
+    },
+    "540297-493091": {
+      "n": 49985,
+      "actives": 782,
+      "auc": {
+        "score_boltz2": 0.7802553651496413,
+        "score_boltzina": 0.7381906203814637,
+        "score_boltzina_recycle1": 0.6913994494232958,
+        "score_boltzina_mask": 0.6854951949419007,
+        "score_gnina": 0.4826659198259645,
+        "score_vina": 0.5673294721960116
+      },
+      "ap": {
+        "score_boltz2": 0.06725772235151088,
+        "score_boltzina": 0.04758707696149928,
+        "score_boltzina_recycle1": 0.041116884586420904,
+        "score_boltzina_mask": 0.03898672961949089,
+        "score_gnina": 0.01581603047216133,
+        "score_vina": 0.022395164214719758
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 0,
+        "score_vina": 0
+      }
+    },
+    "588689": {
+      "n": 49985,
+      "actives": 486,
+      "auc": {
+        "score_boltz2": 0.9231342496256939,
+        "score_boltzina": 0.8445246472535464,
+        "score_boltzina_recycle1": 0.8192525733362698,
+        "score_boltzina_mask": 0.811887021536038,
+        "score_gnina": 0.6150581510408669,
+        "score_vina": 0.6092467789595084
+      },
+      "ap": {
+        "score_boltz2": 0.16613908192860868,
+        "score_boltzina": 0.0737612173102264,
+        "score_boltzina_recycle1": 0.0593825238038016,
+        "score_boltzina_mask": 0.056287759449458505,
+        "score_gnina": 0.02044561748108059,
+        "score_vina": 0.018210596654597674
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 27859,
+        "score_vina": 27859
+      }
+    },
+    "624273-588549": {
+      "n": 49987,
+      "actives": 159,
+      "auc": {
+        "score_boltz2": 0.6899413226783153,
+        "score_boltzina": 0.7087609679183182,
+        "score_boltzina_recycle1": 0.69422858658944,
+        "score_boltzina_mask": 0.7093961087777174,
+        "score_gnina": 0.5536504695649891,
+        "score_vina": 0.6923568648477808
+      },
+      "ap": {
+        "score_boltz2": 0.015662624425316005,
+        "score_boltzina": 0.010814148070905012,
+        "score_boltzina_recycle1": 0.00705601540660483,
+        "score_boltzina_mask": 0.007792421902468801,
+        "score_gnina": 0.00384003660169539,
+        "score_vina": 0.009063421282882761
+      },
+      "missing": {
+        "score_boltz2": 0,
+        "score_boltzina": 0,
+        "score_boltzina_recycle1": 0,
+        "score_boltzina_mask": 0,
+        "score_gnina": 0,
+        "score_vina": 0
+      }
+    }
+  },
+  "mean_ap": {
+    "score_boltz2": 0.08404777293560013,
+    "score_boltzina": 0.05649359601644659,
+    "score_boltzina_recycle1": 0.04794305836790341,
+    "score_boltzina_mask": 0.043194449917894465,
+    "score_gnina": 0.016475394460884328,
+    "score_vina": 0.012352413202341078
+  },
+  "mean_auc": {
+    "score_boltz2": 0.804848719552708,
+    "score_boltzina": 0.7650856916368928,
+    "score_boltzina_recycle1": 0.7413797975306338,
+    "score_boltzina_mask": 0.7409546820168031,
+    "score_gnina": 0.5646888916044082,
+    "score_vina": 0.5212330889575995
+  }
+}

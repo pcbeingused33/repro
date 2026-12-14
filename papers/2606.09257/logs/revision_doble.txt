@@ -1,0 +1,39 @@
+=== TOX X=(171, 5748) clases=[45, 45, 39, 42] n_syn=64
+  fold 01 (   16s) TSTR acc=0.743 auc=0.914 oracle=nan realsc=0.743 | TRTR acc=0.971 auc=0.994
+  fold 02 (   24s) TSTR acc=0.618 auc=0.827 oracle=nan realsc=0.618 | TRTR acc=0.912 auc=0.992
+  fold 03 (   32s) TSTR acc=0.765 auc=0.946 oracle=nan realsc=0.824 | TRTR acc=0.941 auc=0.996
+  fold 04 (   40s) TSTR acc=0.706 auc=0.907 oracle=nan realsc=0.706 | TRTR acc=0.912 auc=0.999
+  fold 05 (   48s) TSTR acc=0.735 auc=0.938 oracle=nan realsc=0.824 | TRTR acc=0.971 auc=1.000
+  fold 06 (   56s) TSTR acc=0.743 auc=0.913 oracle=nan realsc=0.743 | TRTR acc=1.000 auc=1.000
+  fold 07 (   65s) TSTR acc=0.676 auc=0.920 oracle=nan realsc=0.676 | TRTR acc=1.000 auc=1.000
+  fold 08 (   73s) TSTR acc=0.735 auc=0.938 oracle=nan realsc=0.706 | TRTR acc=0.971 auc=0.990
+  fold 09 (   81s) TSTR acc=0.647 auc=0.888 oracle=nan realsc=0.676 | TRTR acc=0.971 auc=1.000
+  fold 10 (   89s) TSTR acc=0.824 auc=0.956 oracle=nan realsc=0.824 | TRTR acc=0.971 auc=0.993
+  fold 11 (   97s) TSTR acc=0.714 auc=0.892 oracle=nan realsc=0.743 | TRTR acc=0.943 auc=1.000
+  fold 12 (  106s) TSTR acc=0.794 auc=0.896 oracle=nan realsc=0.765 | TRTR acc=0.941 auc=0.999
+  fold 13 (  114s) TSTR acc=0.647 auc=0.886 oracle=nan realsc=0.647 | TRTR acc=0.912 auc=0.997
+  fold 14 (  122s) TSTR acc=0.618 auc=0.889 oracle=nan realsc=0.618 | TRTR acc=0.941 auc=0.996
+  fold 15 (  133s) TSTR acc=0.647 auc=0.904 oracle=nan realsc=0.647 | TRTR acc=0.971 auc=1.000
+  fold 16 (  144s) TSTR acc=0.686 auc=0.913 oracle=nan realsc=0.714 | TRTR acc=0.943 auc=0.999
+  fold 17 (  152s) TSTR acc=0.618 auc=0.884 oracle=nan realsc=0.647 | TRTR acc=0.941 auc=0.999
+  fold 18 (  160s) TSTR acc=0.647 auc=0.879 oracle=nan realsc=0.647 | TRTR acc=0.853 auc=0.988
+  fold 19 (  168s) TSTR acc=0.735 auc=0.915 oracle=nan realsc=0.765 | TRTR acc=0.971 auc=1.000
+  fold 20 (  176s) TSTR acc=0.735 auc=0.950 oracle=nan realsc=0.706 | TRTR acc=0.941 auc=0.999
+  fold 21 (  184s) TSTR acc=0.771 auc=0.914 oracle=nan realsc=0.771 | TRTR acc=0.886 auc=0.996
+  fold 22 (  191s) TSTR acc=0.676 auc=0.852 oracle=nan realsc=0.676 | TRTR acc=0.971 auc=0.998
+  fold 23 (  199s) TSTR acc=0.735 auc=0.928 oracle=nan realsc=0.676 | TRTR acc=0.941 auc=0.991
+  fold 24 (  207s) TSTR acc=0.706 auc=0.921 oracle=nan realsc=0.676 | TRTR acc=1.000 auc=1.000
+  fold 25 (  214s) TSTR acc=0.647 auc=0.861 oracle=nan realsc=0.588 | TRTR acc=0.824 auc=0.951
+--> TOX (25 folds): tstr_auc=90.53±3.03 | tstr_acc=70.28±5.62 | tstr_bacc=70.56±5.66 | trtr_auc=99.50±0.96 | trtr_acc=94.38±4.22 | trtr_bacc=94.57±4.06 | tstr_acc_realscaler=70.50±6.46
+=== ARC X=(200, 10000) clases=[112, 88] n_syn=200
+  fold 01 (   17s) TSTR acc=0.600 auc=0.614 oracle=0.675 realsc=0.575 | TRTR acc=0.875 auc=0.886
+  fold 02 (   35s) TSTR acc=0.700 auc=0.732 oracle=0.700 realsc=0.700 | TRTR acc=0.900 auc=0.917
+  fold 03 (   52s) TSTR acc=0.650 auc=0.758 oracle=0.725 realsc=0.625 | TRTR acc=0.725 auc=0.836
+  fold 04 (   71s) TSTR acc=0.725 auc=0.780 oracle=0.775 realsc=0.700 | TRTR acc=0.875 auc=0.934
+  fold 05 (   91s) TSTR acc=0.600 auc=0.719 oracle=0.725 realsc=0.600 | TRTR acc=0.925 auc=0.990
+  fold 06 (  110s) TSTR acc=0.700 auc=0.788 oracle=0.775 realsc=0.700 | TRTR acc=0.875 auc=0.934
+  fold 07 (  129s) TSTR acc=0.675 auc=0.801 oracle=0.750 realsc=0.675 | TRTR acc=0.925 auc=0.937
+  fold 08 (  148s) TSTR acc=0.700 auc=0.859 oracle=0.825 realsc=0.700 | TRTR acc=0.900 auc=0.962
+  fold 09 (  166s) TSTR acc=0.675 auc=0.665 oracle=0.675 realsc=0.650 | TRTR acc=0.800 auc=0.862
+  fold 10 (  182s) TSTR acc=0.550 auc=0.634 oracle=0.675 realsc=0.550 | TRTR acc=0.825 auc=0.934
+--> ARC (10 folds): tstr_auc=73.48±7.41 | tstr_oracle_acc=73.00±4.85 | tstr_acc=65.75±5.37 | tstr_bacc=66.59±5.13 | trtr_auc=91.91±4.37 | trtr_oracle_acc=89.25±4.48 | trtr_acc=86.25±5.94 | trtr_bacc=86.28±5.88 | tstr_acc_realscaler=64.75±5.41
