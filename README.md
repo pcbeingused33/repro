@@ -24,3 +24,6 @@ Each `papers/<arxiv-id>/` directory contains:
 - `logs/` — structured JSON/CSV/TXT metrics produced by our runs
 
 *(Upstream repositories and PDFs are not redistributed here; each report links directly to the exact arXiv paper and upstream commit hash.)*
+
+## License
+Scripts are MIT; reports, objectives and logs are CC BY 4.0. Third-party material (papers, upstream code, dataset excerpts) keeps its original terms. See [LICENSE](LICENSE).
