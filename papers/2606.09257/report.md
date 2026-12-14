@@ -1,0 +1,88 @@
+# BSTabDiff: Block-Subunit Diffusion Priors for High-Dimensional Tabular Data Generation (arXiv:2606.09257)
+
+**Paper**: [arXiv:2606.09257](https://arxiv.org/abs/2606.09257) *(NeurIPS 2026 Main Conference)* · **Upstream Repo**: [zadid6pretam/BSTabDiff@8bfe78b](https://github.com/zadid6pretam/BSTabDiff/tree/8bfe78b1515aa54cbead0362798f3a42a4b8c4d3) · **Date**: 2026-12-13 (double-reviewed 2026-12-14) · **Verdict**: **R2** *(downgraded from provisional R4 after independent double review by Claude: measured numbers are confirmed, but author TSTR notebooks and preprocessed CSVs are missing for the 5 discrepant datasets — see "Independent Double Review")*
+
+## What the Paper Claims
+BSTabDiff proposes a tabular generative model for high-dimensional low-sample-size (HDLSS, $n \ll m$) regimes that partitions $m$ features into $M \ll m$ latent blocks, learns a deep prior (diffusion or normalizing flow) in $\mathbb{R}^M$, and decodes back to $\mathbb{R}^m$ via per-feature linear emissions and class-conditional empirical marginals; optionally, it learns a feature ordering via `GO-BS` / `GO-BS-FC`. Concrete claims tested (see [`objectives.md`](objectives.md)):
+- **O1 — Table 2 (p. 8) & §4 "Performance Comparison" (p. 9)**: under strict TSTR evaluation with Logistic Regression (5×5 repeated stratified CV) across 8 HDLSS datasets (`COL`, `LNG`, `GLI`, `SMK`, `AML`, `PRS`, `ARC`, `TOX`), `BSTabDiff¶` (Optuna-tuned configuration without permutation; hyperparameters in Table A16.2, p. 56) achieves a mean accuracy of **86.33%** and outperforms all 10 baselines (including SMOTE 81.80% and TabDiff 81.89%) on all 8 datasets (`W/T/L = 8/0/0`, Table A15.1, p. 55).
+- **O2 — Table 2 (p. 8)**: `BSTabDiff§` (default configuration, 10,000 diffusion epochs, `M` from Table A16.1, p. 56) achieves comparable or higher accuracy (`COL` 83.26%, `LNG` 95.96%, `GLI` 82.35%, etc.).
+- **O3 — Table A3.1 (p. 30)**: `BSTabDiff` with `GO-BS` / `GO-BS-FC` ordering (hyperparameters in Table A16.3, p. 56) maintains or slightly improves TSTR AUC (on `COL`: `GO-BS` 82.87% Acc / 88.78% AUC; `GO-BS-FC` 83.21% Acc / 89.35% AUC).
+
+## What We Ran (Commands, Hardware, Time, Versions)
+- **Hardware & isolation**: AMD Ryzen 5 7600 (8 vCPU on WSL2), **CPU-only** (2 threads, 6 GB memory limit, 0 Colab GPU units). All upstream code executed in an isolated sandbox without network access during experiments.
+- **Software environment** (matching the README *Tested Environment*): Python `3.12.16`, `torch==2.5.1+cpu`, `numpy==2.2.6`, `pandas==2.3.3`, `scikit-learn==1.7.2`, `scipy==1.15.3`, `kmeans-gpu==0.0.5`, `psutil==7.0.0`.
+- **Datasets** (verified with [`scripts/verify_datasets.py`](scripts/verify_datasets.py) → [`logs/verify_datasets.json`](logs/verify_datasets.json)): the 7 public ASU `scikit-feature` `.mat` datasets (`lung.mat`, `GLI_85.mat`, `SMK_CAN_187.mat`, `ALLAML.mat`, `Prostate_GE.mat`, `arcene.mat`, `TOX_171.mat`) plus the continuous LIBSVM `colon-cancer.bz2` dataset for `COL` (see *Paper vs. Code Differences*). All **8/8 datasets match to 0.00 pp** the deterministic `Real (TRTR)` baseline published in Table 2 and Table A3.1 (both mean and standard deviation, in both Accuracy and AUC), and match the feature scales reflected in `W1` and `Priv. mean` of Table A3.3.
+- **Main runs** (using the official API `from bstabdiff import BSTabDiff` with zero patches to upstream code, following the exact seeding protocol of `Smoke Tests/BSTabDiff_SmokeTest.ipynb`: `GLOBAL_SEED=42`, `CV_SEED=0`):
+  1. Deterministic TRTR verification (8 datasets): `python scripts/verify_datasets.py` → [`logs/verify_datasets.json`](logs/verify_datasets.json) (2m 23s).
+  2. **O1 (Table 2 tuned, 25/25 folds on all 8 datasets)**: `python scripts/run_bstabdiff.py --mode tuned` → [`logs/o1_tuned_col.json`](logs/o1_tuned_col.json) (5.3 min), [`logs/o1_tuned_batchA.json`](logs/o1_tuned_batchA.json) (`TOX` 4.0 min, `LNG` 6.7 min, `GLI` 9.1 min, `PRS` 10.7 min), [`logs/o1_tuned_batchB.json`](logs/o1_tuned_batchB.json) (`SMK` 13.1 min), [`logs/o1_tuned_arc.json`](logs/o1_tuned_arc.json) (`ARC` 18.4 min), [`logs/o1_tuned_aml.json`](logs/o1_tuned_aml.json) (`AML` 41.5 min).
+  3. **Sensitivity & seed rechecks (5 folds)** on the 5 datasets without notebooks: [`logs/o1_tox_prs_diag.txt`](logs/o1_tox_prs_diag.txt) (`TOX` and `PRS` with `n_syn=200`, `use_ema=False`, `M=32` 2,000 diffusion epochs, and `FlowPrior`) and [`logs/o1_r4_recheck.json`](logs/o1_r4_recheck.json) (`ARC` with alternative seed `123`, `SMK` and `AML` with `n_syn=200`).
+  4. **O3 (`GO-BS` on `COL`, 25/25 folds)**: `python scripts/run_bstabdiff.py --mode gobs --datasets COL` → [`logs/o3_gobs_col.json`](logs/o3_gobs_col.json) (23.7 min). `COL GO-BS-FC` and **O2** (`COL default`, 10,000 epochs: ~6.8 min/fold on CPU) were stopped upon exceeding the CPU time budget.
+
+## Results
+**Overall R2 (double-reviewed):** the 3 datasets with released TSTR notebooks reproduce cleanly (✔); the 5 datasets without released TSTR notebooks or preprocessed CSVs could not be executed under guaranteed identical conditions (—, missing author scripts), although our reconstruction yields substantially lower accuracy, confirmed independently by two models. Specifically: `COL`, `LNG`, and `GLI` all reproduce within `−0.20` to `−1.41 pp` (plus `COL + GO-BS` at `+0.69 pp`); on the 5 datasets lacking notebooks (`SMK`, `AML`, `PRS`, `TOX`, `ARC`), our reconstruction using the published package and Table A16.2 hyperparameters yields **TSTR Accuracy 5.21 to 20.00 pp lower** than Table 2 (8-dataset mean **77.30%** vs. published 86.33%, below SMOTE 81.80% and TabDiff 81.89%), while obtained AUCs closely track the `GO-BS` AUCs in Table A3.1 (indicative rather than an exact control), and Table A3.1 itself contains internally very implausible Acc/AUC pairs on `ARC`, `PRS`, and `TOX`.
+
+| Claim | Published (Acc / AUC %) | Obtained (Acc / AUC %) | Verdict |
+|---|---|---|---|
+| TRTR control (8/8 datasets, Tables 2 & A3.1) | 86.13 · 96.54 · 89.88 · 72.34 · 98.04 · 91.76 · 86.70 · 94.38 | Identical to `0.00 pp` (mean & std, Acc & AUC) on 8/8 | ✔ |
+| O1 · Table 2 `BSTabDiff¶` — `COL` *(notebook in repo)* | `83.21 ± 9.81` / A3.1 AUC `88.78` | `82.92 ± 11.24` (`−0.29 pp`) / AUC `88.10 ± 9.66` | ✔ |
+| O1 · Table 2 `BSTabDiff¶` — `LNG` *(notebook in repo)* | `94.48 ± 4.51` / A3.1 AUC `99.57` | `94.28 ± 4.16` (`−0.20 pp`) / AUC `99.49 ± 0.48` | ✔ |
+| O1 · Table 2 `BSTabDiff¶` — `GLI` *(notebook in repo)* | `84.94 ± 7.64` / A3.1 AUC `89.79` | `83.53 ± 7.98` (`−1.41 pp`) / AUC `89.98 ± 7.57` | ✔ |
+| O1 · Table 2 `BSTabDiff¶` — `SMK` *(no notebook)* | `69.39 ± 6.07` / A3.1 AUC `70.53 ± 7.85` | `64.18 ± 6.70` (`−5.21 pp`) / AUC `70.52 ± 7.62` | — *(reconstruction: does not match)* |
+| O1 · Table 2 `BSTabDiff¶` — `AML` *(no notebook)* | `95.56 ± 8.31` *(A3.1 GO-BS: `85.33 ± 7.82` / AUC `89.88`)* | `85.54 ± 6.81` (`−10.02 pp`) / AUC `90.68 ± 9.33` | — *(reconstruction: does not match)* |
+| O1 · Table 2 `BSTabDiff¶` — `PRS` *(no notebook)* | `88.40 ± 9.71` *(A3.1 GO-BS: `84.57` / AUC `81.57`)* | `72.22 ± 9.22` (`−16.18 pp`) / AUC `78.94 ± 8.24` *(n200: `82.27`)* | — *(reconstruction: does not match)* |
+| O1 · Table 2 `BSTabDiff¶` — `TOX` *(no notebook)* | `89.36 ± 7.14` *(A3.1 GO-BS: `89.35` / AUC `89.76`)* | `70.39 ± 6.47` (`−18.97 pp`) / AUC `90.44 ± 3.12` | — *(reconstruction: does not match)* |
+| O1 · Table 2 `BSTabDiff¶` — `ARC` *(no notebook)* | `85.30 ± 6.05` *(A3.1 GO-BS: `85.30 ± 5.97` / AUC `73.37 ± 7.46`)* | `65.30 ± 5.93` (`−20.00 pp` exact) / AUC `73.45 ± 7.37` | — *(reconstruction: does not match)* |
+| O1 · 8-dataset mean Table 2 (`BSTabDiff¶` > SMOTE `81.80`) | `86.33%` (beats SMOTE/TabDiff 8/8) | `77.30%` (`−9.03 pp`; beats SMOTE 3/8) | — *(depends on 5 missing notebooks)* |
+| O2 · Table 2 `BSTabDiff§` (default 10,000 epochs) | `COL` 83.26 · `LNG` 95.96 · `GLI` 82.35 | Not completed on CPU (`COL` Fold 1: ~6.8 min/fold, ≈2.8 h) | — |
+| O3 · Table A3.1 `COL` with `GO-BS` | `82.87 ± 9.94` / AUC `88.78 ± 9.61` | `83.56 ± 10.08` (`+0.69 pp`) / AUC `88.53 ± 9.72` (`−0.26 pp`) | ✔ |
+| O3 · Table A3.1 `COL` with `GO-BS-FC` | `83.21 ± 10.09` / AUC `89.35 ± 9.17` | Partial (timeout near fold 23/25 under high load; folds 1/5/10/15: 69–92%) | — |
+
+### Detailed Analysis of the 5 Datasets Without Released Notebooks (Table 2, p. 8 & Table A3.1, p. 30)
+1. **Close AUC agreement (Table A3.1 `GO-BS`) vs. large Accuracy gap on 5/8 datasets**: on `SMK`, `AML`, `PRS`, `TOX`, and `ARC`, our unordered Logistic Regression `TSTR AUC` closely matches the `TSTR AUC` reported in Table A3.1 (`SMK` 70.52 vs. 70.53; `AML` 90.68 vs. 89.88; `TOX` 90.44 vs. 89.76; `ARC` 73.45 vs. 73.37; `PRS` 78.94 / 82.27 vs. 81.57), while published `TSTR Acc` in Table 2 is systematically +5 to +20 pp higher. Because Table A3.1 reports the `GO-BS` configuration (the paper does not publish unordered AUCs for these datasets), this AUC alignment is an informative indication rather than an exact control.
+2. **`ARC` (`−20.00 pp` in our reconstruction and very implausible Acc/AUC pair in Table A3.1)**: on `ARC` (binary 112 vs. 88, 56%/44%), our reconstruction of `BSTabDiff¶` yields **`65.30 ± 5.93%` Acc** and **`73.45 ± 7.37%` AUC** (reconfirmed with seed `123`: `65.00 ± 4.47%` Acc / `71.08%` AUC; and in the independent double review: `65.75 ± 5.37%` Acc / `73.48 ± 7.41%` AUC). Table 2 publishes **`85.30 ± 6.05%`**, and Table A3.1 (`GO-BS`) publishes **`85.30 ± 5.97%` Acc** alongside **`73.37 ± 7.46%` AUC**. While the unconditional bound for a monotone ROC curve (`AUC ≥ TPR·TNR ≥ 66.6%`) is not strictly violated, pairing `85.30%` accuracy with `73.37%` AUC is **very implausible** (it would require within-group score ordering worse than random; across all our folds and TRTR baselines, AUC always exceeds balanced accuracy, and even choosing an oracle threshold directly on the test fold caps accuracy at `73.00%`).
+3. **Similar patterns in `PRS` and `TOX`, and comparison for `AML`**:
+   - On `PRS` (binary 50/52), Table A3.1 reports `84.57%` Acc with `81.57%` AUC (within the strict `AUC ≥ 69%` bound, but likewise **very implausible** under reasonable probability ordering), and Table 2 reports `88.40%`. Five tested variants (`n_syn=256/200`, `use_ema=False`, 2,000 epochs, `FlowPrior`) all remain in `71.6–76.6%` Acc and `78.2–83.0%` AUC ([`logs/o1_tox_prs_diag.txt`](logs/o1_tox_prs_diag.txt)).
+   - On `TOX` (4 nearly balanced classes), Table A3.1 reports `89.35%` Acc with `89.76%` macro-OVR AUC — equally atypical compared to `TRTR` (`94.38%` Acc / `99.50%` AUC) and our `TSTR` reconstruction (`70.39%` Acc / `90.44%` AUC). Five tested variants all remain in `67.9–73.7%` Acc and `88.6–90.8%` AUC.
+   - On `AML`, our unordered reconstruction (`85.54 ± 6.81%` Acc / `90.68%` AUC; with `n_syn=200`: `83.43%`) sits `−10.02 pp` below Table 2 (`95.56 ± 8.31%`) and close to Table A3.1 `GO-BS` (`85.33 ± 7.82%` Acc / `89.88%` AUC). Because Table 2 (unordered) and Table A3.1 (`GO-BS`) are different configurations, the difference between those two tables is not an internal inconsistency by itself.
+
+## Paper vs. Code Differences
+1. **Source of `COL` dataset (Table A23.1, p. 68)**: Table A23.1 cites `Li et al. (2018, 2025)` (ASU `scikit-feature`) for `COL`. However, ASU's `colon.mat` is discretized to `{-2, 0, 2}` and yields `TRTR = 83.92 ± 8.71%` ([`logs/verify_datasets.json`](logs/verify_datasets.json)), whereas the notebooks use continuous `coloncancer_encoded.csv`; LIBSVM's continuous `colon-cancer.bz2` reproduces `TRTR = 86.13 ± 8.56%` and `AUC = 87.45 ± 10.56%` exactly (and `SmokeTest` Fold 1 TSTR to the 4th decimal).
+2. **`n_syn` column in Table A16.2 (p. 56) vs. notebooks**: in `Experimental Notebooks/BSTabDiff_Colon_without_GOBS.ipynb` (and `BSTabDiff_Colon_GLI_with_GOBS.ipynb`, `BSTabDiff_Orlraws10P_no_permutation_GOBS.ipynb`), the `64–256` values in Table A16.2 correspond to `n_syn_inner` during Optuna search, while outer 5×5 CV fixes `N_SYN = 200`. Conversely, `Smoke Tests/BSTabDiff_SmokeTest.ipynb` (cells 13 & 15) uses `N_SYN = 64` in outer CV. We tested both (`n_syn_inner` and `n_syn=200`) on all discrepant datasets without changing the outcome.
+3. **Missing TSTR notebooks**: `Experimental Notebooks/` includes TSTR notebooks for `COL`, `LNG`, and `GLI` (plus Table 4 datasets), but **does not include** TSTR evaluation notebooks for `SMK`, `AML`, `PRS`, `ARC`, or `TOX` (they appear only in `BSTabDiff_CarbonTracking.ipynb` for energy measurements).
+4. **C2ST AUC < 0.5 in several notebooks/tables** *(collateral observation)*: in Table A11.1 (p. 50), `BSTabDiff_GLI_default_config.ipynb`, and Table A12.1 (p. 52), the paper presents `C2ST AUC = 0.10–0.16` as evidence of similarity (*"lower C2ST AUC indicates that real and synthetic data are harder to distinguish"*), whereas for a binary C2ST classifier chance level is `0.5` and an AUC of `0.10` indicates strong separability with inverted polarity.
+5. **Minor detail in `bstabdiff/bstabdiff_gobs.py` (lines 328 & 370–387)**: `_construct_graph` converts distances into affinities $W = 1/(1+D)$ (higher = closer, 0 = disconnected after `top_k`), while `_minimize_dispersion` iteratively picks `argmin` over `G` (minimum affinity). On `COL`, `GO-BS` still reproduces Table A3.1 (`+0.69 pp`).
+
+## Required Patches
+None. Upstream `src/` remained completely unmodified.
+
+## Limitations
+- **CPU execution vs. paper's GPU (NVIDIA A6000)**: executed on CPU because the local GPU was occupied. Without `GO-BS`, `bstabdiff_gobs.py` has no device-dependent branches (and `COL`, `LNG`, `GLI` match the paper's GPU results within `0.2–1.4 pp`); furthermore, GPU re-execution alone would not resolve the missing TSTR notebooks and preprocessed CSVs for the other 5 datasets.
+- **O2 (`BSTabDiff§`, 10,000 epochs) and `COL GO-BS-FC`** were not completed over all 25 folds due to CPU wall-clock time; `TOX` and `PRS` were verified at 2,000 diffusion epochs (`M=32`) and stayed around ~70–72% Acc.
+- We did not evaluate the 10 external baselines, TabPFN-2.5/TANDEM/CatBoost (Table 3), or the 9 Table 4 datasets (which do have consistent notebooks in the repo).
+
+## Independent Double Review (Claude, 2026-12-14) — Verdict: R2, not R4
+Independent audit of Gemini's provisional R4 using a separate script ([`scripts/revision_doble.py`](scripts/revision_doble.py), calling `fit_block_subunit_generator` directly as in the authors' notebooks and matching the exact `rng` consumption of `eval_5x5_tstr_foldwise_gen`, including C2ST draws) in a fresh sandboxed CPU environment with identical package versions; outputs in [`logs/revision_doble.txt`](logs/revision_doble.txt) and [`logs/revision_doble.json`](logs/revision_doble.json).
+
+**1. Gemini's numbers are independently confirmed.**
+
+| Dataset | Published Table 2 (Acc) / A3.1 GO-BS (AUC) | Gemini (Acc / AUC) | Claude (Acc / AUC) | TRTR Claude (pub.) |
+|---|---|---|---|---|
+| `TOX` (25 folds) | `89.36 ± 7.14` / `89.76 ± 3.39` | `70.39 ± 6.47` / `90.44 ± 3.12` | `70.28 ± 5.62` / `90.53 ± 3.03` | `94.38 ± 4.22` (`94.38 ± 4.22`) |
+| `ARC` (10 folds: 2 of 5 repeats) | `85.30 ± 6.05` / `73.37 ± 7.46` | `65.30 ± 5.93` / `73.45 ± 7.37` | `65.75 ± 5.37` / `73.48 ± 7.41` | `86.25` over 10 folds (25 folds: `86.70`) |
+
+- On `ARC`, even choosing the decision threshold **oracularly on the test fold** (upper bound over all thresholds) yields at most `73.00 ± 4.85%` mean accuracy (max single fold: 82.5%); the published 85.30% is unreachable with these predicted probabilities.
+- Fitting the scaler on real train instead of synthetic train (`TOX` 70.50%, `ARC` 64.75%) does not explain the gap either.
+
+**2. Audit of Gemini's reproduction: no error explaining the −5 to −20 pp gap.**
+- *Data, splits, hyperparameters, wrapper, evaluator*: all verified identical to the repo notebooks and Table A16.2. The only minor difference (not consuming C2ST `rng` draws from fold 2 onward) changes nothing (`±0.5 pp`).
+- *AUC comparison*: Table A3.1 reports `GO-BS` AUC (not unordered `BSTabDiff¶`), so AUC agreement is an indication rather than an exact control; likewise, `AML` Table 2 (95.56) vs. Table A3.1 (85.33) compare different configurations.
+
+**3. Table A3.1 internal Acc/AUC pairs (p. 30): "very implausible", not "mathematically impossible".**
+The concave-ROC bound (`AUC ≥ 83.3%`) does not hold for arbitrary empirical ROC curves; the unconditional monotone-ROC bound is `AUC ≥ TPR·TNR ≥ 66.6%` (`ARC`) and `≥ 69%` (`PRS`), which published figures do not violate. However, `ARC` 85.30% Acc with 73.37% AUC (and `PRS` 84.57% with 81.57%) would require within-group probability ordering worse than random, and `TOX` 89.35% Acc with 89.76% macro-OVR AUC is equally atypical. Published AUCs align closely with our accuracies (~65–72%), not the published ones.
+
+**4. Why R2 instead of R4.** Because the repository omits both the TSTR evaluation notebooks and the preprocessed CSVs (`*_combined_encoded.csv`) for the 5 discrepant datasets, and Table A16.2's `n_syn` column is ambiguous relative to the released notebooks, our runs on those 5 datasets are a reconstruction. Under our rubric (*missing script ⇒ cannot confirm identical execution ⇒ R2 max*), those rows are marked `—` and the overall verdict is **R2**. Obtaining the authors' TSTR notebooks/CSVs for `SMK`/`AML`/`PRS`/`ARC`/`TOX` (or confirmation that they used the same evaluator and `n_syn`) would be required to revisit an R4 verdict.
+
+## Cost
+- **Wall-clock time**: ~3 h initial reproduction + ~40 min independent double review (CPU-only, 2 threads).
+- **GPU / Colab**: **0 GPU hours, 0 Colab units**.
+- **Peak disk usage**: **1.1 GiB** (cleaned to 27 MiB locally after removing virtualenvs and temporary files).
