@@ -1,0 +1,110 @@
+{
+  "model": "tencent/WeMM-Embedding-Omni-0.9B",
+  "probe": {
+    "gpu": "NVIDIA L4",
+    "bf16": true,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.11.0",
+    "datasets": "4.7.0",
+    "fla": "0.6.1",
+    "fla_gdr_active": true,
+    "emb_shape": [
+      1,
+      1024
+    ],
+    "peak_vram_probe_gb": 2.106,
+    "model_local_path": "/content/models/WeMM-Embedding-Omni-0.9B"
+  },
+  "o2_longembed": {
+    "n_tasks": 6,
+    "ndcg5_mean": 60.7756,
+    "published_sec41": 60.8,
+    "delta_pp": -0.0244,
+    "per_task_ndcg5": {
+      "text/LongEmbed/2wikimqa": 94.6586,
+      "text/LongEmbed/narrativeqa": 56.2128,
+      "text/LongEmbed/needle": 26.9602,
+      "text/LongEmbed/passkey": 38.2094,
+      "text/LongEmbed/qmsum": 52.128,
+      "text/LongEmbed/summ_screen_fd": 96.4847
+    }
+  },
+  "o1_text_partial": {
+    "n_tasks_completed": 31,
+    "n_tasks_total": 53,
+    "ndcg5_mean_completed": 60.4955,
+    "published_table3_all53": 45.6,
+    "by_group": {
+      "BRIGHT": {
+        "n": 1,
+        "ndcg5_mean": 7.6043
+      },
+      "InfoSearch": {
+        "n": 6,
+        "ndcg5_mean": 67.5621
+      },
+      "LongEmbed": {
+        "n": 6,
+        "ndcg5_mean": 60.7756
+      },
+      "MultiConIR": {
+        "n": 5,
+        "ndcg5_mean": 62.9569
+      },
+      "NanoBEIR": {
+        "n": 13,
+        "ndcg5_mean": 60.2264
+      }
+    },
+    "per_task_ndcg5": {
+      "text/BRIGHT/pony": 7.6043,
+      "text/InfoSearch/Audience-v1": 55.216,
+      "text/InfoSearch/Clarity-v1": 77.8842,
+      "text/InfoSearch/Format-v1": 54.3666,
+      "text/InfoSearch/Language-v1": 74.2605,
+      "text/InfoSearch/Length-v1": 79.0786,
+      "text/InfoSearch/Source-v1": 64.567,
+      "text/LongEmbed/2wikimqa": 94.6586,
+      "text/LongEmbed/narrativeqa": 56.2128,
+      "text/LongEmbed/needle": 26.9602,
+      "text/LongEmbed/passkey": 38.2094,
+      "text/LongEmbed/qmsum": 52.128,
+      "text/LongEmbed/summ_screen_fd": 96.4847,
+      "text/MultiConIR/Books": 60.8731,
+      "text/MultiConIR/Legal Document": 62.7346,
+      "text/MultiConIR/Medical Case": 56.5621,
+      "text/MultiConIR/Movies": 64.994,
+      "text/MultiConIR/People": 69.6209,
+      "text/NanoBEIR/NanoArguAna": 57.0037,
+      "text/NanoBEIR/NanoClimateFEVER": 29.0056,
+      "text/NanoBEIR/NanoDBPedia": 58.6531,
+      "text/NanoBEIR/NanoFEVER": 86.2489,
+      "text/NanoBEIR/NanoFiQA2018": 55.4485,
+      "text/NanoBEIR/NanoHotpotQA": 76.3609,
+      "text/NanoBEIR/NanoMSMARCO": 56.564,
+      "text/NanoBEIR/NanoNFCorpus": 39.5593,
+      "text/NanoBEIR/NanoNQ": 68.5692,
+      "text/NanoBEIR/NanoQuoraRetrieval": 95.741,
+      "text/NanoBEIR/NanoSCIDOCS": 34.5887,
+      "text/NanoBEIR/NanoSciFact": 71.8883,
+      "text/NanoBEIR/NanoTouche2020": 53.3122
+    }
+  },
+  "o3_audio_4tasks": {
+    "n_tasks": 4,
+    "hit1_mean_4tasks": 70.8561,
+    "per_task_hit1": {
+      "CREMA-D": 39.7743,
+      "ESC-50": 82.95,
+      "NSynth": 70.7,
+      "SpeechCommands": 90.0
+    },
+    "per_task_ndcg5": {
+      "CREMA-D": 67.7861,
+      "ESC-50": 90.5418,
+      "NSynth": 84.9555,
+      "SpeechCommands": 92.5715
+    }
+  },
+  "colab_units_total": 14.74
+}

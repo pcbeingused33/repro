@@ -1,0 +1,47 @@
+{
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "paddle_version": "3.3.1",
+  "paddleocr_version": "3.8.0",
+  "load_sec": 31.81,
+  "scope": "stratified_100",
+  "total_dataset_pages": 1651,
+  "o1_num_pages": 100,
+  "o2_num_pages": 50,
+  "probe_stats": {
+    "label": "probe_10",
+    "num_pages": 10,
+    "processed_new": 10,
+    "elapsed_sec": 481.46,
+    "avg_sec_per_page": 48.1254,
+    "throughput_pages_per_sec": 0.0208,
+    "peak_vram_mb": 13141.0,
+    "num_failures": 0,
+    "failures": [],
+    "empty_count": 0
+  },
+  "o1_stats": {
+    "label": "o1_stratified_100",
+    "num_pages": 100,
+    "processed_new": 90,
+    "elapsed_sec": 3586.47,
+    "avg_sec_per_page": 39.8487,
+    "throughput_pages_per_sec": 0.0251,
+    "peak_vram_mb": 12167.0,
+    "num_failures": 0,
+    "failures": [],
+    "empty_count": 0
+  },
+  "o2_stats": {
+    "label": "o2_deform_false_50",
+    "num_pages": 50,
+    "processed_new": 50,
+    "elapsed_sec": 1885.17,
+    "avg_sec_per_page": 37.6984,
+    "throughput_pages_per_sec": 0.0265,
+    "peak_vram_mb": 13141.0,
+    "num_failures": 0,
+    "failures": [],
+    "empty_count": 0
+  }
+}

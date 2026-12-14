@@ -1,0 +1,15 @@
+{
+  "gpu": "NVIDIA L4",
+  "bf16": true,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.11.0",
+  "datasets": "4.7.0",
+  "fla": "0.6.1",
+  "fla_gdr_active": true,
+  "emb_shape": [
+    1,
+    1024
+  ],
+  "peak_vram_probe_gb": 2.106,
+  "model_local_path": "/content/models/WeMM-Embedding-Omni-0.9B"
+}

@@ -1,0 +1,374 @@
+{
+  "specs_build": {
+    "rc": 0,
+    "elapsed_sec": 14.78,
+    "tail": [
+      "\u26a0 [2649/2690] Replayed Spec.Assert",
+      "warning: Spec/Assert.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by",
+      "",
+      "import Mathlib.Basic.Real.Basic",
+      "Build completed successfully (2690 jobs)."
+    ]
+  },
+  "targets": [
+    {
+      "library": "FA2",
+      "kind": "Goal",
+      "module": "FA2.flash_bwd_convert_dq_kernel.sm90_0a3cf1ea0b.Goal",
+      "build_rc": 0,
+      "build_elapsed_sec": 4.85,
+      "build_tail": [
+        "    _ZN5flash27flash_bwd_convert_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi128ELi8ELi2ELi4ELi2ELb0ELb0EN7cutlass10bfloat16_tE19Flash_kernel_traitsILi128ELi64ELi128ELi8ES3_EEEEvNS_16Flash_bwd_paramsEi.memSpec",
+        "    FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Structural.summary",
+        "    FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Numerics.summary",
+        "info: FA2/flash_bwd_convert_dq_kernel/sm90_0a3cf1ea0b/Goal.lean:11:0: FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Numerics.write_fits : PtxSem.Symbolic.Reconstruct.Numerics.KernelNumericsSummary.WriteErrorsFit",
+        "  \u211d FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Numerics.summary",
+        "Build completed successfully (2849 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 35.83,
+        "theorems": {
+          "FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.DRF.drf_holds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.DLF.dlf_all_ctas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Structural.all_structural": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Concrete.sgrid_frame_and_footprint": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Functional.final_values": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Numerics.write_fits": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.DRF.drf_holds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.DLF.dlf_all_ctas' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Structural.all_structural' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Concrete.sgrid_frame_and_footprint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Functional.final_values' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_2.flash_bwd_convert_dq_kernel.\u00ab0a3cf1ea0b\u00bb.Numerics.write_fits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "FA2",
+      "kind": "BugDisproof",
+      "module": "FA2.flash_bwd_dot_do_o_kernel.sm90_82bb0af90f.BugDisproof",
+      "build_rc": 0,
+      "build_elapsed_sec": 4.85,
+      "build_tail": [
+        "      PtxSem.Symbolic.Reconstruct.Summary.evalInt",
+        "          (PtxSem.Symbolic.Reconstruct.StructuralCert.cutIterEnv PtxSem.Symbolic.Reconstruct.StructuralCert.zeroCutVal",
+        "            FA_2.flash_bwd_dot_do_o_kernel.82bb0af90f.Disproof.L_zeroD\u271d { x := 0, y := 0, z := 0 } 0 none 0)",
+        "          PtxSem.Semantics.Mem.empty w.addr =",
+        "        some 0",
+        "Build completed successfully (2799 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 5.87,
+        "theorems": {
+          "FA_2.flash_bwd_dot_do_o_kernel.\u00ab82bb0af90f\u00bb.Disproof.not_null_safe_zero_headdim_bwd_crash": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'FA_2.flash_bwd_dot_do_o_kernel.\u00ab82bb0af90f\u00bb.Disproof.not_null_safe_zero_headdim_bwd_crash' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "FA3",
+      "kind": "Goal",
+      "module": "FA3.prepare_varlen_num_blocks_kernel.sm90_2c4e04aca5.Goal",
+      "build_rc": 0,
+      "build_elapsed_sec": 138.82,
+      "build_tail": [
+        "  FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Functional.summary.AllFinalValuesWithCuts",
+        "    _ZN5flash32prepare_varlen_num_blocks_kernelILi2ELb0EEEviiiPKiS2_S2_S2_S2_S2_iiiiiN7cutlass10FastDivmodES4_PiS5_S5_S5_S5_bbbi.memSpec",
+        "    (fun x x_1 x_2 => True) FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Functional.CutOk",
+        "info: FA3/prepare_varlen_num_blocks_kernel/sm90_2c4e04aca5/Goal.lean:11:0: FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Numerics.write_fits : PtxSem.Symbolic.Reconstruct.Numerics.KernelNumericsSummary.WriteErrorsFit",
+        "  \u211d FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Numerics.summary",
+        "Build completed successfully (2849 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 8.89,
+        "theorems": {
+          "FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.DRF.drf_holds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.DLF.dlf_all_ctas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Structural.elements_written_present": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Concrete.sgrid_frame_and_footprint": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Functional.final_values": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Numerics.write_fits": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.DRF.drf_holds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.DLF.dlf_all_ctas' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Structural.elements_written_present' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Concrete.sgrid_frame_and_footprint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Functional.final_values' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_3.prepare_varlen_num_blocks_kernel.\u00ab2c4e04aca5\u00bb.Numerics.write_fits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "FA3",
+      "kind": "BugDisproof",
+      "module": "FA3.FlashAttnFwdSm90.sm90_05d097d619.BugDisproof",
+      "build_rc": 0,
+      "build_elapsed_sec": 158.25,
+      "build_tail": [
+        "                      FA_3.FlashAttnFwdSm90.05d097d619.Disproof.L_pagedOverflow\u271d { x := 0, y := 0, z := 0 } 0 r.loop 0)",
+        "                    FA_3.FlashAttnFwdSm90.05d097d619.Disproof.M_zero\u271d r.addr =",
+        "                  some 18446744073660749264 \u2227",
+        "                18446744073660749264 \u2265 4096 + 12201611 * 4",
+        "info: FA3/FlashAttnFwdSm90/sm90_05d097d619/BugDisproof.lean:5:0: FA_3.FlashAttnFwdSm90.\u00ab05d097d619\u00bb.Disproof.DlfDisproof.not_terminates_issue3193 : \u00acFA_3.FlashAttnFwdSm90.\u00ab05d097d619\u00bb.Disproof.DlfDisproof.M3193.Terminates",
+        "Build completed successfully (2801 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 7.55,
+        "theorems": {
+          "FA_3.FlashAttnFwdSm90.\u00ab05d097d619\u00bb.Disproof.not_reads_land_paged_kv_seqlen_k_int32_overflow": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_3.FlashAttnFwdSm90.\u00ab05d097d619\u00bb.Disproof.DlfDisproof.not_terminates_issue3193": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'FA_3.FlashAttnFwdSm90.\u00ab05d097d619\u00bb.Disproof.not_reads_land_paged_kv_seqlen_k_int32_overflow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_3.FlashAttnFwdSm90.\u00ab05d097d619\u00bb.Disproof.DlfDisproof.not_terminates_issue3193' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "FA4",
+      "kind": "Goal",
+      "module": "FA4.CuSeqlensToBlocksKernel.sm90_74e49652dd.Goal",
+      "build_rc": 0,
+      "build_elapsed_sec": 83.77,
+      "build_tail": [
+        "                      (FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.Concrete.OutputCellOf L M\u2080)",
+        "                      (fun x x_1 => True)",
+        "                      (PtxSem.Symbolic.Reconstruct.FootprintCert.stmtAsyncDsts",
+        "                        FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.Concrete.body)",
+        "                      op",
+        "Build completed successfully (3968 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 5.59,
+        "theorems": {
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.DRF.drf_holds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.DLF.dlf_all_ctas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.Structural.all_structural": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.Concrete.sgrid_frame_and_footprint": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.DRF.drf_holds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.DLF.dlf_all_ctas' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.Structural.all_structural' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.\u00ab74e49652dd\u00bb.Concrete.sgrid_frame_and_footprint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "FA4",
+      "kind": "Goal",
+      "module": "FA4.CuSeqlensToBlocksKernel.sm100_c7f79fcb39.Goal",
+      "build_rc": 0,
+      "build_elapsed_sec": 48.9,
+      "build_tail": [
+        "                        M\u2080)",
+        "                      (fun x x_1 => True)",
+        "                      (PtxSem.Symbolic.Reconstruct.FootprintCert.stmtAsyncDsts",
+        "                        FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.Concrete.body)",
+        "                      op",
+        "Build completed successfully (3968 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 3.76,
+        "theorems": {
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.DRF.drf_holds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.DLF.dlf_all_ctas": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.Structural.all_structural": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.Concrete.sgrid_frame_and_footprint": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.DRF.drf_holds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.DLF.dlf_all_ctas' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.Structural.all_structural' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FA_4.kernel_cutlass_kernel_flash_attncutecu_blocks_ke.sm100_c7f79fcb39.Concrete.sgrid_frame_and_footprint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "DeepGEMM",
+      "kind": "Goal",
+      "module": "DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Goal",
+      "build_rc": 0,
+      "build_elapsed_sec": 46.33,
+      "build_tail": [
+        "                              (PtxSem.Symbolic.Reconstruct.FootprintCert.stmtAsyncDsts",
+        "                                DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Concrete.body)",
+        "                              op",
+        "info: DeepGEMM/pack_fp32_into_ue8m0/sm100_cfe0c7309e/Goal.lean:10:0: DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Numerics.write_fits : PtxSem.Symbolic.Reconstruct.Numerics.KernelNumericsSummary.WriteErrorsFit",
+        "  \u211d DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Numerics.summary",
+        "Build completed successfully (2845 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 3.12,
+        "theorems": {
+          "DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.DRF.drf_holds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.DLF.dlf_holds": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Structural.not_vector_aligned_issue518": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Concrete.sgrid_frame_and_footprint": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Numerics.write_fits": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.DRF.drf_holds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.DLF.dlf_holds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Structural.not_vector_aligned_issue518' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Concrete.sgrid_frame_and_footprint' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'DeepGEMM.pack_fp32_into_ue8m0.sm100_cfe0c7309e.Numerics.write_fits' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "DeepGEMM",
+      "kind": "BugDisproof",
+      "module": "DeepGEMM.sm90_fp8_gemm_1d2d_impl.badc1a3c53.BugDisproof",
+      "build_rc": 0,
+      "build_elapsed_sec": 40.98,
+      "build_tail": [
+        "        CUDA.deepgemm.src.deep_gemm.include.deep_gemm.common.types.gemm",
+        "          CUDA.deepgemm.src.deep_gemm.include.deep_gemm.common.types.GemmType.batched",
+        "          (CUDA.deepgemm.src.deep_gemm.include.deep_gemm.impls.sm90_fp8_gemm_1d2d.Fp8In.dequant",
+        "            CUDA.deepgemm.src.deep_gemm.include.deep_gemm.common.types.GemmType.batched inp))",
+        "      \u27e80, \u22ef\u27e9 \u27e80, \u22ef\u27e9 \u27e80, \u22ef\u27e9",
+        "Build completed successfully (2800 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 7.78,
+        "theorems": {
+          "DeepGEMM.sm90_fp8_gemm_1d2d_impl.badc1a3c53.Disproof.not_accumulating_einsum_spec_issue476": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'DeepGEMM.sm90_fp8_gemm_1d2d_impl.badc1a3c53.Disproof.not_accumulating_einsum_spec_issue476' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    },
+    {
+      "library": "DeepGEMM",
+      "kind": "BugDisproof",
+      "module": "DeepGEMM.sm100_mqa_logits.sm100_9c944685cd.BugDisproof",
+      "build_rc": 0,
+      "build_elapsed_sec": 21.9,
+      "build_tail": [
+        "          (DeepGEMM.sm100_mqa_logits.sm100_9c944685cd.Disproof.sh528\u271d 2155905152) =",
+        "        Except.ok ([], shB) \u2227",
+        "      shA.tmem[PtxSem.Semantics.Tc.cellOf 0 0 396]? = some (PtxSem.Semantics.Val.int 2139062143) \u2227",
+        "        shB.tmem[PtxSem.Semantics.Tc.cellOf 0 0 396]? = some (PtxSem.Semantics.Val.int 2155905152) \u2227",
+        "          shA.tmem[PtxSem.Semantics.Tc.cellOf 0 0 396]? \u2260 shB.tmem[PtxSem.Semantics.Tc.cellOf 0 0 396]?",
+        "Build completed successfully (2800 jobs)."
+      ],
+      "axioms": {
+        "rc": 0,
+        "elapsed_sec": 3.62,
+        "theorems": {
+          "DeepGEMM.sm100_mqa_logits.sm100_9c944685cd.Disproof.uncommitted_tcCp_smem_war_race_issue528": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "raw_output": "'DeepGEMM.sm100_mqa_logits.sm100_9c944685cd.Disproof.uncommitted_tcCp_smem_war_race_issue528' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      }
+    }
+  ],
+  "summary": {
+    "targets_total": 9,
+    "targets_passed": 9,
+    "total_theorems_axiom_checked": 30,
+    "distinct_axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "has_sorryAx": false
+  }
+}

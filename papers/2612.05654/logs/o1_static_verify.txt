@@ -1,0 +1,2 @@
+Found 169 Goal.lean and 33 BugDisproof.lean modules.
+Static verification PASSED (0 forbidden imports/tokens, 0 unresolved local imports, 0 broken include_str).

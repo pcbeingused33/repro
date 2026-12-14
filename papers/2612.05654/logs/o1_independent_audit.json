@@ -1,0 +1,39 @@
+{
+  "lean_core": {
+    "n_files": 140,
+    "total_lines": 341593,
+    "nonempty_lines": 327857,
+    "real_sorries": 0,
+    "real_admits": 0,
+    "real_axioms": 0,
+    "sorry_samples": [],
+    "admit_samples": [],
+    "axiom_samples": []
+  },
+  "specs": {
+    "n_files": 36,
+    "total_lines": 11148,
+    "nonempty_lines": 10345,
+    "real_sorries": 0,
+    "real_admits": 0,
+    "real_axioms": 0,
+    "sorry_samples": [],
+    "admit_samples": [],
+    "axiom_samples": []
+  },
+  "proofs": {
+    "n_goals": 169,
+    "n_bug_disproofs": 33,
+    "goals_by_lib": {
+      "DeepGEMM": 18,
+      "FA2": 54,
+      "FA3": 80,
+      "FA4": 17
+    },
+    "disproofs_by_lib": {
+      "DeepGEMM": 18,
+      "FA2": 9,
+      "FA3": 6
+    }
+  }
+}
