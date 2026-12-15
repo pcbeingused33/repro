@@ -55,3 +55,10 @@ Zero modifications to upstream repository files (`git diff` empty). Environment 
 - **Wall-clock time**: ~2h53m final run (28m `LongEmbed` fast-5 + 35m 25 compact text tasks + 1h28m `narrativeqa`) + 28m audio run.
 - **Peak local disk**: **31 MB** (datasets and weights lived on ephemeral Colab VM disk).
 - **Authors notified**: [Tencent/WeMM-Embedding#22](https://github.com/Tencent/WeMM-Embedding/issues/22) (verified `OPEN`, 2026-12-14).
+
+
+## Author Response (2026-12-15)
+In [Tencent/WeMM-Embedding#22](https://github.com/Tencent/WeMM-Embedding/issues/22), author `@JUNJIE99` cross-checked our partial MMEB-v3 logs against their official per-task leaderboard submission ([TIGER-Lab/MMEB-Leaderboard#211](https://huggingface.co/spaces/TIGER-Lab/MMEB-Leaderboard/discussions/211)):
+- Across the exact same **31 MMEB-v3 text tasks**, the authors' official mean nDCG@5 is **`60.45`** vs. our **`60.50`** (mean absolute difference of **`0.18` points** across tasks).
+- All **4 audio tasks** we evaluated matched within **`0.10` points** in `Hit@1`.
+- The authors noted that `NarrativeQA` long inputs pressure 24 GB L4 memory and thanked us for documenting the `flash-linear-attention` dependency and local checkpoint workaround.

@@ -47,3 +47,10 @@ Zero edits to upstream source (`git diff` empty). Our Colab script (`scripts/run
 - **Wall-clock time**: 1h10m (48s setup + 3m 24 GB dataset download/extract + 2m `prepare.py` + 51m51s `run.py` on 18,836 frames + 2m `evaluate.py`).
 - **Peak local disk**: **165 MB** (24 GB VBR data and 4.6 GB checkpoint stayed on ephemeral Colab disk).
 - **Authors notified**: [Robbyant/lingbot-map-v2#11](https://github.com/Robbyant/lingbot-map-v2/issues/11) (verified `OPEN`, 2026-12-14).
+
+
+## Author Response (2026-12-15)
+In [Robbyant/lingbot-map-v2#11](https://github.com/Robbyant/lingbot-map-v2/issues/11), author `@sqc-cyh` clarified why `Colosseo-0` (`8.33 m`) differed from Table 2 (`10.90 m`):
+- The released public checkpoint was trained exclusively in causal mode (whereas Table 2's **Ours (Online)** ran the jointly trained checkpoint in causal mode), and the public benchmark defaults to `Uniform320` (whereas Table 2 used `Uniform480`).
+- Under the public checkpoint + `Uniform320`, the authors report **`8.38 m` ATE on `Colosseo-0`** (our run: `8.33 m`, `−0.6%`) and **`10.98 m` ATE on `Diag-0`** (our run: `10.66 m`, `−2.9%`).
+- Upstream updated `benchmark/README.md` and merged commit [`bd3b8428`](https://github.com/Robbyant/lingbot-map-v2/commit/bd3b8428c30590c42fb88a210a6ad4eb7d7f31c4) fixing the loader so it verifies `model.safetensors` with `config.json` alone without requiring `SHA256SUMS`.
