@@ -1,0 +1,55 @@
+[23:54:20] GPU: Tesla T4 | torch=2.14.1+cu130
+[23:54:20] Loading WikiText-2 test split ...
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 79680.11 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 675158.94 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 554970.02 examples/s]
+[23:54:23] Prepared 24 passages and 1291402 chars of WikiText-2 test
+[23:54:23] Downloading QwQZh/gated_attention/1B_baseline ...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:02,  2.66it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:35<00:22,  7.47s/it]Fetching 8 files: 100%|██████████| 8/8 [00:35<00:00,  4.40s/it]
+[23:54:58] === Evaluating 1B_baseline from /content/work/hf_models/1B_baseline ===
+You are using a model of type qwen2 to instantiate a model of type qwen3. This is not supported for all configurations of models and can yield errors.
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797292500.286385   15635 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797292504.517035   15635 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[23:55:13] Loaded 1B_baseline: layers=28, heads=16, head_dim=128, headwise=False, elementwise=False, dtype=torch.float16
+[23:55:20] [1B_baseline O1/O2] 8/24 sequences processed
+[23:55:21] [1B_baseline O1/O2] 16/24 sequences processed
+[23:55:22] [1B_baseline O1/O2] 24/24 sequences processed
+Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+[23:55:25] [1B_baseline O3 PPL] ctx=512: PPL=15.3885 (16 chunks)
+[23:55:29] [1B_baseline O3 PPL] ctx=1024: PPL=10.0304 (16 chunks)
+[23:55:40] [1B_baseline O3 PPL] ctx=2048: PPL=9.6848 (16 chunks)
+[23:56:10] [1B_baseline O3 PPL] ctx=4096: PPL=9.4592 (16 chunks)
+[23:56:10] DONE 1B_baseline: F-Attn=0.3523 | M-Act(mean)=11208.4 (max=17456.0) | Gate=None | PPL@1024=10.030
+[23:56:11] Downloading QwQZh/gated_attention/1B_gate_headwise ...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  5.90it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  5.33it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:18<00:13,  4.44s/it]Fetching 8 files: 100%|██████████| 8/8 [00:18<00:00,  2.34s/it]
+[23:56:30] === Evaluating 1B_gate_headwise from /content/work/hf_models/1B_gate_headwise ===
+You are using a model of type qwen2 to instantiate a model of type qwen3. This is not supported for all configurations of models and can yield errors.
+[23:56:37] Loaded 1B_gate_headwise: layers=28, heads=16, head_dim=128, headwise=True, elementwise=False, dtype=torch.float16
+[23:56:38] [1B_gate_headwise O1/O2] 8/24 sequences processed
+[23:56:39] [1B_gate_headwise O1/O2] 16/24 sequences processed
+[23:56:40] [1B_gate_headwise O1/O2] 24/24 sequences processed
+Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+[23:56:44] [1B_gate_headwise O3 PPL] ctx=512: PPL=15.6013 (16 chunks)
+[23:56:48] [1B_gate_headwise O3 PPL] ctx=1024: PPL=10.1246 (16 chunks)
+[23:56:59] [1B_gate_headwise O3 PPL] ctx=2048: PPL=9.6566 (16 chunks)
+[23:57:33] [1B_gate_headwise O3 PPL] ctx=4096: PPL=9.3798 (16 chunks)
+[23:57:33] DONE 1B_gate_headwise: F-Attn=0.0491 | M-Act(mean)=146.6 (max=641.0) | Gate=0.38855 | PPL@1024=10.125
+[23:57:34] Downloading QwQZh/gated_attention/1B_gate_elementwise ...
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:00,  7.32it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:23<00:15,  5.00s/it]Fetching 8 files: 100%|██████████| 8/8 [00:23<00:00,  2.94s/it]
+[23:57:58] === Evaluating 1B_gate_elementwise from /content/work/hf_models/1B_gate_elementwise ===
+You are using a model of type qwen2 to instantiate a model of type qwen3. This is not supported for all configurations of models and can yield errors.
+[23:58:05] Loaded 1B_gate_elementwise: layers=28, heads=16, head_dim=128, headwise=False, elementwise=True, dtype=torch.float16
+[23:58:06] [1B_gate_elementwise O1/O2] 8/24 sequences processed
+[23:58:07] [1B_gate_elementwise O1/O2] 16/24 sequences processed
+[23:58:09] [1B_gate_elementwise O1/O2] 24/24 sequences processed
+Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+[23:58:13] [1B_gate_elementwise O3 PPL] ctx=512: PPL=15.3785 (16 chunks)
+[23:58:18] [1B_gate_elementwise O3 PPL] ctx=1024: PPL=10.0195 (16 chunks)
+[23:58:32] [1B_gate_elementwise O3 PPL] ctx=2048: PPL=9.6969 (16 chunks)
+[23:59:10] [1B_gate_elementwise O3 PPL] ctx=4096: PPL=9.4214 (16 chunks)
+[23:59:10] DONE 1B_gate_elementwise: F-Attn=0.0188 | M-Act(mean)=85.4 (max=368.8) | Gate=0.31742 | PPL@1024=10.020
+[23:59:11] ALL GATED ATTENTION EXPERIMENTS FINISHED!
