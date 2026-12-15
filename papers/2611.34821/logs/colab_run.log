@@ -1,0 +1,488 @@
+[20:49:27] GPU: NVIDIA L4 (22.0 GB) | torch=2.14.1+cu130 cuda=13.0
+[20:49:27] Downloading pinned 4-file Qwen3-30B-A3B tokenizer ...
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  3.11it/s]Fetching 4 files:  50%|█████     | 2/4 [00:00<00:00,  3.68it/s]Fetching 4 files:  75%|███████▌  | 3/4 [00:00<00:00,  4.22it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.41it/s]Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.83it/s]
+[20:49:30] Preparing exact official DCLM test split (10M labels) via scripts/recipe_data.py ...
+[20:49:30] CMD: /usr/bin/python3 /content/src/scripts/recipe_data.py --dclm-source /content/src/docs/evidence/p1-dclm-source.json --tokenizer /content/work/qwen3_p1_tokenizer --train-label-tokens 1 --validation-label-tokens 1 --test-label-tokens 10000000 --shard-tokens 128000000 --output /content/work/dclm_p1_test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+committed DCLM source 1/1024; labels: {"test": 693065, "train": 773, "validation": 1093}
+committed DCLM source 2/1024; labels: {"test": 1789090, "train": 773, "validation": 1093}
+committed DCLM source 3/1024; labels: {"test": 2963214, "train": 773, "validation": 1093}
+committed DCLM source 4/1024; labels: {"test": 4155329, "train": 773, "validation": 1093}
+committed DCLM source 5/1024; labels: {"test": 5312196, "train": 773, "validation": 1093}
+committed DCLM source 6/1024; labels: {"test": 6191612, "train": 773, "validation": 1093}
+committed DCLM source 7/1024; labels: {"test": 7265497, "train": 773, "validation": 1093}
+committed DCLM source 8/1024; labels: {"test": 8314629, "train": 773, "validation": 1093}
+committed DCLM source 9/1024; labels: {"test": 9599123, "train": 773, "validation": 1093}
+committed DCLM source 10/1024; labels: {"test": 10009889, "train": 773, "validation": 1093}
+{
+  "manifest": "/content/work/dclm_p1_test/manifest.json",
+  "fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "tokenizer": {
+    "bos_token_id": 151645,
+    "eos_token_id": 151645,
+    "files": {
+      "tokenizer/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "tokenizer/special_tokens_map.json": "fcf9d46fd7374d49338e4a22c2b454eec94ca363744ff19611b1e33257ea6370",
+      "tokenizer/tokenizer.json": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+      "tokenizer/tokenizer_config.json": "e79b8ea9cc55f61ca0aa41ad9cd62102f806edb7f7e04edee9a496422ab0ce58",
+      "tokenizer/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "id": "Qwen/Qwen3-30B-A3B",
+    "pad_token_id": 151645,
+    "path": "tokenizer",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "role_adaptation": "source_eos_id_as_explicit_bos_and_eos",
+    "source_bos_token_id": null,
+    "source_files": {
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "vocab_size": 151669
+  },
+  "selection": {
+    "actual_label_tokens": {
+      "test": 10009889,
+      "train": 773,
+      "validation": 1093
+    },
+    "algorithm": "sha256-utf8-first8-big-endian-mod100-v1",
+    "buckets": {
+      "test": [
+        0
+      ],
+      "train": [
+        2,
+        99
+      ],
+      "validation": [
+        1
+      ]
+    },
+    "deduplication": "first_original_id_and_first_exact_utf8_content_sha256_global",
+    "duplicate_documents": 635,
+    "empty_documents": 0,
+    "scanned_documents": 833804,
+    "stop": "minimum_shifted_labels_per_split_at_whole_document_boundary",
+    "target_label_tokens": {
+      "test": 10000000,
+      "train": 1,
+      "validation": 1
+    }
+  }
+}
+[21:03:11] Prepared DCLM test split in 821.1s
+[21:03:11] Test split SHA-256 verification: {"ref_test_shards": 10, "got_test_shards": 10, "exact_sha256_shard_matches": 10, "all_shards_exact_match": true, "got_test_label_tokens": 10009889, "ref_test_label_tokens": 10009889, "got_test_docs": 8212, "ref_test_docs": 8212}
+[21:03:11] === Evaluating m0_adamw (NaturalScale/LoopTitan-MoE12-1.3B-A0.2B-AdamW) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:08,  2.27it/s]Fetching 20 files:  25%|██▌       | 5/20 [00:00<00:01, 11.29it/s]Fetching 20 files:  40%|████      | 8/20 [00:00<00:00, 12.67it/s]Fetching 20 files:  50%|█████     | 10/20 [00:00<00:00, 12.55it/s]Fetching 20 files:  75%|███████▌  | 15/20 [00:01<00:00, 17.61it/s]Fetching 20 files:  90%|█████████ | 18/20 [00:01<00:00,  9.32it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:16<00:00,  9.32it/s]Fetching 20 files: 100%|██████████| 20/20 [00:21<00:00,  2.30s/it]Fetching 20 files: 100%|██████████| 20/20 [00:21<00:00,  1.06s/it]
+[21:03:33] Downloaded NaturalScale/LoopTitan-MoE12-1.3B-A0.2B-AdamW in 21.9s
+[21:03:33] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/m0_adamw --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/m0_adamw.json
+Loading weights:   0%|          | 0/123 [00:00<?, ?it/s]Loading weights: 100%|██████████| 123/123 [00:00<00:00, 6160.73it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9995329907607745,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 3.0726979263546124,
+  "ce_sum": 30757365.173339844,
+  "ce_sum_text": 30741631.344630066,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 1,
+  "perplexity": 21.60009961218274,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[21:36:39] DONE m0_adamw: bpb=0.999533 (paper=0.999533, delta=-0.0000 mBPB, eval_s=1986.7s)
+[21:36:40] === Evaluating m4_adamw (NaturalScale/LoopTitan-Unrolled-1.3B-A0.2B-AdamW) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:15,  1.21it/s]Fetching 20 files:  25%|██▌       | 5/20 [00:00<00:02,  6.78it/s]Fetching 20 files:  45%|████▌     | 9/20 [00:01<00:01,  6.23it/s]Fetching 20 files:  60%|██████    | 12/20 [00:01<00:00,  8.59it/s]Fetching 20 files:  75%|███████▌  | 15/20 [00:01<00:00, 11.40it/s]Fetching 20 files:  90%|█████████ | 18/20 [00:02<00:00,  7.22it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:16<00:00,  7.22it/s]Fetching 20 files: 100%|██████████| 20/20 [00:27<00:00,  3.11s/it]Fetching 20 files: 100%|██████████| 20/20 [00:27<00:00,  1.38s/it]
+[21:37:08] Downloaded NaturalScale/LoopTitan-Unrolled-1.3B-A0.2B-AdamW in 28.2s
+[21:37:08] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/m4_adamw --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/m4_adamw.json
+Loading weights:   0%|          | 0/183 [00:00<?, ?it/s]Loading weights: 100%|██████████| 183/183 [00:00<00:00, 6357.37it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9906454713823889,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 3.045359002880489,
+  "ce_sum": 30483705.583984375,
+  "ce_sum_text": 30468286.845925093,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 1,
+  "perplexity": 21.017575218681188,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[22:14:39] DONE m4_adamw: bpb=0.990645 (paper=0.990645, delta=+0.0001 mBPB, eval_s=2250.1s)
+[22:14:39] === Evaluating m3_adamw (NaturalScale/LoopTitan-Looped-1.3B-A0.2B-AdamW) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:17,  1.12it/s]Fetching 20 files:  25%|██▌       | 5/20 [00:00<00:02,  6.44it/s]Fetching 20 files:  45%|████▌     | 9/20 [00:01<00:01,  5.67it/s]Fetching 20 files:  65%|██████▌   | 13/20 [00:01<00:00,  9.02it/s]Fetching 20 files:  80%|████████  | 16/20 [00:02<00:00,  6.39it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:03<00:00,  4.71it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:17<00:00,  4.71it/s]Fetching 20 files: 100%|██████████| 20/20 [00:24<00:00,  2.90s/it]Fetching 20 files: 100%|██████████| 20/20 [00:24<00:00,  1.23s/it]
+[22:15:05] Downloaded NaturalScale/LoopTitan-Looped-1.3B-A0.2B-AdamW in 25.2s
+[22:15:05] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/m3_adamw --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/m3_adamw.json
+Loading weights:   0%|          | 0/123 [00:00<?, ?it/s]Loading weights: 100%|██████████| 123/123 [00:00<00:00, 6908.04it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9905440761830682,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 3.0450507402409444,
+  "ce_sum": 30480619.909179688,
+  "ce_sum_text": 30465168.335714377,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 2,
+  "perplexity": 21.01109728397137,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[22:57:02] DONE m3_adamw: bpb=0.990544 (paper=0.990544, delta=+0.0002 mBPB, eval_s=2517.9s)
+[22:57:03] === Evaluating m0_muon (NaturalScale/LoopTitan-MoE12-1.3B-A0.2B-Muon) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:15,  1.21it/s]Fetching 20 files:  25%|██▌       | 5/20 [00:00<00:02,  6.91it/s]Fetching 20 files:  45%|████▌     | 9/20 [00:01<00:01,  6.15it/s]Fetching 20 files:  70%|███████   | 14/20 [00:01<00:00, 10.80it/s]Fetching 20 files:  85%|████████▌ | 17/20 [00:02<00:00,  7.15it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:03<00:00,  5.09it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:13<00:00,  5.09it/s]Fetching 20 files: 100%|██████████| 20/20 [00:24<00:00,  3.09s/it]Fetching 20 files: 100%|██████████| 20/20 [00:24<00:00,  1.24s/it]
+[22:57:29] Downloaded NaturalScale/LoopTitan-MoE12-1.3B-A0.2B-Muon in 25.3s
+[22:57:29] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/m0_muon --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/m0_muon.json
+Loading weights:   0%|          | 0/123 [00:00<?, ?it/s]Loading weights: 100%|██████████| 123/123 [00:00<00:00, 6416.82it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9743763890032551,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 2.995303256572466,
+  "ce_sum": 29982653.119628906,
+  "ce_sum_text": 29967915.034851525,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 1,
+  "perplexity": 19.991421500662028,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[23:30:29] DONE m0_muon: bpb=0.974376 (paper=0.974376, delta=+0.0000 mBPB, eval_s=1980.5s)
+[23:30:30] === Evaluating base_muon (NaturalScale/LoopTitan-Base-1.3B-A0.2B) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:16,  1.17it/s]Fetching 20 files:  25%|██▌       | 5/20 [00:00<00:02,  6.52it/s]Fetching 20 files:  45%|████▌     | 9/20 [00:01<00:01,  6.17it/s]Fetching 20 files:  55%|█████▌    | 11/20 [00:01<00:01,  7.23it/s]Fetching 20 files:  75%|███████▌  | 15/20 [00:01<00:00, 11.29it/s]Fetching 20 files:  90%|█████████ | 18/20 [00:02<00:00,  6.69it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:17<00:00,  6.69it/s]Fetching 20 files: 100%|██████████| 20/20 [00:25<00:00,  2.74s/it]Fetching 20 files: 100%|██████████| 20/20 [00:25<00:00,  1.25s/it]
+[23:30:56] Downloaded NaturalScale/LoopTitan-Base-1.3B-A0.2B in 25.7s
+[23:30:56] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/base_muon --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/base_muon.json
+Loading weights:   0%|          | 0/183 [00:00<?, ?it/s]Loading weights: 100%|██████████| 183/183 [00:00<00:00, 6753.04it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9701651367365987,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 2.9823626471446447,
+  "ce_sum": 29853119.055664062,
+  "ce_sum_text": 29838393.782549232,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 1,
+  "perplexity": 19.7343870015393,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[00:07:56] DONE base_muon: bpb=0.970165 (paper=0.970165, delta=-0.0000 mBPB, eval_s=2220.1s)
+[00:07:56] === Evaluating m4_muon (NaturalScale/LoopTitan-Unrolled-1.3B-A0.2B-Muon) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:15,  1.22it/s]Fetching 20 files:  35%|███▌      | 7/20 [00:00<00:01,  9.78it/s]Fetching 20 files:  55%|█████▌    | 11/20 [00:01<00:01,  7.19it/s]Fetching 20 files:  80%|████████  | 16/20 [00:02<00:00,  6.84it/s]Fetching 20 files:  90%|█████████ | 18/20 [00:02<00:00,  7.82it/s]Fetching 20 files: 100%|██████████| 20/20 [00:20<00:00,  2.14s/it]Fetching 20 files: 100%|██████████| 20/20 [00:20<00:00,  1.03s/it]
+[00:08:18] Downloaded NaturalScale/LoopTitan-Unrolled-1.3B-A0.2B-Muon in 21.1s
+[00:08:18] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/m4_muon --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/m4_muon.json
+Loading weights:   0%|          | 0/183 [00:00<?, ?it/s]Loading weights: 100%|██████████| 183/183 [00:00<00:00, 5119.03it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9710430322514867,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 2.9850570841295823,
+  "ce_sum": 29880090.07080078,
+  "ce_sum_text": 29865394.33233324,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 1,
+  "perplexity": 19.787631763866717,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[00:45:48] DONE m4_muon: bpb=0.971043 (paper=0.971043, delta=+0.0001 mBPB, eval_s=2250.2s)
+[00:45:49] === Evaluating m3_muon (NaturalScale/LoopTitan-Looped-1.3B-A0.2B-Muon) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:17,  1.07it/s]Fetching 20 files:  40%|████      | 8/20 [00:01<00:01,  9.90it/s]Fetching 20 files:  60%|██████    | 12/20 [00:01<00:01,  7.03it/s]Fetching 20 files:  75%|███████▌  | 15/20 [00:02<00:00,  8.48it/s]Fetching 20 files:  85%|████████▌ | 17/20 [00:02<00:00,  5.98it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:03<00:00,  4.31it/s]Fetching 20 files: 100%|██████████| 20/20 [00:20<00:00,  2.73s/it]Fetching 20 files: 100%|██████████| 20/20 [00:20<00:00,  1.02s/it]
+[00:46:10] Downloaded NaturalScale/LoopTitan-Looped-1.3B-A0.2B-Muon in 21.1s
+[00:46:10] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/m3_muon --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/m3_muon.json
+Loading weights:   0%|          | 0/123 [00:00<?, ?it/s]Loading weights: 100%|██████████| 123/123 [00:00<00:00, 6335.18it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9706763802088427,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 2.983933728609606,
+  "ce_sum": 29868845.40673828,
+  "ce_sum_text": 29854117.584060892,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 2,
+  "perplexity": 19.765415699103265,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[01:28:19] DONE m3_muon: bpb=0.970676 (paper=0.970676, delta=-0.0001 mBPB, eval_s=2529.1s)
+[01:28:20] === Evaluating revisit_muon (NaturalScale/LoopTitan-MoE12-Revisit-1.3B-A0.3B-Muon) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:16,  1.15it/s]Fetching 20 files:  35%|███▌      | 7/20 [00:01<00:01,  8.90it/s]Fetching 20 files:  50%|█████     | 10/20 [00:01<00:01,  6.30it/s]Fetching 20 files:  60%|██████    | 12/20 [00:01<00:01,  7.49it/s]Fetching 20 files:  80%|████████  | 16/20 [00:02<00:00,  6.68it/s]Fetching 20 files:  90%|█████████ | 18/20 [00:02<00:00,  7.28it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:17<00:00,  7.28it/s]Fetching 20 files: 100%|██████████| 20/20 [00:25<00:00,  2.95s/it]Fetching 20 files: 100%|██████████| 20/20 [00:25<00:00,  1.26s/it]
+[01:28:46] Downloaded NaturalScale/LoopTitan-MoE12-Revisit-1.3B-A0.3B-Muon in 25.9s
+[01:28:46] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/revisit_muon --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/revisit_muon.json
+Loading weights:   0%|          | 0/123 [00:00<?, ?it/s]Loading weights: 100%|██████████| 123/123 [00:00<00:00, 5706.28it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9621341588648544,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 2.957665257892876,
+  "ce_sum": 29605900.930664062,
+  "ce_sum_text": 29591393.069864273,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 2,
+  "perplexity": 19.252968524175458,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[02:12:22] DONE revisit_muon: bpb=0.962134 (paper=0.962134, delta=-0.0000 mBPB, eval_s=2616.3s)
+[02:12:23] === Evaluating deep_muon (NaturalScale/LoopTitan-MoE12-Deep-1.3B-A0.3B-Muon) ===
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s]Fetching 18 files:   6%|▌         | 1/18 [00:00<00:14,  1.17it/s]Fetching 18 files:  28%|██▊       | 5/18 [00:00<00:01,  6.64it/s]Fetching 18 files:  44%|████▍     | 8/18 [00:01<00:01,  9.28it/s]Fetching 18 files:  56%|█████▌    | 10/18 [00:01<00:01,  5.98it/s]Fetching 18 files:  78%|███████▊  | 14/18 [00:01<00:00,  9.66it/s]Fetching 18 files:  89%|████████▉ | 16/18 [00:02<00:00,  5.96it/s]Fetching 18 files:  94%|█████████▍| 17/18 [00:14<00:00,  5.96it/s]Fetching 18 files: 100%|██████████| 18/18 [00:26<00:00,  3.26s/it]Fetching 18 files: 100%|██████████| 18/18 [00:26<00:00,  1.46s/it]
+[02:12:50] Downloaded NaturalScale/LoopTitan-MoE12-Deep-1.3B-A0.3B-Muon in 27.3s
+[02:12:50] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/deep_muon --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/deep_muon.json
+Loading weights:   0%|          | 0/183 [00:00<?, ?it/s]Loading weights: 100%|██████████| 183/183 [00:00<00:00, 6463.97it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.9639419974597948,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 2.963230705198598,
+  "ce_sum": 29661610.440429688,
+  "ce_sum_text": 29646994.944069494,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 1,
+  "perplexity": 19.360418632585336,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[02:54:32] DONE deep_muon: bpb=0.963942 (paper=0.963900, delta=+0.0420 mBPB, eval_s=2502.2s)
+[02:54:33] === Evaluating 2xexp_muon (NaturalScale/LoopTitan-MoE12-2xExperts-2.6B-A0.2B-Muon) ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:15,  1.24it/s]Fetching 20 files:  35%|███▌      | 7/20 [00:00<00:01, 10.05it/s]Fetching 20 files:  55%|█████▌    | 11/20 [00:01<00:01,  7.14it/s]Fetching 20 files:  75%|███████▌  | 15/20 [00:01<00:00, 10.58it/s]Fetching 20 files:  90%|█████████ | 18/20 [00:02<00:00,  7.04it/s]Fetching 20 files:  95%|█████████▌| 19/20 [00:14<00:00,  7.04it/s]Fetching 20 files: 100%|██████████| 20/20 [00:41<00:00,  4.42s/it]Fetching 20 files: 100%|██████████| 20/20 [00:41<00:00,  2.08s/it]
+[02:55:15] Downloaded NaturalScale/LoopTitan-MoE12-2xExperts-2.6B-A0.2B-Muon in 42.1s
+[02:55:15] CMD: /usr/bin/python3 -m moeloop.evaluate --model /content/work/ckpt/2xexp_muon --manifest /content/work/dclm_p1_test/manifest.json --split test --seq-len 4096 --batch-size 1 --device cuda --output /content/work/evals/2xexp_muon.json
+Loading weights:   0%|          | 0/123 [00:00<?, ?it/s]Loading weights: 100%|██████████| 123/123 [00:00<00:00, 5056.80it/s]
+{
+  "attention": "document_causal_block_local",
+  "batch_size": 1,
+  "batches": 2444,
+  "bpb": 0.96452471408234,
+  "bpb_unavailable": null,
+  "byte_table_sha256": "b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c",
+  "ce": 2.9650153159829307,
+  "ce_sum": 29679474.196289062,
+  "ce_sum_text": 29664916.973411456,
+  "complete_split": true,
+  "input_tokens": 10009889,
+  "label_bytes": 44371521,
+  "label_contract": "already_aligned_document_internal_next_token",
+  "manifest_fingerprint": "18b976f5d5e3e5c66db1be07ed986a639e0cefff82422672e1f0a2d7b82004cd",
+  "max_batches": null,
+  "num_visits": 1,
+  "perplexity": 19.39500029268995,
+  "seq_len": 4096,
+  "source_counts": {
+    "public": {
+      "blocks": 2444,
+      "documents": 8212,
+      "input_tokens": 10009889,
+      "label_tokens": 10009889
+    }
+  },
+  "split": "test",
+  "tokenizer": {
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ae659febe817e4b3ebd7355f47792725801204c9",
+    "vocab_size": 151669
+  },
+  "valid_tokens": 10009889
+}
+[03:34:59] DONE 2xexp_muon: bpb=0.964525 (paper=0.964525, delta=-0.0000 mBPB, eval_s=2383.9s)
+[03:35:01] ALL 10 LOOPTITAN CHECKPOINTS EVALUATED SUCCESSFULLY!

@@ -1,0 +1,4960 @@
+Using CPython 3.15.2
+Creating virtual environment at: .venv
+   Building moeloop-lab @ file:///work
+Downloading sqlalchemy (1.9MiB)
+Downloading databricks-sdk (1.1MiB)
+Downloading pydantic-core (2.1MiB)
+Downloading cryptography (4.8MiB)
+   Building pyyaml==6.0.2
+Downloading mlflow-skinny (3.9MiB)
+ Downloaded databricks-sdk
+ Downloaded sqlalchemy
+ Downloaded pydantic-core
+ Downloaded mlflow-skinny
+ Downloaded cryptography
+      Built moeloop-lab @ file:///work
+      Built pyyaml==6.0.2
+Prepared 46 packages in 6.45s
+Installed 50 packages in 384ms
+ + alembic==1.20.0
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anyio==4.15.1
+ + cachetools==7.2.4
+ + certifi==2026.10.19
+ + cffi==2.1.1
+ + charset-normalizer==3.5.2
+ + click==8.5.0
+ + cloudpickle==3.1.2
+ + cryptography==50.0.2
+ + databricks-sdk==0.154.0
+ + fastapi==0.151.0
+ + gitdb==4.0.12
+ + gitpython==3.2.1
+ + google-auth==2.62.0
+ + greenlet==3.5.6
+ + h11==0.16.0
+ + idna==3.20
+ + importlib-metadata==9.0.1
+ + iniconfig==2.3.1
+ + mako==1.4.3
+ + markupsafe==3.0.4
+ + mlflow-skinny==3.17.1
+ + moeloop-lab==1.0.0rc1 (from file:///work)
+ + opentelemetry-api==1.45.1
+ + opentelemetry-proto==1.45.1
+ + opentelemetry-sdk==1.45.1
+ + opentelemetry-semantic-conventions==0.66b1
+ + packaging==26.3
+ + pluggy==1.7.0
+ + protobuf==7.36.2
+ + pyasn1==0.6.4
+ + pyasn1-modules==0.4.2
+ + pycparser==3.11
+ + pydantic==2.14.1
+ + pydantic-core==2.50.1
+ + pytest==8.3.3
+ + python-dotenv==1.2.4
+ + pyyaml==6.0.2
+ + requests==2.34.2
+ + smmap==5.0.3
+ + sqlalchemy==2.0.54
+ + sqlparse==0.6.0
+ + starlette==1.9.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + urllib3==2.8.0
+ + uvicorn==0.54.0
+ + zipp==4.1.1
+=== LINEAGE ===
+phase1/m0
+  phase1/m1  [num_experts, num_cells, num_visits, order, attention_per_visit, router_per_visit, norm_per_visit]
+  phase1/m1s  [num_experts, num_cells, num_visits, attention_per_visit, router_per_visit, norm_per_visit]
+  phase1/m2  [num_experts, num_cells, num_visits, order, attention_per_visit, router_per_visit, norm_per_visit]
+  phase1/m6  [num_experts, hidden_dim, top_k]
+  phase1/m0-2e  [num_experts]
+  shape/g  [hidden_dim, num_experts, top_k]
+  shape/m0r  [prefix_cells, num_cells, suffix_cells, core]
+  shape/m0lr  [prefix_cells, num_cells, suffix_cells, core]
+  shape/m0i  [prefix_cells, num_cells, suffix_cells, core]
+  shape/d24  [dim, num_heads, hidden_dim, num_experts, num_cells]
+  shape/d36  [dim, num_heads, hidden_dim, num_experts, num_cells]
+  p05/m0  [dim, num_heads, hidden_dim, num_cells]
+  phase1/m3  [dim, hidden_dim, num_heads, num_experts, prefix_cells, num_cells, suffix_cells, num_visits, core]
+    phase1/m4  [num_cells, num_visits, core]
+      phase1/m4-elr
+      shape/u  [prefix_cells, num_cells, suffix_cells, num_experts, core]
+      shape/r  [core]
+    phase1/m7  [attention_per_visit, router_per_visit, norm_per_visit]
+      phase1/m7-elr
+    phase1/m5  [attention_per_visit, norm_per_visit]
+    p05/m3  [dim, num_heads, hidden_dim, num_experts, prefix_cells, num_cells, suffix_cells]
+    p05/u  [dim, num_heads, hidden_dim, num_experts, prefix_cells, num_cells, suffix_cells, num_visits, core]
+    untie/u0  [num_cells, num_visits]
+    methods/smelt-v3  [num_cells, num_visits, core]
+    methods/smelt-v4  [num_cells, num_visits, core]
+    methods/latentloop-residual  [visit_residual_scales, core]
+  p1/m0  [dim, hidden_dim, num_heads, num_cells]
+    p1/m3  [dim, hidden_dim, num_heads, num_experts, prefix_cells, num_cells, suffix_cells, num_visits, core]
+  methods/m0-loop  [prefix_cells, num_cells, suffix_cells, num_visits, core]
+  methods/meta  [num_experts, prefix_cells, num_cells, suffix_cells, num_visits]
+  methods/foil  [attention_per_visit, prefix_cells, num_cells, suffix_cells, num_visits, prefix, core, suffix]
+  methods/expert-tying  [num_experts, num_cells, num_visits, order, attention_per_visit, router_per_visit, norm_per_visit]
+  methods/huginn  [hidden_dim, num_heads, num_experts, prefix_cells, num_cells, suffix_cells, num_visits, input_injection, initial_state]
+    methods/sandwich  [hidden_dim, num_heads, num_experts, top_k, prefix_cells, num_cells, suffix_cells, num_visits, input_injection, injection_dt, initial_state]
+  methods/loom  [num_experts, num_cells, num_visits, router_per_visit, state_update]
+  methods/ouro  [dim, hidden_dim, num_heads, num_experts, num_cells, num_visits, exit_distribution]
+  methods/relaxed  [num_experts, num_cells, num_visits, lora_attention_rank]
+=== COMPARE RECIPES (Phase 1 pairs vs m0) ===
+--- m0 vs recipes/shape/g-adamw.json ---
+{
+  "arms": {
+    "candidate": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": null,
+        "dim": 1280,
+        "exit_distribution": false,
+        "hidden_dim": 384,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 72,
+        "num_heads": 10,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 0,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 0,
+        "top_k": 9,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "shape-g-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "M0 with finer experts: 72 per layer of width 384, top-9."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "g",
+        "base_recipe": "recipes/phase1/m0-adamw.json",
+        "kind": "shape_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    },
+    "reference": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": null,
+        "dim": 1280,
+        "exit_distribution": false,
+        "hidden_dim": 432,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 64,
+        "num_heads": 10,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 0,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 0,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m0-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "Ordinary MoE baseline: 12 layers of 64 experts, top-8."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m0",
+        "base_recipe": "recipes/p2_moe.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    }
+  },
+  "controlled": {
+    "activation_checkpointing": "none",
+    "batch_size": 1,
+    "cost_formula_version": "fixed_terminal_matrix_v1",
+    "kv_bytes_per_element": 2,
+    "model.dim": 1280,
+    "model.num_heads": 10,
+    "model.num_kv_heads": 1,
+    "model.vocab_size": 151669,
+    "optimizer": {
+      "base_lr": 0.0012,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "expert_group_size": 1,
+      "expert_lr_multiplier": 1.0,
+      "expert_lr_scope": "core",
+      "max_norm": 1.0,
+      "name": "AdamW",
+      "weight_decay": 0.1,
+      "weight_decay_compensation": false,
+      "zero_weight_decay_roles": [
+        "norm",
+        "embedding",
+        "lm_head",
+        "router"
+      ]
+    },
+    "run.global_batch_positions": 1048576,
+    "run.master_dtype": "float32",
+    "run.mixed_precision_param": "bfloat16",
+    "run.objective": "terminal_ce_plus_router_aux",
+    "run.reduce_dtype": "float32",
+    "run.schedule": {
+      "coordinate": "successful_optimizer_updates",
+      "decay_ratio": 0.2,
+      "decay_type": "linear",
+      "min_lr_factor": 0.0,
+      "name": "warmup_stable_decay",
+      "total_steps": 4769,
+      "warmup_steps": 95
+    },
+    "run.schedule_total_steps": 4769,
+    "run.seed": 42,
+    "run.successful_updates": 4769,
+    "seq_len": 4096,
+    "training": {
+      "aux_reduction": "local_micro_call_mean",
+      "balance_coeff": 0.01,
+      "depth_log_std": 0.5,
+      "depth_mean": 4.0,
+      "depth_rule": "uniform_update_v1",
+      "depth_seed": 0,
+      "entropy_coeff": 0.0,
+      "grad_visits": null,
+      "num_visits": 1,
+      "objective": "terminal_ce",
+      "sampled_visits": [],
+      "z_loss_coeff": 0.0
+    }
+  },
+  "costs": {
+    "candidate": {
+      "calls": {
+        "attention": 12,
+        "backward_cells": 12,
+        "expert_assignments_per_input_token": 108,
+        "forward_cells": 12,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 12,
+        "recompute_cells": 0,
+        "router": 12
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173015040,
+          "attention_scores_values": 503316480,
+          "dense_ffn": 0,
+          "head": 776545280,
+          "input_adapter": 0,
+          "routed_experts": 637009920,
+          "router": 4423680
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2094310400,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86507520,
+          "attention_scores_values": 251658240,
+          "dense_ffn": 0,
+          "head": 388272640,
+          "input_adapter": 0,
+          "routed_experts": 318504960,
+          "router": 2211840
+        },
+        "forward_per_token": 1047155200,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 12867443097600,
+        "training_per_token": 3141465600
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25165824,
+        "bytes_per_cached_token": 6144,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 128,
+        "logical_slots": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43253760,
+          "dense_ffn": 0,
+          "final_norm": 1280,
+          "input_adapter": 0,
+          "input_embedding": 194136320,
+          "lm_head": 194136320,
+          "norms": 30720,
+          "routed_experts": 1274019840,
+          "router": 1105920
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 72,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 43253760,
+              "dense_ffn": 0,
+              "norms": 30720,
+              "routed_experts": 1274019840,
+              "router": 1105920
+            },
+            "physical_banks": 12,
+            "top_k": 9,
+            "unique_total": 1318410240
+          },
+          "prefix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 72,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 9,
+            "unique_total": 0
+          },
+          "suffix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 72,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 9,
+            "unique_total": 0
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 194136320,
+        "lm_head": 194136320,
+        "non_input_embedding": 1512547840,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1318411520,
+        "unique_total": 1706684160,
+        "unique_trainable": 1706684160
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 49152,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    },
+    "reference": {
+      "calls": {
+        "attention": 12,
+        "backward_cells": 12,
+        "expert_assignments_per_input_token": 96,
+        "forward_cells": 12,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 12,
+        "recompute_cells": 0,
+        "router": 12
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173015040,
+          "attention_scores_values": 503316480,
+          "dense_ffn": 0,
+          "head": 776545280,
+          "input_adapter": 0,
+          "routed_experts": 637009920,
+          "router": 3932160
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2093818880,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86507520,
+          "attention_scores_values": 251658240,
+          "dense_ffn": 0,
+          "head": 388272640,
+          "input_adapter": 0,
+          "routed_experts": 318504960,
+          "router": 1966080
+        },
+        "forward_per_token": 1046909440,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 12864423198720,
+        "training_per_token": 3140728320
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25165824,
+        "bytes_per_cached_token": 6144,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 128,
+        "logical_slots": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43253760,
+          "dense_ffn": 0,
+          "final_norm": 1280,
+          "input_adapter": 0,
+          "input_embedding": 194136320,
+          "lm_head": 194136320,
+          "norms": 30720,
+          "routed_experts": 1274019840,
+          "router": 983040
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 64,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 43253760,
+              "dense_ffn": 0,
+              "norms": 30720,
+              "routed_experts": 1274019840,
+              "router": 983040
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 1318287360
+          },
+          "prefix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          },
+          "suffix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 194136320,
+        "lm_head": 194136320,
+        "non_input_embedding": 1512424960,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1318288640,
+        "unique_total": 1706561280,
+        "unique_trainable": 1706561280
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 49152,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    }
+  },
+  "data": null,
+  "endpoint": {
+    "candidate": 4769,
+    "kind": "successful_optimizer_updates",
+    "reference": 4769
+  },
+  "evaluation": null,
+  "matched": {
+    "logical_kv_bytes": {
+      "basis": "analytical_estimate",
+      "candidate": 25165824,
+      "reference": 25165824,
+      "relative_difference": 0.0,
+      "relative_tolerance": 0.05
+    },
+    "training_flops_per_token": {
+      "basis": "analytical_estimate",
+      "candidate": 3141465600,
+      "reference": 3140728320,
+      "relative_difference": 0.00023474809817361088,
+      "relative_tolerance": 0.05
+    },
+    "unique_non_embedding_parameters": {
+      "basis": "analytical_estimate",
+      "candidate": 1318411520,
+      "reference": 1318288640,
+      "relative_difference": 9.321175672119878e-05,
+      "relative_tolerance": 0.05
+    }
+  },
+  "measured-different": {},
+  "question": "Compare common held-out LM CE at the declared recipe resource budgets.",
+  "recipe_differences": {
+    "model.core.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.core.num_experts": {
+      "candidate": 72,
+      "reference": 64
+    },
+    "model.core.top_k": {
+      "candidate": 9,
+      "reference": 8
+    },
+    "model.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.num_experts": {
+      "candidate": 72,
+      "reference": 64
+    },
+    "model.prefix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.prefix.num_experts": {
+      "candidate": 72,
+      "reference": 64
+    },
+    "model.prefix.top_k": {
+      "candidate": 9,
+      "reference": 8
+    },
+    "model.suffix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.suffix.num_experts": {
+      "candidate": 72,
+      "reference": 64
+    },
+    "model.suffix.top_k": {
+      "candidate": 9,
+      "reference": 8
+    },
+    "model.top_k": {
+      "candidate": 9,
+      "reference": 8
+    }
+  },
+  "schema_version": 1,
+  "scientific_conclusion": null,
+  "selection_rule": "Freeze arms, data/eval, seeds, endpoint and common held-out CE before observing quality.",
+  "tolerance_definition": "abs(candidate-reference)/reference <= tolerance; an engineering rule, not a paper tolerance.",
+  "unknown": {
+    "data": "Manifest/tokenizer revisions, split isolation, exposure and valid-token counts require run identities.",
+    "evaluation": "Held-out manifest/revision and evaluation masks must be frozen before quality comparison.",
+    "quality": "No held-out observations supplied; no scientific ranking or scaling-law conclusion.",
+    "runtime": "Native FLOPs, throughput, peak memory, and total training compute are not measured by this record."
+  }
+}
+--- m0 vs recipes/shape/u-adamw.json ---
+{
+  "arms": {
+    "candidate": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": null,
+        "dim": 1056,
+        "exit_distribution": false,
+        "hidden_dim": 384,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 18,
+        "num_experts": 58,
+        "num_heads": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 0,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 0,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "shape-u-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "M4's depth and width as one uniform stack: 18 layers of width 1056, 58 experts each, residual not scaled."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "u",
+        "base_recipe": "recipes/phase1/m4-adamw.json",
+        "kind": "shape_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    },
+    "reference": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": null,
+        "dim": 1280,
+        "exit_distribution": false,
+        "hidden_dim": 432,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 64,
+        "num_heads": 10,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 0,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 0,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m0-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "Ordinary MoE baseline: 12 layers of 64 experts, top-8."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m0",
+        "base_recipe": "recipes/p2_moe.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    }
+  },
+  "controlled": {
+    "activation_checkpointing": "none",
+    "batch_size": 1,
+    "cost_formula_version": "fixed_terminal_matrix_v1",
+    "kv_bytes_per_element": 2,
+    "model.core.top_k": 8,
+    "model.num_kv_heads": 1,
+    "model.prefix.top_k": 8,
+    "model.suffix.top_k": 8,
+    "model.vocab_size": 151669,
+    "optimizer": {
+      "base_lr": 0.0012,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "expert_group_size": 1,
+      "expert_lr_multiplier": 1.0,
+      "expert_lr_scope": "core",
+      "max_norm": 1.0,
+      "name": "AdamW",
+      "weight_decay": 0.1,
+      "weight_decay_compensation": false,
+      "zero_weight_decay_roles": [
+        "norm",
+        "embedding",
+        "lm_head",
+        "router"
+      ]
+    },
+    "run.global_batch_positions": 1048576,
+    "run.master_dtype": "float32",
+    "run.mixed_precision_param": "bfloat16",
+    "run.objective": "terminal_ce_plus_router_aux",
+    "run.reduce_dtype": "float32",
+    "run.schedule": {
+      "coordinate": "successful_optimizer_updates",
+      "decay_ratio": 0.2,
+      "decay_type": "linear",
+      "min_lr_factor": 0.0,
+      "name": "warmup_stable_decay",
+      "total_steps": 4769,
+      "warmup_steps": 95
+    },
+    "run.schedule_total_steps": 4769,
+    "run.seed": 42,
+    "run.successful_updates": 4769,
+    "seq_len": 4096,
+    "training": {
+      "aux_reduction": "local_micro_call_mean",
+      "balance_coeff": 0.01,
+      "depth_log_std": 0.5,
+      "depth_mean": 4.0,
+      "depth_rule": "uniform_update_v1",
+      "depth_seed": 0,
+      "entropy_coeff": 0.0,
+      "grad_visits": null,
+      "num_visits": 1,
+      "objective": "terminal_ce",
+      "sampled_visits": [],
+      "z_loss_coeff": 0.0
+    }
+  },
+  "costs": {
+    "candidate": {
+      "calls": {
+        "attention": 18,
+        "backward_cells": 18,
+        "expert_assignments_per_input_token": 144,
+        "forward_cells": 18,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 18,
+        "recompute_cells": 0,
+        "router": 18
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173961216,
+          "attention_scores_values": 622854144,
+          "dense_ffn": 0,
+          "head": 640649856,
+          "input_adapter": 0,
+          "routed_experts": 700710912,
+          "router": 4409856
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2142585984,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86980608,
+          "attention_scores_values": 311427072,
+          "dense_ffn": 0,
+          "head": 320324928,
+          "input_adapter": 0,
+          "routed_experts": 350355456,
+          "router": 2204928
+        },
+        "forward_per_token": 1071292992,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 13164048285696,
+        "training_per_token": 3213878976
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25952256,
+        "bytes_per_cached_token": 6336,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 88,
+        "logical_slots": 18,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43490304,
+          "dense_ffn": 0,
+          "final_norm": 1056,
+          "input_adapter": 0,
+          "input_embedding": 160162464,
+          "lm_head": 160162464,
+          "norms": 38016,
+          "routed_experts": 1270038528,
+          "router": 1102464
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 18,
+            "logical_calls": 18,
+            "num_experts": 58,
+            "owners": {
+              "attention": 18,
+              "expert_banks": 18,
+              "norm_pairs": 18,
+              "router": 18
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 43490304,
+              "dense_ffn": 0,
+              "norms": 38016,
+              "routed_experts": 1270038528,
+              "router": 1102464
+            },
+            "physical_banks": 18,
+            "top_k": 8,
+            "unique_total": 1314669312
+          },
+          "prefix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 58,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          },
+          "suffix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 58,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 160162464,
+        "lm_head": 160162464,
+        "non_input_embedding": 1474832832,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1314670368,
+        "unique_total": 1634995296,
+        "unique_trainable": 1634995296
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 73728,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    },
+    "reference": {
+      "calls": {
+        "attention": 12,
+        "backward_cells": 12,
+        "expert_assignments_per_input_token": 96,
+        "forward_cells": 12,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 12,
+        "recompute_cells": 0,
+        "router": 12
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173015040,
+          "attention_scores_values": 503316480,
+          "dense_ffn": 0,
+          "head": 776545280,
+          "input_adapter": 0,
+          "routed_experts": 637009920,
+          "router": 3932160
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2093818880,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86507520,
+          "attention_scores_values": 251658240,
+          "dense_ffn": 0,
+          "head": 388272640,
+          "input_adapter": 0,
+          "routed_experts": 318504960,
+          "router": 1966080
+        },
+        "forward_per_token": 1046909440,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 12864423198720,
+        "training_per_token": 3140728320
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25165824,
+        "bytes_per_cached_token": 6144,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 128,
+        "logical_slots": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43253760,
+          "dense_ffn": 0,
+          "final_norm": 1280,
+          "input_adapter": 0,
+          "input_embedding": 194136320,
+          "lm_head": 194136320,
+          "norms": 30720,
+          "routed_experts": 1274019840,
+          "router": 983040
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 64,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 43253760,
+              "dense_ffn": 0,
+              "norms": 30720,
+              "routed_experts": 1274019840,
+              "router": 983040
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 1318287360
+          },
+          "prefix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          },
+          "suffix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 194136320,
+        "lm_head": 194136320,
+        "non_input_embedding": 1512424960,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1318288640,
+        "unique_total": 1706561280,
+        "unique_trainable": 1706561280
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 49152,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    }
+  },
+  "data": null,
+  "endpoint": {
+    "candidate": 4769,
+    "kind": "successful_optimizer_updates",
+    "reference": 4769
+  },
+  "evaluation": null,
+  "matched": {
+    "logical_kv_bytes": {
+      "basis": "analytical_estimate",
+      "candidate": 25952256,
+      "reference": 25165824,
+      "relative_difference": 0.03125,
+      "relative_tolerance": 0.05
+    },
+    "training_flops_per_token": {
+      "basis": "analytical_estimate",
+      "candidate": 3213878976,
+      "reference": 3140728320,
+      "relative_difference": 0.023290984939442327,
+      "relative_tolerance": 0.05
+    },
+    "unique_non_embedding_parameters": {
+      "basis": "analytical_estimate",
+      "candidate": 1314670368,
+      "reference": 1318288640,
+      "relative_difference": -0.002744673579224653,
+      "relative_tolerance": 0.05
+    }
+  },
+  "measured-different": {},
+  "question": "Compare common held-out LM CE at the declared recipe resource budgets.",
+  "recipe_differences": {
+    "model.core.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.core.num_experts": {
+      "candidate": 58,
+      "reference": 64
+    },
+    "model.dim": {
+      "candidate": 1056,
+      "reference": 1280
+    },
+    "model.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.num_cells": {
+      "candidate": 18,
+      "reference": 12
+    },
+    "model.num_experts": {
+      "candidate": 58,
+      "reference": 64
+    },
+    "model.num_heads": {
+      "candidate": 12,
+      "reference": 10
+    },
+    "model.prefix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.prefix.num_experts": {
+      "candidate": 58,
+      "reference": 64
+    },
+    "model.suffix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.suffix.num_experts": {
+      "candidate": 58,
+      "reference": 64
+    }
+  },
+  "schema_version": 1,
+  "scientific_conclusion": null,
+  "selection_rule": "Freeze arms, data/eval, seeds, endpoint and common held-out CE before observing quality.",
+  "tolerance_definition": "abs(candidate-reference)/reference <= tolerance; an engineering rule, not a paper tolerance.",
+  "unknown": {
+    "data": "Manifest/tokenizer revisions, split isolation, exposure and valid-token counts require run identities.",
+    "evaluation": "Held-out manifest/revision and evaluation masks must be frozen before quality comparison.",
+    "quality": "No held-out observations supplied; no scientific ranking or scaling-law conclusion.",
+    "runtime": "Native FLOPs, throughput, peak memory, and total training compute are not measured by this record."
+  }
+}
+--- m0 vs recipes/shape/r-adamw.json ---
+{
+  "arms": {
+    "candidate": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": {
+          "always_on_hidden_dim": null,
+          "hidden_dim": null,
+          "num_experts": 44,
+          "residual_scale": 1.0,
+          "top_k": null
+        },
+        "dim": 1056,
+        "exit_distribution": false,
+        "hidden_dim": 384,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 88,
+        "num_heads": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 3,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 3,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "shape-r-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "M4's expert layout (88 experts in each of the first 3 and last 3 layers, 44 in each of the middle 12) with the middle residual not scaled."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "r",
+        "base_recipe": "recipes/phase1/m4-adamw.json",
+        "kind": "shape_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    },
+    "reference": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": null,
+        "dim": 1280,
+        "exit_distribution": false,
+        "hidden_dim": 432,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 64,
+        "num_heads": 10,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 0,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 0,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m0-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "Ordinary MoE baseline: 12 layers of 64 experts, top-8."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m0",
+        "base_recipe": "recipes/p2_moe.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    }
+  },
+  "controlled": {
+    "activation_checkpointing": "none",
+    "batch_size": 1,
+    "cost_formula_version": "fixed_terminal_matrix_v1",
+    "kv_bytes_per_element": 2,
+    "model.core.top_k": 8,
+    "model.num_kv_heads": 1,
+    "model.prefix.top_k": 8,
+    "model.suffix.top_k": 8,
+    "model.vocab_size": 151669,
+    "optimizer": {
+      "base_lr": 0.0012,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "expert_group_size": 1,
+      "expert_lr_multiplier": 1.0,
+      "expert_lr_scope": "core",
+      "max_norm": 1.0,
+      "name": "AdamW",
+      "weight_decay": 0.1,
+      "weight_decay_compensation": false,
+      "zero_weight_decay_roles": [
+        "norm",
+        "embedding",
+        "lm_head",
+        "router"
+      ]
+    },
+    "run.global_batch_positions": 1048576,
+    "run.master_dtype": "float32",
+    "run.mixed_precision_param": "bfloat16",
+    "run.objective": "terminal_ce_plus_router_aux",
+    "run.reduce_dtype": "float32",
+    "run.schedule": {
+      "coordinate": "successful_optimizer_updates",
+      "decay_ratio": 0.2,
+      "decay_type": "linear",
+      "min_lr_factor": 0.0,
+      "name": "warmup_stable_decay",
+      "total_steps": 4769,
+      "warmup_steps": 95
+    },
+    "run.schedule_total_steps": 4769,
+    "run.seed": 42,
+    "run.successful_updates": 4769,
+    "seq_len": 4096,
+    "training": {
+      "aux_reduction": "local_micro_call_mean",
+      "balance_coeff": 0.01,
+      "depth_log_std": 0.5,
+      "depth_mean": 4.0,
+      "depth_rule": "uniform_update_v1",
+      "depth_seed": 0,
+      "entropy_coeff": 0.0,
+      "grad_visits": null,
+      "num_visits": 1,
+      "objective": "terminal_ce",
+      "sampled_visits": [],
+      "z_loss_coeff": 0.0
+    }
+  },
+  "costs": {
+    "candidate": {
+      "calls": {
+        "attention": 18,
+        "backward_cells": 18,
+        "expert_assignments_per_input_token": 144,
+        "forward_cells": 18,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 18,
+        "recompute_cells": 0,
+        "router": 18
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173961216,
+          "attention_scores_values": 622854144,
+          "dense_ffn": 0,
+          "head": 640649856,
+          "input_adapter": 0,
+          "routed_experts": 700710912,
+          "router": 4460544
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2142636672,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86980608,
+          "attention_scores_values": 311427072,
+          "dense_ffn": 0,
+          "head": 320324928,
+          "input_adapter": 0,
+          "routed_experts": 350355456,
+          "router": 2230272
+        },
+        "forward_per_token": 1071318336,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 13164359712768,
+        "training_per_token": 3213955008
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25952256,
+        "bytes_per_cached_token": 6336,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 88,
+        "logical_slots": 18,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43490304,
+          "dense_ffn": 0,
+          "final_norm": 1056,
+          "input_adapter": 0,
+          "input_embedding": 160162464,
+          "lm_head": 160162464,
+          "norms": 38016,
+          "routed_experts": 1284636672,
+          "router": 1115136
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 44,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 28993536,
+              "dense_ffn": 0,
+              "norms": 25344,
+              "routed_experts": 642318336,
+              "router": 557568
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 671894784
+          },
+          "prefix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          },
+          "suffix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 160162464,
+        "lm_head": 160162464,
+        "non_input_embedding": 1489443648,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1329281184,
+        "unique_total": 1649606112,
+        "unique_trainable": 1649606112
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 73728,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    },
+    "reference": {
+      "calls": {
+        "attention": 12,
+        "backward_cells": 12,
+        "expert_assignments_per_input_token": 96,
+        "forward_cells": 12,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 12,
+        "recompute_cells": 0,
+        "router": 12
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173015040,
+          "attention_scores_values": 503316480,
+          "dense_ffn": 0,
+          "head": 776545280,
+          "input_adapter": 0,
+          "routed_experts": 637009920,
+          "router": 3932160
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2093818880,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86507520,
+          "attention_scores_values": 251658240,
+          "dense_ffn": 0,
+          "head": 388272640,
+          "input_adapter": 0,
+          "routed_experts": 318504960,
+          "router": 1966080
+        },
+        "forward_per_token": 1046909440,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 12864423198720,
+        "training_per_token": 3140728320
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25165824,
+        "bytes_per_cached_token": 6144,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 128,
+        "logical_slots": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43253760,
+          "dense_ffn": 0,
+          "final_norm": 1280,
+          "input_adapter": 0,
+          "input_embedding": 194136320,
+          "lm_head": 194136320,
+          "norms": 30720,
+          "routed_experts": 1274019840,
+          "router": 983040
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 64,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 43253760,
+              "dense_ffn": 0,
+              "norms": 30720,
+              "routed_experts": 1274019840,
+              "router": 983040
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 1318287360
+          },
+          "prefix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          },
+          "suffix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 194136320,
+        "lm_head": 194136320,
+        "non_input_embedding": 1512424960,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1318288640,
+        "unique_total": 1706561280,
+        "unique_trainable": 1706561280
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 49152,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    }
+  },
+  "data": null,
+  "endpoint": {
+    "candidate": 4769,
+    "kind": "successful_optimizer_updates",
+    "reference": 4769
+  },
+  "evaluation": null,
+  "matched": {
+    "logical_kv_bytes": {
+      "basis": "analytical_estimate",
+      "candidate": 25952256,
+      "reference": 25165824,
+      "relative_difference": 0.03125,
+      "relative_tolerance": 0.05
+    },
+    "training_flops_per_token": {
+      "basis": "analytical_estimate",
+      "candidate": 3213955008,
+      "reference": 3140728320,
+      "relative_difference": 0.02331519333706648,
+      "relative_tolerance": 0.05
+    },
+    "unique_non_embedding_parameters": {
+      "basis": "analytical_estimate",
+      "candidate": 1329281184,
+      "reference": 1318288640,
+      "relative_difference": 0.008338495581665635,
+      "relative_tolerance": 0.05
+    }
+  },
+  "measured-different": {},
+  "question": "Compare common held-out LM CE at the declared recipe resource budgets.",
+  "recipe_differences": {
+    "model.core.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.core.num_experts": {
+      "candidate": 44,
+      "reference": 64
+    },
+    "model.dim": {
+      "candidate": 1056,
+      "reference": 1280
+    },
+    "model.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.num_heads": {
+      "candidate": 12,
+      "reference": 10
+    },
+    "model.prefix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.prefix.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.prefix_cells": {
+      "candidate": 3,
+      "reference": 0
+    },
+    "model.suffix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.suffix.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.suffix_cells": {
+      "candidate": 3,
+      "reference": 0
+    }
+  },
+  "schema_version": 1,
+  "scientific_conclusion": null,
+  "selection_rule": "Freeze arms, data/eval, seeds, endpoint and common held-out CE before observing quality.",
+  "tolerance_definition": "abs(candidate-reference)/reference <= tolerance; an engineering rule, not a paper tolerance.",
+  "unknown": {
+    "data": "Manifest/tokenizer revisions, split isolation, exposure and valid-token counts require run identities.",
+    "evaluation": "Held-out manifest/revision and evaluation masks must be frozen before quality comparison.",
+    "quality": "No held-out observations supplied; no scientific ranking or scaling-law conclusion.",
+    "runtime": "Native FLOPs, throughput, peak memory, and total training compute are not measured by this record."
+  }
+}
+--- m0 vs recipes/phase1/m4-adamw.json ---
+{
+  "arms": {
+    "candidate": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": {
+          "always_on_hidden_dim": null,
+          "hidden_dim": null,
+          "num_experts": 44,
+          "residual_scale": 0.5,
+          "top_k": null
+        },
+        "dim": 1056,
+        "exit_distribution": false,
+        "hidden_dim": 384,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 88,
+        "num_heads": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 3,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 3,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m4-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "Untied twin of SMELT: 12 independent core layers of 44 experts (the 6 x 88 experts, untied)."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m4",
+        "base_recipe": "recipes/p2_smelt.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    },
+    "reference": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": null,
+        "dim": 1280,
+        "exit_distribution": false,
+        "hidden_dim": 432,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 64,
+        "num_heads": 10,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 0,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 0,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m0-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "Ordinary MoE baseline: 12 layers of 64 experts, top-8."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m0",
+        "base_recipe": "recipes/p2_moe.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    }
+  },
+  "controlled": {
+    "activation_checkpointing": "none",
+    "batch_size": 1,
+    "cost_formula_version": "fixed_terminal_matrix_v1",
+    "kv_bytes_per_element": 2,
+    "model.core.top_k": 8,
+    "model.num_kv_heads": 1,
+    "model.prefix.top_k": 8,
+    "model.suffix.top_k": 8,
+    "model.vocab_size": 151669,
+    "optimizer": {
+      "base_lr": 0.0012,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "expert_group_size": 1,
+      "expert_lr_multiplier": 1.0,
+      "expert_lr_scope": "core",
+      "max_norm": 1.0,
+      "name": "AdamW",
+      "weight_decay": 0.1,
+      "weight_decay_compensation": false,
+      "zero_weight_decay_roles": [
+        "norm",
+        "embedding",
+        "lm_head",
+        "router"
+      ]
+    },
+    "run.global_batch_positions": 1048576,
+    "run.master_dtype": "float32",
+    "run.mixed_precision_param": "bfloat16",
+    "run.objective": "terminal_ce_plus_router_aux",
+    "run.reduce_dtype": "float32",
+    "run.schedule": {
+      "coordinate": "successful_optimizer_updates",
+      "decay_ratio": 0.2,
+      "decay_type": "linear",
+      "min_lr_factor": 0.0,
+      "name": "warmup_stable_decay",
+      "total_steps": 4769,
+      "warmup_steps": 95
+    },
+    "run.schedule_total_steps": 4769,
+    "run.seed": 42,
+    "run.successful_updates": 4769,
+    "seq_len": 4096,
+    "training": {
+      "aux_reduction": "local_micro_call_mean",
+      "balance_coeff": 0.01,
+      "depth_log_std": 0.5,
+      "depth_mean": 4.0,
+      "depth_rule": "uniform_update_v1",
+      "depth_seed": 0,
+      "entropy_coeff": 0.0,
+      "grad_visits": null,
+      "num_visits": 1,
+      "objective": "terminal_ce",
+      "sampled_visits": [],
+      "z_loss_coeff": 0.0
+    }
+  },
+  "costs": {
+    "candidate": {
+      "calls": {
+        "attention": 18,
+        "backward_cells": 18,
+        "expert_assignments_per_input_token": 144,
+        "forward_cells": 18,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 18,
+        "recompute_cells": 0,
+        "router": 18
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173961216,
+          "attention_scores_values": 622854144,
+          "dense_ffn": 0,
+          "head": 640649856,
+          "input_adapter": 0,
+          "routed_experts": 700710912,
+          "router": 4460544
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2142636672,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86980608,
+          "attention_scores_values": 311427072,
+          "dense_ffn": 0,
+          "head": 320324928,
+          "input_adapter": 0,
+          "routed_experts": 350355456,
+          "router": 2230272
+        },
+        "forward_per_token": 1071318336,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 13164359712768,
+        "training_per_token": 3213955008
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25952256,
+        "bytes_per_cached_token": 6336,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 88,
+        "logical_slots": 18,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43490304,
+          "dense_ffn": 0,
+          "final_norm": 1056,
+          "input_adapter": 0,
+          "input_embedding": 160162464,
+          "lm_head": 160162464,
+          "norms": 38016,
+          "routed_experts": 1284636672,
+          "router": 1115136
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 44,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 28993536,
+              "dense_ffn": 0,
+              "norms": 25344,
+              "routed_experts": 642318336,
+              "router": 557568
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 671894784
+          },
+          "prefix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          },
+          "suffix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 160162464,
+        "lm_head": 160162464,
+        "non_input_embedding": 1489443648,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1329281184,
+        "unique_total": 1649606112,
+        "unique_trainable": 1649606112
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 73728,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    },
+    "reference": {
+      "calls": {
+        "attention": 12,
+        "backward_cells": 12,
+        "expert_assignments_per_input_token": 96,
+        "forward_cells": 12,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 12,
+        "recompute_cells": 0,
+        "router": 12
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173015040,
+          "attention_scores_values": 503316480,
+          "dense_ffn": 0,
+          "head": 776545280,
+          "input_adapter": 0,
+          "routed_experts": 637009920,
+          "router": 3932160
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2093818880,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86507520,
+          "attention_scores_values": 251658240,
+          "dense_ffn": 0,
+          "head": 388272640,
+          "input_adapter": 0,
+          "routed_experts": 318504960,
+          "router": 1966080
+        },
+        "forward_per_token": 1046909440,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 12864423198720,
+        "training_per_token": 3140728320
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25165824,
+        "bytes_per_cached_token": 6144,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 128,
+        "logical_slots": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43253760,
+          "dense_ffn": 0,
+          "final_norm": 1280,
+          "input_adapter": 0,
+          "input_embedding": 194136320,
+          "lm_head": 194136320,
+          "norms": 30720,
+          "routed_experts": 1274019840,
+          "router": 983040
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 64,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 43253760,
+              "dense_ffn": 0,
+              "norms": 30720,
+              "routed_experts": 1274019840,
+              "router": 983040
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 1318287360
+          },
+          "prefix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          },
+          "suffix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 194136320,
+        "lm_head": 194136320,
+        "non_input_embedding": 1512424960,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1318288640,
+        "unique_total": 1706561280,
+        "unique_trainable": 1706561280
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 49152,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    }
+  },
+  "data": null,
+  "endpoint": {
+    "candidate": 4769,
+    "kind": "successful_optimizer_updates",
+    "reference": 4769
+  },
+  "evaluation": null,
+  "matched": {
+    "logical_kv_bytes": {
+      "basis": "analytical_estimate",
+      "candidate": 25952256,
+      "reference": 25165824,
+      "relative_difference": 0.03125,
+      "relative_tolerance": 0.05
+    },
+    "training_flops_per_token": {
+      "basis": "analytical_estimate",
+      "candidate": 3213955008,
+      "reference": 3140728320,
+      "relative_difference": 0.02331519333706648,
+      "relative_tolerance": 0.05
+    },
+    "unique_non_embedding_parameters": {
+      "basis": "analytical_estimate",
+      "candidate": 1329281184,
+      "reference": 1318288640,
+      "relative_difference": 0.008338495581665635,
+      "relative_tolerance": 0.05
+    }
+  },
+  "measured-different": {},
+  "question": "Compare common held-out LM CE at the declared recipe resource budgets.",
+  "recipe_differences": {
+    "model.core.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.core.num_experts": {
+      "candidate": 44,
+      "reference": 64
+    },
+    "model.core.residual_scale": {
+      "candidate": 0.5,
+      "reference": 1.0
+    },
+    "model.dim": {
+      "candidate": 1056,
+      "reference": 1280
+    },
+    "model.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.num_heads": {
+      "candidate": 12,
+      "reference": 10
+    },
+    "model.prefix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.prefix.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.prefix_cells": {
+      "candidate": 3,
+      "reference": 0
+    },
+    "model.suffix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.suffix.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.suffix_cells": {
+      "candidate": 3,
+      "reference": 0
+    }
+  },
+  "schema_version": 1,
+  "scientific_conclusion": null,
+  "selection_rule": "Freeze arms, data/eval, seeds, endpoint and common held-out CE before observing quality.",
+  "tolerance_definition": "abs(candidate-reference)/reference <= tolerance; an engineering rule, not a paper tolerance.",
+  "unknown": {
+    "data": "Manifest/tokenizer revisions, split isolation, exposure and valid-token counts require run identities.",
+    "evaluation": "Held-out manifest/revision and evaluation masks must be frozen before quality comparison.",
+    "quality": "No held-out observations supplied; no scientific ranking or scaling-law conclusion.",
+    "runtime": "Native FLOPs, throughput, peak memory, and total training compute are not measured by this record."
+  }
+}
+--- m0 vs recipes/phase1/m3-adamw.json ---
+{
+  "arms": {
+    "candidate": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 2,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": {
+          "always_on_hidden_dim": null,
+          "hidden_dim": null,
+          "num_experts": null,
+          "residual_scale": 0.5,
+          "top_k": null
+        },
+        "dim": 1056,
+        "exit_distribution": false,
+        "hidden_dim": 384,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 6,
+        "num_experts": 88,
+        "num_heads": 12,
+        "num_kv_heads": 1,
+        "num_visits": 2,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 3,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 3,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m3-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "SMELT: 6 core layers of 88 experts, each visited twice, shared whole."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m3",
+        "base_recipe": "recipes/p2_smelt.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 2,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    },
+    "reference": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": null,
+        "dim": 1280,
+        "exit_distribution": false,
+        "hidden_dim": 432,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 64,
+        "num_heads": 10,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 0,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 0,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m0-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "Ordinary MoE baseline: 12 layers of 64 experts, top-8."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m0",
+        "base_recipe": "recipes/p2_moe.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    }
+  },
+  "controlled": {
+    "activation_checkpointing": "none",
+    "batch_size": 1,
+    "cost_formula_version": "fixed_terminal_matrix_v1",
+    "kv_bytes_per_element": 2,
+    "model.core.top_k": 8,
+    "model.num_kv_heads": 1,
+    "model.prefix.top_k": 8,
+    "model.suffix.top_k": 8,
+    "model.vocab_size": 151669,
+    "optimizer": {
+      "base_lr": 0.0012,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "expert_group_size": 1,
+      "expert_lr_multiplier": 1.0,
+      "expert_lr_scope": "core",
+      "max_norm": 1.0,
+      "name": "AdamW",
+      "weight_decay": 0.1,
+      "weight_decay_compensation": false,
+      "zero_weight_decay_roles": [
+        "norm",
+        "embedding",
+        "lm_head",
+        "router"
+      ]
+    },
+    "run.global_batch_positions": 1048576,
+    "run.master_dtype": "float32",
+    "run.mixed_precision_param": "bfloat16",
+    "run.objective": "terminal_ce_plus_router_aux",
+    "run.reduce_dtype": "float32",
+    "run.schedule": {
+      "coordinate": "successful_optimizer_updates",
+      "decay_ratio": 0.2,
+      "decay_type": "linear",
+      "min_lr_factor": 0.0,
+      "name": "warmup_stable_decay",
+      "total_steps": 4769,
+      "warmup_steps": 95
+    },
+    "run.schedule_total_steps": 4769,
+    "run.seed": 42,
+    "run.successful_updates": 4769,
+    "seq_len": 4096
+  },
+  "costs": {
+    "candidate": {
+      "calls": {
+        "attention": 18,
+        "backward_cells": 18,
+        "expert_assignments_per_input_token": 144,
+        "forward_cells": 18,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 18,
+        "recompute_cells": 0,
+        "router": 18
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173961216,
+          "attention_scores_values": 622854144,
+          "dense_ffn": 0,
+          "head": 640649856,
+          "input_adapter": 0,
+          "routed_experts": 700710912,
+          "router": 6690816
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2144866944,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86980608,
+          "attention_scores_values": 311427072,
+          "dense_ffn": 0,
+          "head": 320324928,
+          "input_adapter": 0,
+          "routed_experts": 350355456,
+          "router": 3345408
+        },
+        "forward_per_token": 1072433472,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 13178062503936,
+        "training_per_token": 3217300416
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25952256,
+        "bytes_per_cached_token": 6336,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 88,
+        "logical_slots": 18,
+        "num_kv_heads": 1,
+        "num_visits": 2
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 28993536,
+          "dense_ffn": 0,
+          "final_norm": 1056,
+          "input_adapter": 0,
+          "input_embedding": 160162464,
+          "lm_head": 160162464,
+          "norms": 25344,
+          "routed_experts": 1284636672,
+          "router": 1115136
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 88,
+            "owners": {
+              "attention": 6,
+              "expert_banks": 6,
+              "norm_pairs": 6,
+              "router": 6
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 14496768,
+              "dense_ffn": 0,
+              "norms": 12672,
+              "routed_experts": 642318336,
+              "router": 557568
+            },
+            "physical_banks": 6,
+            "top_k": 8,
+            "unique_total": 657385344
+          },
+          "prefix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          },
+          "suffix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 160162464,
+        "lm_head": 160162464,
+        "non_input_embedding": 1474934208,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1314771744,
+        "unique_total": 1635096672,
+        "unique_trainable": 1635096672
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 73728,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    },
+    "reference": {
+      "calls": {
+        "attention": 12,
+        "backward_cells": 12,
+        "expert_assignments_per_input_token": 96,
+        "forward_cells": 12,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 12,
+        "recompute_cells": 0,
+        "router": 12
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173015040,
+          "attention_scores_values": 503316480,
+          "dense_ffn": 0,
+          "head": 776545280,
+          "input_adapter": 0,
+          "routed_experts": 637009920,
+          "router": 3932160
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2093818880,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86507520,
+          "attention_scores_values": 251658240,
+          "dense_ffn": 0,
+          "head": 388272640,
+          "input_adapter": 0,
+          "routed_experts": 318504960,
+          "router": 1966080
+        },
+        "forward_per_token": 1046909440,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 12864423198720,
+        "training_per_token": 3140728320
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25165824,
+        "bytes_per_cached_token": 6144,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 128,
+        "logical_slots": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43253760,
+          "dense_ffn": 0,
+          "final_norm": 1280,
+          "input_adapter": 0,
+          "input_embedding": 194136320,
+          "lm_head": 194136320,
+          "norms": 30720,
+          "routed_experts": 1274019840,
+          "router": 983040
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 64,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 43253760,
+              "dense_ffn": 0,
+              "norms": 30720,
+              "routed_experts": 1274019840,
+              "router": 983040
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 1318287360
+          },
+          "prefix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          },
+          "suffix": {
+            "hidden_dim": 432,
+            "inference_logical_calls": 0,
+            "logical_calls": 0,
+            "num_experts": 64,
+            "owners": {
+              "attention": 0,
+              "expert_banks": 0,
+              "norm_pairs": 0,
+              "router": 0
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 0,
+              "dense_ffn": 0,
+              "norms": 0,
+              "routed_experts": 0,
+              "router": 0
+            },
+            "physical_banks": 0,
+            "top_k": 8,
+            "unique_total": 0
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 194136320,
+        "lm_head": 194136320,
+        "non_input_embedding": 1512424960,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1318288640,
+        "unique_total": 1706561280,
+        "unique_trainable": 1706561280
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 49152,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    }
+  },
+  "data": null,
+  "endpoint": {
+    "candidate": 4769,
+    "kind": "successful_optimizer_updates",
+    "reference": 4769
+  },
+  "evaluation": null,
+  "matched": {
+    "logical_kv_bytes": {
+      "basis": "analytical_estimate",
+      "candidate": 25952256,
+      "reference": 25165824,
+      "relative_difference": 0.03125,
+      "relative_tolerance": 0.05
+    },
+    "training_flops_per_token": {
+      "basis": "analytical_estimate",
+      "candidate": 3217300416,
+      "reference": 3140728320,
+      "relative_difference": 0.02438036283252924,
+      "relative_tolerance": 0.05
+    },
+    "unique_non_embedding_parameters": {
+      "basis": "analytical_estimate",
+      "candidate": 1314771744,
+      "reference": 1318288640,
+      "relative_difference": -0.002667773879929664,
+      "relative_tolerance": 0.05
+    }
+  },
+  "measured-different": {},
+  "question": "Compare common held-out LM CE at the declared recipe resource budgets.",
+  "recipe_differences": {
+    "inference.num_visits": {
+      "candidate": 2,
+      "reference": 1
+    },
+    "model.core.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.core.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.core.residual_scale": {
+      "candidate": 0.5,
+      "reference": 1.0
+    },
+    "model.dim": {
+      "candidate": 1056,
+      "reference": 1280
+    },
+    "model.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.num_cells": {
+      "candidate": 6,
+      "reference": 12
+    },
+    "model.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.num_heads": {
+      "candidate": 12,
+      "reference": 10
+    },
+    "model.num_visits": {
+      "candidate": 2,
+      "reference": 1
+    },
+    "model.prefix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.prefix.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.prefix_cells": {
+      "candidate": 3,
+      "reference": 0
+    },
+    "model.suffix.hidden_dim": {
+      "candidate": 384,
+      "reference": 432
+    },
+    "model.suffix.num_experts": {
+      "candidate": 88,
+      "reference": 64
+    },
+    "model.suffix_cells": {
+      "candidate": 3,
+      "reference": 0
+    },
+    "training.num_visits": {
+      "candidate": 2,
+      "reference": 1
+    }
+  },
+  "schema_version": 1,
+  "scientific_conclusion": null,
+  "selection_rule": "Freeze arms, data/eval, seeds, endpoint and common held-out CE before observing quality.",
+  "tolerance_definition": "abs(candidate-reference)/reference <= tolerance; an engineering rule, not a paper tolerance.",
+  "unknown": {
+    "data": "Manifest/tokenizer revisions, split isolation, exposure and valid-token counts require run identities.",
+    "evaluation": "Held-out manifest/revision and evaluation masks must be frozen before quality comparison.",
+    "quality": "No held-out observations supplied; no scientific ranking or scaling-law conclusion.",
+    "runtime": "Native FLOPs, throughput, peak memory, and total training compute are not measured by this record."
+  }
+}
+--- m4 vs m3 ---
+{
+  "arms": {
+    "candidate": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 2,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": {
+          "always_on_hidden_dim": null,
+          "hidden_dim": null,
+          "num_experts": null,
+          "residual_scale": 0.5,
+          "top_k": null
+        },
+        "dim": 1056,
+        "exit_distribution": false,
+        "hidden_dim": 384,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 6,
+        "num_experts": 88,
+        "num_heads": 12,
+        "num_kv_heads": 1,
+        "num_visits": 2,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 3,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 3,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m3-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "SMELT: 6 core layers of 88 experts, each visited twice, shared whole."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m3",
+        "base_recipe": "recipes/p2_smelt.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 2,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    },
+    "reference": {
+      "adaptations": [
+        "Common RMSNorm/RoPE/SwiGLU cells, softmax top-k with selected-weight normalization and dropless dispatch.",
+        "Common AdamW and independently owned input embedding/output head; no original-paper quality or scaling claim.",
+        "Publicly reconstructible DCLM replaces the original private corpus; the frozen manifest and tokenizer are separate comparison identities.",
+        "Physical active counts name one traversal of unique cells; repeated core calls still incur compute.",
+        "P2 public-stack intermediate/head geometry is selected by a predeclared 32-shape analytical budget screen, without quality observations.",
+        "SMELT expert count (default E88 instead of the paper's E96) is an explicit resource-matching adaptation; expert pool and head dimensions differ, so this is a recipe comparison, not a pure loop ablation.",
+        "Matrix initialization std=.02, unit norm scales and aux coefficient .01 are P2's; the schedule (95-update linear warmup, constant peak, last 20% linear to 0) and the AdamW or Muon settings are Track P2's."
+      ],
+      "evidence": [],
+      "inference": {
+        "cache": "logical_visit_slots",
+        "generation": "fixed_depth",
+        "num_visits": 1,
+        "qualification_evidence": [],
+        "readout": "terminal"
+      },
+      "model": {
+        "always_on_hidden_dim": 0,
+        "attention_per_visit": false,
+        "core": {
+          "always_on_hidden_dim": null,
+          "hidden_dim": null,
+          "num_experts": 44,
+          "residual_scale": 0.5,
+          "top_k": null
+        },
+        "dim": 1056,
+        "exit_distribution": false,
+        "hidden_dim": 384,
+        "init_std": 0.02,
+        "initial_state": "input",
+        "injection_decay": 1.0,
+        "injection_dt": 0.8047189562170501,
+        "injection_eps": 1e-06,
+        "injection_scale": 1.0,
+        "input_injection": "none",
+        "latent_init_std": 0.6324555320336759,
+        "latent_truncation": 3.0,
+        "lora_attention_rank": 0,
+        "lora_ffn_rank": 0,
+        "max_seq_len": 4096,
+        "memory_beta": 0.5,
+        "memory_scale": 0.5,
+        "norm_per_visit": false,
+        "num_cells": 12,
+        "num_experts": 88,
+        "num_heads": 12,
+        "num_kv_heads": 1,
+        "num_visits": 1,
+        "order": "stack",
+        "prefix": null,
+        "prefix_cells": 3,
+        "qk_norm": false,
+        "residual_scale": 1.0,
+        "rms_eps": 1e-06,
+        "rope_theta": 10000.0,
+        "router_per_visit": false,
+        "schema_version": 4,
+        "state_update": "residual",
+        "suffix": null,
+        "suffix_cells": 3,
+        "top_k": 8,
+        "visit_capacity": null,
+        "vocab_size": 151669
+      },
+      "name": "phase1-m4-adamw",
+      "optimizer": {
+        "base_lr": 0.0012,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "expert_group_size": 1,
+        "expert_lr_multiplier": 1.0,
+        "expert_lr_scope": "core",
+        "max_norm": 1.0,
+        "name": "AdamW",
+        "weight_decay": 0.1,
+        "weight_decay_compensation": false,
+        "zero_weight_decay_roles": [
+          "norm",
+          "embedding",
+          "lm_head",
+          "router"
+        ]
+      },
+      "preserved": [
+        "Untied twin of SMELT: 12 independent core layers of 44 experts (the 6 x 88 experts, untied)."
+      ],
+      "run": {
+        "activation_checkpointing": "none",
+        "checkpoint_interval": 477,
+        "data_infinite": false,
+        "global_batch_positions": 1048576,
+        "keep_latest_k": 0,
+        "local_batch_size": 16,
+        "manifest_identity": null,
+        "master_dtype": "float32",
+        "mixed_precision_param": "bfloat16",
+        "objective": "terminal_ce_plus_router_aux",
+        "panel": "phase1",
+        "reduce_dtype": "float32",
+        "schedule": {
+          "coordinate": "successful_optimizer_updates",
+          "decay_ratio": 0.2,
+          "decay_type": "linear",
+          "min_lr_factor": 0.0,
+          "name": "warmup_stable_decay",
+          "total_steps": 4769,
+          "warmup_steps": 95
+        },
+        "schedule_total_steps": 4769,
+        "seed": 42,
+        "seq_len": 4096,
+        "successful_updates": 4769,
+        "training_seeds": [
+          42
+        ],
+        "validation_infinite": false,
+        "validation_interval": 477,
+        "validation_label_tokens": 1000000
+      },
+      "schema_version": 1,
+      "source": {
+        "arm": "m4",
+        "base_recipe": "recipes/p2_smelt.json",
+        "kind": "phase1_arm",
+        "version": 1
+      },
+      "training": {
+        "aux_reduction": "local_micro_call_mean",
+        "balance_coeff": 0.01,
+        "depth_log_std": 0.5,
+        "depth_mean": 4.0,
+        "depth_rule": "uniform_update_v1",
+        "depth_seed": 0,
+        "entropy_coeff": 0.0,
+        "grad_visits": null,
+        "num_visits": 1,
+        "objective": "terminal_ce",
+        "sampled_visits": [],
+        "z_loss_coeff": 0.0
+      }
+    }
+  },
+  "controlled": {
+    "activation_checkpointing": "none",
+    "batch_size": 1,
+    "cost_formula_version": "fixed_terminal_matrix_v1",
+    "kv_bytes_per_element": 2,
+    "model.core.hidden_dim": 384,
+    "model.core.top_k": 8,
+    "model.dim": 1056,
+    "model.num_heads": 12,
+    "model.num_kv_heads": 1,
+    "model.prefix.hidden_dim": 384,
+    "model.prefix.top_k": 8,
+    "model.suffix.hidden_dim": 384,
+    "model.suffix.top_k": 8,
+    "model.vocab_size": 151669,
+    "optimizer": {
+      "base_lr": 0.0012,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "expert_group_size": 1,
+      "expert_lr_multiplier": 1.0,
+      "expert_lr_scope": "core",
+      "max_norm": 1.0,
+      "name": "AdamW",
+      "weight_decay": 0.1,
+      "weight_decay_compensation": false,
+      "zero_weight_decay_roles": [
+        "norm",
+        "embedding",
+        "lm_head",
+        "router"
+      ]
+    },
+    "run.global_batch_positions": 1048576,
+    "run.master_dtype": "float32",
+    "run.mixed_precision_param": "bfloat16",
+    "run.objective": "terminal_ce_plus_router_aux",
+    "run.reduce_dtype": "float32",
+    "run.schedule": {
+      "coordinate": "successful_optimizer_updates",
+      "decay_ratio": 0.2,
+      "decay_type": "linear",
+      "min_lr_factor": 0.0,
+      "name": "warmup_stable_decay",
+      "total_steps": 4769,
+      "warmup_steps": 95
+    },
+    "run.schedule_total_steps": 4769,
+    "run.seed": 42,
+    "run.successful_updates": 4769,
+    "seq_len": 4096
+  },
+  "costs": {
+    "candidate": {
+      "calls": {
+        "attention": 18,
+        "backward_cells": 18,
+        "expert_assignments_per_input_token": 144,
+        "forward_cells": 18,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 18,
+        "recompute_cells": 0,
+        "router": 18
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173961216,
+          "attention_scores_values": 622854144,
+          "dense_ffn": 0,
+          "head": 640649856,
+          "input_adapter": 0,
+          "routed_experts": 700710912,
+          "router": 6690816
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2144866944,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86980608,
+          "attention_scores_values": 311427072,
+          "dense_ffn": 0,
+          "head": 320324928,
+          "input_adapter": 0,
+          "routed_experts": 350355456,
+          "router": 3345408
+        },
+        "forward_per_token": 1072433472,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 13178062503936,
+        "training_per_token": 3217300416
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25952256,
+        "bytes_per_cached_token": 6336,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 88,
+        "logical_slots": 18,
+        "num_kv_heads": 1,
+        "num_visits": 2
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 28993536,
+          "dense_ffn": 0,
+          "final_norm": 1056,
+          "input_adapter": 0,
+          "input_embedding": 160162464,
+          "lm_head": 160162464,
+          "norms": 25344,
+          "routed_experts": 1284636672,
+          "router": 1115136
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 88,
+            "owners": {
+              "attention": 6,
+              "expert_banks": 6,
+              "norm_pairs": 6,
+              "router": 6
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 14496768,
+              "dense_ffn": 0,
+              "norms": 12672,
+              "routed_experts": 642318336,
+              "router": 557568
+            },
+            "physical_banks": 6,
+            "top_k": 8,
+            "unique_total": 657385344
+          },
+          "prefix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          },
+          "suffix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 160162464,
+        "lm_head": 160162464,
+        "non_input_embedding": 1474934208,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1314771744,
+        "unique_total": 1635096672,
+        "unique_trainable": 1635096672
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 73728,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    },
+    "reference": {
+      "calls": {
+        "attention": 18,
+        "backward_cells": 18,
+        "expert_assignments_per_input_token": 144,
+        "forward_cells": 18,
+        "head": 1,
+        "head_definition": "One terminal logical projection; chunked native head kernel-call count is runtime dependent.",
+        "inference_cells": 18,
+        "recompute_cells": 0,
+        "router": 18
+      },
+      "flops": {
+        "activation_checkpointing": "none",
+        "attention_convention": "Two dense S-by-S matrix products; no causal-triangle or document-mask discount.",
+        "attention_pairs_per_sequence": 16777216,
+        "backward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 173961216,
+          "attention_scores_values": 622854144,
+          "dense_ffn": 0,
+          "head": 640649856,
+          "input_adapter": 0,
+          "routed_experts": 700710912,
+          "router": 4460544
+        },
+        "backward_convention": "Two backward matrix products per forward matrix product; full BPTT.",
+        "backward_per_token": 2142636672,
+        "forward_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 86980608,
+          "attention_scores_values": 311427072,
+          "dense_ffn": 0,
+          "head": 320324928,
+          "input_adapter": 0,
+          "routed_experts": 350355456,
+          "router": 2230272
+        },
+        "forward_per_token": 1071318336,
+        "mac_to_flops": 2,
+        "normalization": "per_padded_input_position",
+        "recompute_components": {
+          "always_on_ffn": 0,
+          "attention_projections": 0,
+          "attention_scores_values": 0,
+          "dense_ffn": 0,
+          "head": 0,
+          "input_adapter": 0,
+          "routed_experts": 0,
+          "router": 0
+        },
+        "recompute_per_token": 0,
+        "training_per_forward_batch": 13164359712768,
+        "training_per_token": 3213955008
+      },
+      "formula_version": "fixed_terminal_matrix_v1",
+      "kind": "analytical_matrix_estimate",
+      "kv": {
+        "bytes_at_context": 25952256,
+        "bytes_per_cached_token": 6336,
+        "bytes_per_element": 2,
+        "definition": "K+V per logical call at the declared fixed inference depth; parameter sharing never merges cache slots. Excludes allocator overhead.",
+        "head_dim": 88,
+        "logical_slots": 18,
+        "num_kv_heads": 1,
+        "num_visits": 1
+      },
+      "parameters": {
+        "by_component": {
+          "always_on_ffn": 0,
+          "attention": 43490304,
+          "dense_ffn": 0,
+          "final_norm": 1056,
+          "input_adapter": 0,
+          "input_embedding": 160162464,
+          "lm_head": 160162464,
+          "norms": 38016,
+          "routed_experts": 1284636672,
+          "router": 1115136
+        },
+        "by_region": {
+          "core": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 12,
+            "logical_calls": 12,
+            "num_experts": 44,
+            "owners": {
+              "attention": 12,
+              "expert_banks": 12,
+              "norm_pairs": 12,
+              "router": 12
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 28993536,
+              "dense_ffn": 0,
+              "norms": 25344,
+              "routed_experts": 642318336,
+              "router": 557568
+            },
+            "physical_banks": 12,
+            "top_k": 8,
+            "unique_total": 671894784
+          },
+          "prefix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          },
+          "suffix": {
+            "hidden_dim": 384,
+            "inference_logical_calls": 3,
+            "logical_calls": 3,
+            "num_experts": 88,
+            "owners": {
+              "attention": 3,
+              "expert_banks": 3,
+              "norm_pairs": 3,
+              "router": 3
+            },
+            "parameters": {
+              "always_on_ffn": 0,
+              "attention": 7248384,
+              "dense_ffn": 0,
+              "norms": 6336,
+              "routed_experts": 321159168,
+              "router": 278784
+            },
+            "physical_banks": 3,
+            "top_k": 8,
+            "unique_total": 328692672
+          }
+        },
+        "definition": "unique_non_embedding excludes both independently owned input embedding and output head; all other owners counted once.",
+        "input_embedding": 160162464,
+        "lm_head": 160162464,
+        "non_input_embedding": 1489443648,
+        "trainable_definition": "Current unfrozen model default; an externally frozen model needs actual parameter inspection.",
+        "unique_non_embedding": 1329281184,
+        "unique_total": 1649606112,
+        "unique_trainable": 1649606112
+      },
+      "schema_version": 1,
+      "tokens": {
+        "batch_size": 1,
+        "logical_cell_positions_per_forward": 73728,
+        "padded_positions_per_forward": 4096,
+        "seq_len": 4096,
+        "valid_input_tokens": null,
+        "valid_label_tokens": null
+      },
+      "unknown": {
+        "actual_tokens": "Supply run counts for valid input/labels and document masking; this report uses padded positions.",
+        "measured_flops": "Native kernels, masks, padding and hardware need runtime measurement.",
+        "non_matmul_flops": "Norm/RoPE/softmax/top-k/CE/activations/residuals/dispatch are not counted.",
+        "optimizer_flops": "AdamW and distributed optimizer work are not estimated.",
+        "runtime_memory": "Activation, allocator, optimizer-state and communication memory are not inferred from KV."
+      }
+    }
+  },
+  "data": null,
+  "endpoint": {
+    "candidate": 4769,
+    "kind": "successful_optimizer_updates",
+    "reference": 4769
+  },
+  "evaluation": null,
+  "matched": {
+    "logical_kv_bytes": {
+      "basis": "analytical_estimate",
+      "candidate": 25952256,
+      "reference": 25952256,
+      "relative_difference": 0.0,
+      "relative_tolerance": 0.05
+    },
+    "training_flops_per_token": {
+      "basis": "analytical_estimate",
+      "candidate": 3217300416,
+      "reference": 3213955008,
+      "relative_difference": 0.0010409006945252173,
+      "relative_tolerance": 0.05
+    },
+    "unique_non_embedding_parameters": {
+      "basis": "analytical_estimate",
+      "candidate": 1314771744,
+      "reference": 1329281184,
+      "relative_difference": -0.010915252675388806,
+      "relative_tolerance": 0.05
+    }
+  },
+  "measured-different": {},
+  "question": "Compare common held-out LM CE at the declared recipe resource budgets.",
+  "recipe_differences": {
+    "inference.num_visits": {
+      "candidate": 2,
+      "reference": 1
+    },
+    "model.core.num_experts": {
+      "candidate": 88,
+      "reference": 44
+    },
+    "model.num_cells": {
+      "candidate": 6,
+      "reference": 12
+    },
+    "model.num_visits": {
+      "candidate": 2,
+      "reference": 1
+    },
+    "training.num_visits": {
+      "candidate": 2,
+      "reference": 1
+    }
+  },
+  "schema_version": 1,
+  "scientific_conclusion": null,
+  "selection_rule": "Freeze arms, data/eval, seeds, endpoint and common held-out CE before observing quality.",
+  "tolerance_definition": "abs(candidate-reference)/reference <= tolerance; an engineering rule, not a paper tolerance.",
+  "unknown": {
+    "data": "Manifest/tokenizer revisions, split isolation, exposure and valid-token counts require run identities.",
+    "evaluation": "Held-out manifest/revision and evaluation masks must be frozen before quality comparison.",
+    "quality": "No held-out observations supplied; no scientific ranking or scaling-law conclusion.",
+    "runtime": "Native FLOPs, throughput, peak memory, and total training compute are not measured by this record."
+  }
+}
+=== PYTEST (control/non-torch tests) ===
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+....................................................s................... [ 30%]
+............F..s.s...................................................... [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+.....................................................sss.......ss.s....s [ 70%]
+ss.sssssss................s....................F........................ [ 80%]
+.............................................................s.......... [ 91%]
+...............................................................s         [100%]
+=================================== FAILURES ===================================
+_________ test_atlas_runs_without_torch_and_reproduces_the_report_csv __________
+
+clean_python = PosixPath('/tmp/pytest-of-caja/pytest-0/clean0/bin/python')
+tmp_path = PosixPath('/tmp/pytest-of-caja/pytest-0/test_atlas_runs_without_torch_0')
+
+    def test_atlas_runs_without_torch_and_reproduces_the_report_csv(clean_python, tmp_path):
+        run(clean_python, "-c", NO_TORCH)
+        run(clean_python, "scripts/recipe_atlas.py", "--reference", "recipes/p1_moe.json", "--output", str(tmp_path))
+        # The report CSV was written before sandwich and relaxed joined the atlas; their rows come last.
+        published = (ROOT / "eval/atlas/atlas-p1.csv").read_bytes()
+        fresh = (tmp_path / "atlas.csv").read_bytes()
+>       assert fresh.startswith(published)
+E       assert False
+E        +  where False = <built-in method startswith of bytes object at 0x7973b996a010>(b'recipe,shape,dim,hidden_dim,num_experts,unique_non_embedding_parameters,training_flops_per_position,kv_bytes_per_tok...128,""passes"":4}",864,816,128,2180005057,9140808960,12288,2442089089,false,,2.058983578841734,4.963624037642383,2.2\n')
+E        +    where <built-in method startswith of bytes object at 0x7973b996a010> = b'recipe,shape,dim,hidden_dim,num_experts,unique_non_embedding_parameters,training_flops_per_position,kv_bytes_per_tok...8,""passes"":4}",864,816,128,2182756704,5750210880,12288,2444840736,false,,2.0628446905216093,2.7515384005444483,2.2\n'.startswith
+
+tests/comparison/test_torch_free_import.py:55: AssertionError
+________________ test_record_has_every_param_and_the_commit_tag ________________
+
+repo = <run_record_helpers.Repo object at 0x7973b62589b0>
+
+    def test_record_has_every_param_and_the_commit_tag(repo):
+        head = repo.git("rev-parse", "HEAD")
+        p = repo.run("method=a", "seed=2")
+        assert p.returncode == 0, p.stderr
+        r = repo.only_run()
+        params = cvsm(r)
+        assert set(params) == PARAMS
+        assert params["cvsm.commit"] == head
+        assert r.data.tags["mlflow.source.git.commit"] == head
+        assert params["cvsm.issue"] == "5" and params["cvsm.seed"] == "2" and params["cvsm.dirty"] == "false"
+        assert shlex.split(params["cvsm.command"])[-3:] == ["fake.py", "method=a", "seed=2"]
+        assert params["cvsm.host"] == socket.gethostname()
+        assert params["cvsm.gpus"] == "" and params["cvsm.exit_code"] == "0"
+        assert r.info.status == "FINISHED"
+        assert r.info.experiment_id == repo.exp_id
+        log = repo.artifact(r, "log.txt").read_text()
+        assert "hello stdout" in log and "hello stderr" in log
+>       assert repo.artifact(r, "cuda.txt").read_text() == "<unset>"  # leasing off: untouched
+E       AssertionError: assert '' == '<unset>'
+E         
+E         - <unset>
+
+tests/scripts/test_run.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED tests/comparison/test_torch_free_import.py::test_atlas_runs_without_torch_and_reproduces_the_report_csv
+FAILED tests/scripts/test_run.py::test_record_has_every_param_and_the_commit_tag
+2 failed, 688 passed, 96 skipped in 403.60s (0:06:43)
