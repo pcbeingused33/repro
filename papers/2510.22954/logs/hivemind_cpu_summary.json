@@ -1,0 +1,208 @@
+{
+  "elapsed_s": 333.2,
+  "o1_dataset_counts": {
+    "abs_rows": 750,
+    "abs_unique_queries": 50,
+    "abs_total_labels": 18570,
+    "abs_labels_per_item_min_max": [
+      23,
+      26
+    ],
+    "pair_rows": 500,
+    "pair_unique_queries": 50,
+    "pair_total_labels": 12530,
+    "pair_labels_per_item_min_max": [
+      25,
+      26
+    ],
+    "eval_queries": 100,
+    "taxonomy_rows": 26066,
+    "paper_ref": {
+      "abs_rows": 750,
+      "abs_queries": 50,
+      "abs_total_labels": 18750,
+      "pair_rows": 500,
+      "pair_queries": 50,
+      "pair_total_labels": 12500,
+      "eval_queries": 100
+    }
+  },
+  "o2_human_heterogeneity": {
+    "max_possible_entropy_bits": 2.3219,
+    "abs_entropy_bits": {
+      "mean": 1.6939,
+      "std": 0.3011,
+      "median": 1.6973,
+      "p10": 1.3097,
+      "p25": 1.4777,
+      "p75": 1.9215,
+      "p90": 2.0981,
+      "min": 0.7219,
+      "max": 2.3046
+    },
+    "abs_frac_entropy_gt_1_5": 0.7293,
+    "abs_frac_entropy_gt_1_0": 0.98,
+    "abs_rating_mean": {
+      "mean": 3.9247,
+      "std": 0.4798,
+      "median": 4.0,
+      "p10": 3.3172,
+      "p25": 3.72,
+      "p75": 4.2475,
+      "p90": 4.44,
+      "min": 1.76,
+      "max": 4.8
+    },
+    "abs_within_item_std": {
+      "mean": 0.9184,
+      "std": 0.2113,
+      "median": 0.9156,
+      "p10": 0.6401,
+      "p25": 0.7626,
+      "p75": 1.0613,
+      "p90": 1.204,
+      "min": 0.4,
+      "max": 1.5564
+    },
+    "pair_entropy_bits": {
+      "mean": 1.949,
+      "std": 0.2766,
+      "median": 2.0129,
+      "p10": 1.5901,
+      "p25": 1.8316,
+      "p75": 2.1503,
+      "p90": 2.2286,
+      "min": 0.7442,
+      "max": 2.3103
+    },
+    "pair_frac_entropy_gt_1_5": 0.924,
+    "pair_frac_entropy_gt_1_0": 0.992,
+    "pair_p_disagree": {
+      "mean": 0.3532,
+      "std": 0.1105,
+      "median": 0.38,
+      "p10": 0.18,
+      "p25": 0.2885,
+      "p75": 0.44,
+      "p90": 0.48,
+      "min": 0.02,
+      "max": 0.5
+    },
+    "pair_tie_fraction": {
+      "mean": 0.1851,
+      "std": 0.1497,
+      "median": 0.16,
+      "p10": 0.0,
+      "p25": 0.08,
+      "p75": 0.28,
+      "p90": 0.4,
+      "min": 0.0,
+      "max": 0.8
+    }
+  },
+  "o3_lm_calibration": {
+    "lm_model": "gpt2",
+    "full": {
+      "n": 750,
+      "spearman": 0.3114,
+      "spearman_p": 0.0,
+      "pearson": 0.3423,
+      "pearson_p": 0.0
+    },
+    "tukey_similar_quality": {
+      "k=3.0": {
+        "n": 745,
+        "spearman": 0.3011,
+        "spearman_p": 0.0,
+        "pearson": 0.3264,
+        "pearson_p": 0.0
+      },
+      "k=2.5": {
+        "n": 739,
+        "spearman": 0.2985,
+        "spearman_p": 0.0,
+        "pearson": 0.3327,
+        "pearson_p": 0.0
+      },
+      "k=2.0": {
+        "n": 731,
+        "spearman": 0.2967,
+        "spearman_p": 0.0,
+        "pearson": 0.3152,
+        "pearson_p": 0.0
+      },
+      "k=1.5": {
+        "n": 718,
+        "spearman": 0.2941,
+        "spearman_p": 0.0,
+        "pearson": 0.3193,
+        "pearson_p": 0.0
+      },
+      "k=1.0": {
+        "n": 695,
+        "spearman": 0.2851,
+        "spearman_p": 0.0,
+        "pearson": 0.3035,
+        "pearson_p": 0.0
+      },
+      "k=0.5": {
+        "n": 598,
+        "spearman": 0.2188,
+        "spearman_p": 0.0,
+        "pearson": 0.2446,
+        "pearson_p": 0.0
+      }
+    },
+    "high_disagreement_entropy": {
+      "top_100pct": {
+        "n": 750,
+        "spearman": 0.3114,
+        "spearman_p": 0.0,
+        "pearson": 0.3423,
+        "pearson_p": 0.0
+      },
+      "top_75pct": {
+        "n": 562,
+        "spearman": 0.2651,
+        "spearman_p": 0.0,
+        "pearson": 0.2879,
+        "pearson_p": 0.0
+      },
+      "top_50pct": {
+        "n": 375,
+        "spearman": 0.233,
+        "spearman_p": 1e-05,
+        "pearson": 0.2101,
+        "pearson_p": 4e-05
+      },
+      "top_30pct": {
+        "n": 225,
+        "spearman": 0.1033,
+        "spearman_p": 0.12225,
+        "pearson": 0.143,
+        "pearson_p": 0.032
+      },
+      "top_20pct": {
+        "n": 150,
+        "spearman": 0.1336,
+        "spearman_p": 0.10317,
+        "pearson": 0.1667,
+        "pearson_p": 0.04146
+      },
+      "top_16pct": {
+        "n": 120,
+        "spearman": 0.16,
+        "spearman_p": 0.08092,
+        "pearson": 0.2159,
+        "pearson_p": 0.01785
+      },
+      "top_10pct": {
+        "n": 75,
+        "spearman": 0.1394,
+        "spearman_p": 0.23303,
+        "pearson": 0.2742,
+        "pearson_p": 0.01727
+      }
+    }
+  }
+}
