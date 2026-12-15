@@ -25,3 +25,9 @@
 - **R3** if O1 and O2 match the paper on the official human-judgment datasets and O3 confirms calibration degradation on similar-quality and high-disagreement subsets.
 - **R2** if O1/O2 match but unreleased proprietary-model data or weak CPU LM signal prevents confirming O3.
 - **R4** if the official human datasets contradict reported counts or exhibit low-entropy consensus.
+
+## Execution status / deviations (added post-execution, 2026-12-14)
+- **O1**: Executed on all 4 official HF datasets (`750` absolute pairs, `500` pairwise triplets, `100` eval queries exact; per-item rater counts range `23–26` yielding `18,570` vs. nominal `18,750` and `12,530` vs. nominal `12,500`, and `26,066` taxonomy rows vs. `26,070`).
+- **O2**: Executed using the upstream `shannon_entropy` and `P_disagree` formulas; Figs. 7 & 9 in the paper are histograms without a printed scalar mean/median (`≈`).
+- **O3**: Executed with `gpt2` (124M) on CPU rather than the paper's unreleased `data/adhoc_save/` reward-model / LM-judge outputs (`≈`).
+- **Global verdict**: Downgraded to **R2** under the strict verdict rules (unreleased 70-model embeddings/scores and qualitative O2/O3 comparisons).
