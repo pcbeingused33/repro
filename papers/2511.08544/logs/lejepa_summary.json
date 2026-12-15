@@ -1,0 +1,121 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "vram_gb": 94.97,
+  "torch": "2.14.1+cu130",
+  "timm": "1.0.31",
+  "dataset": {
+    "name": "frgfm/imagenette",
+    "subset": "160px",
+    "train": 9469,
+    "val": 3925
+  },
+  "published_ref": {
+    "minimal_md_top1_acc": 0.907,
+    "epochs": 800,
+    "lamb": 0.02,
+    "V": 4,
+    "proj_dim": 16,
+    "bs": 256
+  },
+  "ablation_no_sigreg_50ep": {
+    "config": {
+      "lamb": 0.0,
+      "epochs": 50,
+      "V": 4,
+      "proj_dim": 16,
+      "lr": 0.002,
+      "bs": 256,
+      "seed": 0
+    },
+    "final_epoch": 50,
+    "final_acc": 0.214268,
+    "best_acc": 0.259618,
+    "best_epoch": 38,
+    "final_stats": {
+      "emb_std_mean": 0.342582,
+      "effective_rank": 1.36
+    },
+    "spearman_lejepa_loss_vs_acc": {
+      "rho": -0.481951,
+      "abs_rho": 0.481951,
+      "pvalue": 0.0004542217133501726
+    },
+    "nan_steps": 0,
+    "wall_s": 917.6,
+    "sec_per_epoch": 18.35,
+    "peak_vram_gb": 9.53,
+    "milestones": {
+      "1": {
+        "epoch": 1,
+        "test_acc": 0.188025,
+        "train_lejepa": 0.019336,
+        "train_sigreg": 103.125,
+        "train_inv": 0.019336,
+        "train_probe": 2.368228,
+        "elapsed_s": 20.9,
+        "emb_std_mean": 0.594832,
+        "effective_rank": 1.85
+      },
+      "10": {
+        "epoch": 10,
+        "test_acc": 0.204586,
+        "train_lejepa": 0.000171,
+        "train_sigreg": 103.0,
+        "train_inv": 0.000171,
+        "train_probe": 2.238349,
+        "elapsed_s": 185.8,
+        "emb_std_mean": 0.491338,
+        "effective_rank": 1.82
+      },
+      "25": {
+        "epoch": 25,
+        "test_acc": 0.223694,
+        "train_lejepa": 2.8e-05,
+        "train_sigreg": 103.0,
+        "train_inv": 2.8e-05,
+        "train_probe": 2.197326,
+        "elapsed_s": 460.3,
+        "emb_std_mean": 0.366656,
+        "effective_rank": 1.38
+      },
+      "50": {
+        "epoch": 50,
+        "test_acc": 0.214268,
+        "train_lejepa": 9e-06,
+        "train_sigreg": 103.0,
+        "train_inv": 9e-06,
+        "train_probe": 2.184071,
+        "elapsed_s": 917.6,
+        "emb_std_mean": 0.342582,
+        "effective_rank": 1.36
+      }
+    }
+  },
+  "lejepa_minimal_800ep": {
+    "config": {
+      "lamb": 0.02,
+      "epochs": 800,
+      "V": 4,
+      "proj_dim": 16,
+      "lr": 0.002,
+      "bs": 256,
+      "seed": 0
+    },
+    "progress_epoch": 600,
+    "latest": {
+      "epoch": 600,
+      "test_acc": 0.894777,
+      "train_lejepa": 0.087553,
+      "train_sigreg": 1.313802,
+      "train_inv": 0.062521,
+      "train_probe": 0.433646,
+      "elapsed_s": 10966.5,
+      "emb_std_mean": 0.63039,
+      "effective_rank": 28.03
+    },
+    "best_acc": 0.903185,
+    "best_epoch": 591,
+    "nan_steps": 0,
+    "peak_vram_gb": 9.53
+  }
+}

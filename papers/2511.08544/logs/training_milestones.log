@@ -1,0 +1,21 @@
+  [19:10:30] [ablation_no_sigreg_50ep] ep   1/50 | acc=18.80% (best=18.80%@1) | lejepa=0.0193 inv=0.0193 sigreg=103.1250 | 21s | std=0.594832 rank=1.85
+  [19:11:43] [ablation_no_sigreg_50ep] ep   5/50 | acc=20.97% (best=21.66%@4) | lejepa=0.0003 inv=0.0003 sigreg=103.0139 | 94s
+  [19:13:15] [ablation_no_sigreg_50ep] ep  10/50 | acc=20.46% (best=21.96%@9) | lejepa=0.0002 inv=0.0002 sigreg=103.0000 | 186s | std=0.491338 rank=1.82
+  [19:17:49] [ablation_no_sigreg_50ep] ep  25/50 | acc=22.37% (best=23.82%@18) | lejepa=0.0000 inv=0.0000 sigreg=103.0000 | 460s | std=0.366656 rank=1.38
+  [19:25:26] [ablation_no_sigreg_50ep] ep  50/50 | acc=21.43% (best=25.96%@38) | lejepa=0.0000 inv=0.0000 sigreg=103.0000 | 918s | std=0.342582 rank=1.36
+  [19:25:45] [lejepa_minimal_800ep] ep   1/800 | acc=22.11% (best=22.11%@1) | lejepa=0.7770 inv=0.4039 sigreg=19.0469 | 19s | std=0.51774 rank=3.87
+  [19:26:58] [lejepa_minimal_800ep] ep   5/800 | acc=23.95% (best=27.52%@4) | lejepa=0.5204 inv=0.3684 sigreg=7.9661 | 92s
+  [19:28:30] [lejepa_minimal_800ep] ep  10/800 | acc=26.32% (best=27.52%@4) | lejepa=0.4502 inv=0.3270 sigreg=6.4844 | 183s | std=0.305391 rank=4.7
+  [19:33:03] [lejepa_minimal_800ep] ep  25/800 | acc=40.28% (best=44.92%@24) | lejepa=0.3124 inv=0.2348 sigreg=4.1111 | 456s | std=0.232415 rank=7.96
+  [19:40:39] [lejepa_minimal_800ep] ep  50/800 | acc=53.63% (best=55.57%@48) | lejepa=0.2531 inv=0.1942 sigreg=3.1437 | 912s | std=0.201565 rank=10.07
+  [19:55:53] [lejepa_minimal_800ep] ep 100/800 | acc=69.15% (best=72.23%@97) | lejepa=0.1990 inv=0.1555 sigreg=2.3320 | 1826s | std=0.26012 rank=13.71
+  [20:11:05] [lejepa_minimal_800ep] ep 150/800 | acc=78.17% (best=78.57%@149) | lejepa=0.1731 inv=0.1340 sigreg=2.0924 | 2739s
+  [20:26:20] [lejepa_minimal_800ep] ep 200/800 | acc=81.99% (best=82.04%@183) | lejepa=0.1563 inv=0.1187 sigreg=2.0011 | 3653s | std=0.566623 rank=17.69
+  [20:41:34] [lejepa_minimal_800ep] ep 250/800 | acc=84.43% (best=85.10%@248) | lejepa=0.1407 inv=0.1061 sigreg=1.8349 | 4568s
+  [20:56:47] [lejepa_minimal_800ep] ep 300/800 | acc=84.66% (best=86.78%@295) | lejepa=0.1291 inv=0.0961 sigreg=1.7461 | 5481s
+  [21:12:02] [lejepa_minimal_800ep] ep 350/800 | acc=86.32% (best=87.44%@348) | lejepa=0.1215 inv=0.0904 sigreg=1.6504 | 6395s
+  [21:27:17] [lejepa_minimal_800ep] ep 400/800 | acc=87.39% (best=88.41%@389) | lejepa=0.1115 inv=0.0814 sigreg=1.5872 | 7310s | std=0.797211 rank=23.19
+  [21:42:32] [lejepa_minimal_800ep] ep 450/800 | acc=88.87% (best=89.15%@406) | lejepa=0.1039 inv=0.0760 sigreg=1.4746 | 8225s
+  [21:57:44] [lejepa_minimal_800ep] ep 500/800 | acc=89.43% (best=89.45%@465) | lejepa=0.1001 inv=0.0720 sigreg=1.4750 | 9138s
+  [22:12:58] [lejepa_minimal_800ep] ep 550/800 | acc=88.48% (best=89.86%@527) | lejepa=0.0918 inv=0.0658 sigreg=1.3663 | 10052s
+  [22:28:13] [lejepa_minimal_800ep] ep 600/800 | acc=89.48% (best=90.32%@591) | lejepa=0.0876 inv=0.0625 sigreg=1.3138 | 10966s | std=0.63039 rank=28.03

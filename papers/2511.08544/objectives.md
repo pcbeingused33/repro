@@ -24,3 +24,4 @@
 
 ## Execution status / deviations
 - **2026-12-14 (interrupted A100 run)**: An earlier Colab A100 run completed `ablation_no_sigreg_50ep` (`acc=9.38%, rank=1.03`) and reached `ep 250/800` on `lejepa_minimal_800ep` (`acc=84.31%`, `rank=17.13` at ep 200) before Colab reclaimed the VM at `02:24 UTC`. Will relaunch cleanly with periodic checkpoint/JSON sync once an A100/G4/L4 slot is free.
+- **2026-12-15 (Colab G4 run, published as R2)**: On `NVIDIA RTX PRO 6000 Blackwell` (`G4`), `ablation_no_sigreg_50ep` completed `50/50` (`21.43%`, `rank=1.36`) and `lejepa_minimal_800ep` reached `ep 600/800` (`best=90.32% @ ep 591`, `ep 600=89.48%`, `rank=28.03`, `0 NaNs`, `10,966.5 s`) before Colab reclaimed the G4 VM at `~3h 40m` (`~45` compute units). Not relaunched to stay within our 80-unit per-paper cap; O1 CPU `pytest` had `483` passed, `27` failed, `6` errors in `tests/test_epps_pulley.py` (`t_range` keyword mismatch). Global verdict: **R2**.

@@ -1,0 +1,1256 @@
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 10 packages in 4.72s
+Downloading torch (199.8MiB)
+Downloading sympy (6.0MiB)
+ Downloaded sympy
+ Downloaded torch
+Prepared 2 packages in 32.67s
+Installed 10 packages in 8.73s
+ + filelock==4.2.4
+ + fsspec==2026.9.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + mpmath==1.3.0
+ + networkx==3.7
+ + setuptools==78.1.0
+ + sympy==1.14.0
+ + torch==2.15.0+cpu
+ + typing-extensions==4.16.0
+Resolved 8 packages in 2.73s
+Downloading numpy (15.0MiB)
+Downloading scipy (33.7MiB)
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+ Downloaded numpy
+ Downloaded scipy
+Prepared 5 packages in 8.37s
+Installed 8 packages in 715ms
+ + iniconfig==2.3.1
+ + loguru==0.8.0
+ + numpy==2.5.5
+ + packaging==26.4
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + scipy==1.18.1
+Resolved 1 package in 1ms
+   Building lejepa @ file:///work
+      Built lejepa @ file:///work
+Prepared 1 package in 6.44s
+Installed 1 package in 207ms
+ + lejepa==0.0.1 (from file:///work)
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+..............F....FFFF.FFFFFFF...F..F....F......FFFFFFFEEEEEE.......... [ 41%]
+.............FF...FFF................................................... [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 83%]
+........................................................................ [ 97%]
+............                                                             [100%]
+==================================== ERRORS ====================================
+__ ERROR at setup of TestEppsPulleyWeightFunction.test_gaussian_weight_shape ___
+
+self = <test_epps_pulley.TestEppsPulleyWeightFunction object at 0x767bf1b32810>
+
+    @pytest.fixture
+    def ep_test_gaussian(self):
+>       return EppsPulley(weight_type="gaussian")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:413: TypeError
+___ ERROR at setup of TestEppsPulleyWeightFunction.test_uniform_weight_shape ___
+
+self = <test_epps_pulley.TestEppsPulleyWeightFunction object at 0x767bf1b32b40>
+
+    @pytest.fixture
+    def ep_test_uniform(self):
+>       return EppsPulley(weight_type="uniform")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:417: TypeError
+_ ERROR at setup of TestEppsPulleyWeightFunction.test_gaussian_weight_at_zero __
+
+self = <test_epps_pulley.TestEppsPulleyWeightFunction object at 0x767bf1b32660>
+
+    @pytest.fixture
+    def ep_test_gaussian(self):
+>       return EppsPulley(weight_type="gaussian")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:413: TypeError
+_ ERROR at setup of TestEppsPulleyWeightFunction.test_gaussian_weight_decreases _
+
+self = <test_epps_pulley.TestEppsPulleyWeightFunction object at 0x767bf1b30cb0>
+
+    @pytest.fixture
+    def ep_test_gaussian(self):
+>       return EppsPulley(weight_type="gaussian")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:413: TypeError
+__ ERROR at setup of TestEppsPulleyWeightFunction.test_uniform_weight_is_one ___
+
+self = <test_epps_pulley.TestEppsPulleyWeightFunction object at 0x767bf1b25370>
+
+    @pytest.fixture
+    def ep_test_uniform(self):
+>       return EppsPulley(weight_type="uniform")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:417: TypeError
+_ ERROR at setup of TestEppsPulleyWeightFunction.test_gaussian_weight_positive _
+
+self = <test_epps_pulley.TestEppsPulleyWeightFunction object at 0x767bf1b32420>
+
+    @pytest.fixture
+    def ep_test_gaussian(self):
+>       return EppsPulley(weight_type="gaussian")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:413: TypeError
+=================================== FAILURES ===================================
+__________ TestEppsPulley.test_standard_normal_samples_low_statistic ___________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b283e0>
+ep_test = EppsPulley()
+standard_normal_samples_2d = tensor([[ 1.9269,  1.4873,  0.9007, -2.1055,  0.6784],
+        [-1.2345, -0.0431, -1.6047, -0.7521,  1.6487],
+        ...0.4318],
+        [-1.4668,  2.1603,  1.7390,  0.0260, -0.2825],
+        [ 0.9983, -1.2250, -1.0715,  0.7783, -1.7697]])
+
+    def test_standard_normal_samples_low_statistic(
+        self, ep_test, standard_normal_samples_2d
+    ):
+        """Test that N(0,1) samples produce low test statistics."""
+        result = ep_test(standard_normal_samples_2d)
+        # N(0,1) samples should have small statistics (good fit)
+>       assert (result < 1.0).all(), f"Statistics too high for N(0,1) data: {result}"
+E       AssertionError: Statistics too high for N(0,1) data: tensor([0.0524, 1.1432, 0.6236, 0.3046, 0.4017])
+E       assert tensor(False)
+E        +  where tensor(False) = <built-in method all of Tensor object at 0x767bf0b98140>()
+E        +    where <built-in method all of Tensor object at 0x767bf0b98140> = tensor([0.0524, 1.1432, 0.6236, 0.3046, 0.4017]) < 1.0.all
+
+tests/test_epps_pulley.py:66: AssertionError
+_______________ TestEppsPulley.test_different_t_ranges[t_range0] _______________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2ed80>
+t_range = (-2, 2)
+
+    @pytest.mark.parametrize("t_range", [(-2, 2), (-3, 3), (-5, 5), (-10, 10)])
+    def test_different_t_ranges(self, t_range):
+        """Test with different t ranges."""
+>       ep_test = EppsPulley(t_range=t_range)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 't_range'
+
+tests/test_epps_pulley.py:113: TypeError
+_______________ TestEppsPulley.test_different_t_ranges[t_range1] _______________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2f0b0>
+t_range = (-3, 3)
+
+    @pytest.mark.parametrize("t_range", [(-2, 2), (-3, 3), (-5, 5), (-10, 10)])
+    def test_different_t_ranges(self, t_range):
+        """Test with different t ranges."""
+>       ep_test = EppsPulley(t_range=t_range)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 't_range'
+
+tests/test_epps_pulley.py:113: TypeError
+_______________ TestEppsPulley.test_different_t_ranges[t_range2] _______________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2ea80>
+t_range = (-5, 5)
+
+    @pytest.mark.parametrize("t_range", [(-2, 2), (-3, 3), (-5, 5), (-10, 10)])
+    def test_different_t_ranges(self, t_range):
+        """Test with different t ranges."""
+>       ep_test = EppsPulley(t_range=t_range)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 't_range'
+
+tests/test_epps_pulley.py:113: TypeError
+_______________ TestEppsPulley.test_different_t_ranges[t_range3] _______________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2eb10>
+t_range = (-10, 10)
+
+    @pytest.mark.parametrize("t_range", [(-2, 2), (-3, 3), (-5, 5), (-10, 10)])
+    def test_different_t_ranges(self, t_range):
+        """Test with different t ranges."""
+>       ep_test = EppsPulley(t_range=t_range)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 't_range'
+
+tests/test_epps_pulley.py:113: TypeError
+__________________ TestEppsPulley.test_different_n_points[10] __________________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2e6c0>, n_points = 10
+
+    @pytest.mark.parametrize("n_points", [5, 10, 20, 50])
+    def test_different_n_points(self, n_points):
+        """Test with different numbers of integration points."""
+>       ep_test = EppsPulley(n_points=n_points)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), t_max = 3, n_points = 10, integration = 'trapezoid'
+
+    def __init__(
+        self, t_max: float = 3, n_points: int = 17, integration: str = "trapezoid"
+    ):
+        super().__init__()
+>       assert n_points % 2 == 1
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+lejepa/univariate/epps_pulley.py:66: AssertionError
+__________________ TestEppsPulley.test_different_n_points[20] __________________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2e2d0>, n_points = 20
+
+    @pytest.mark.parametrize("n_points", [5, 10, 20, 50])
+    def test_different_n_points(self, n_points):
+        """Test with different numbers of integration points."""
+>       ep_test = EppsPulley(n_points=n_points)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), t_max = 3, n_points = 20, integration = 'trapezoid'
+
+    def __init__(
+        self, t_max: float = 3, n_points: int = 17, integration: str = "trapezoid"
+    ):
+        super().__init__()
+>       assert n_points % 2 == 1
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+lejepa/univariate/epps_pulley.py:66: AssertionError
+__________________ TestEppsPulley.test_different_n_points[50] __________________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2e510>, n_points = 50
+
+    @pytest.mark.parametrize("n_points", [5, 10, 20, 50])
+    def test_different_n_points(self, n_points):
+        """Test with different numbers of integration points."""
+>       ep_test = EppsPulley(n_points=n_points)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), t_max = 3, n_points = 50, integration = 'trapezoid'
+
+    def __init__(
+        self, t_max: float = 3, n_points: int = 17, integration: str = "trapezoid"
+    ):
+        super().__init__()
+>       assert n_points % 2 == 1
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+lejepa/univariate/epps_pulley.py:66: AssertionError
+_____________ TestEppsPulley.test_different_weight_types[gaussian] _____________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b280e0>
+weight_type = 'gaussian'
+
+    @pytest.mark.parametrize("weight_type", ["gaussian", "uniform"])
+    def test_different_weight_types(self, weight_type):
+        """Test with different weight functions."""
+>       ep_test = EppsPulley(weight_type=weight_type)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:135: TypeError
+_____________ TestEppsPulley.test_different_weight_types[uniform] ______________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b28380>
+weight_type = 'uniform'
+
+    @pytest.mark.parametrize("weight_type", ["gaussian", "uniform"])
+    def test_different_weight_types(self, weight_type):
+        """Test with different weight functions."""
+>       ep_test = EppsPulley(weight_type=weight_type)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:135: TypeError
+________________ TestEppsPulley.test_invalid_weight_type_raises ________________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b28830>
+
+    def test_invalid_weight_type_raises(self):
+        """Test that invalid weight_type raises error."""
+>       ep_test = EppsPulley(weight_type="invalid")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:145: TypeError
+________________ TestEppsPulley.test_more_points_more_accurate _________________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2e270>
+
+    def test_more_points_more_accurate(self):
+        """Test that more integration points give different (potentially more accurate) results."""
+        torch.manual_seed(42)
+        x = torch.randn(200, 2)
+    
+        ep_few = EppsPulley(n_points=5)
+>       ep_many = EppsPulley(n_points=50)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), t_max = 3, n_points = 50, integration = 'trapezoid'
+
+    def __init__(
+        self, t_max: float = 3, n_points: int = 17, integration: str = "trapezoid"
+    ):
+        super().__init__()
+>       assert n_points % 2 == 1
+               ^^^^^^^^^^^^^^^^^
+E       AssertionError
+
+lejepa/univariate/epps_pulley.py:66: AssertionError
+____________________ TestEppsPulley.test_large_sample_size _____________________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2fe60>
+ep_test = EppsPulley()
+
+    def test_large_sample_size(self, ep_test):
+        """Test with large sample size."""
+        torch.manual_seed(42)
+        x = torch.randn(5000, 3)
+        result = ep_test(x)
+        assert result.shape == (3,)
+        assert torch.isfinite(result).all()
+        # Large N(0,1) sample should have low statistic
+>       assert (result < 0.1).all()
+E       assert tensor(False)
+E        +  where tensor(False) = <built-in method all of Tensor object at 0x767bf0b09540>()
+E        +    where <built-in method all of Tensor object at 0x767bf0b09540> = tensor([1.5983, 0.2393, 1.4263]) < 0.1.all
+
+tests/test_epps_pulley.py:195: AssertionError
+_________________ TestEppsPulley.test_different_dtypes[dtype1] _________________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b2d3a0>
+dtype = torch.float64
+
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+    def test_different_dtypes(self, dtype):
+        """Test with different floating point dtypes."""
+        ep_test = EppsPulley()
+        x = torch.randn(100, 3, dtype=dtype)
+>       result = ep_test(x)
+                 ^^^^^^^^^^
+
+tests/test_epps_pulley.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1787: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1798: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lejepa/univariate/epps_pulley.py:99: in forward
+    return (err @ self.weights) * N * self.world_size
+            ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x767bf1af4ef0>
+func = <method 'matmul' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0000e+00, 3.2687e-04, 1.3009e-03, 2.8824e-03, 4.9689e-03, 7.4045e-03,
+         1.0021e-02, 1.2653e-02, 1.5...3201, 0.2831, 0.2416, 0.1992, 0.1585, 0.1217,
+        0.0903, 0.0647, 0.0447, 0.0298, 0.0192, 0.0120, 0.0072, 0.0021]))
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: addmv input tensors must have the same dtype, but got Float, Double, and Float
+
+.venv/lib/python3.12/site-packages/torch/utils/_device.py:122: RuntimeError
+__________ TestEppsPulley.test_perfect_standard_normal_low_statistic ___________
+
+self = <test_epps_pulley.TestEppsPulley object at 0x767bf1b33d10>
+ep_test = EppsPulley()
+
+    def test_perfect_standard_normal_low_statistic(self, ep_test):
+        """Test that large N(0,1) sample has low statistic."""
+        torch.manual_seed(42)
+        x = torch.randn(5000, 5)
+        result = ep_test(x)
+        # Should have very low statistics (good fit)
+>       assert (result < 0.05).all(), f"Large N(0,1) should have low stat: {result}"
+E       AssertionError: Large N(0,1) should have low stat: tensor([0.8270, 1.0226, 0.8551, 0.4142, 1.8978])
+E       assert tensor(False)
+E        +  where tensor(False) = <built-in method all of Tensor object at 0x767bf0cea6c0>()
+E        +    where <built-in method all of Tensor object at 0x767bf0cea6c0> = tensor([0.8270, 1.0226, 0.8551, 0.4142, 1.8978]) < 0.05.all
+
+tests/test_epps_pulley.py:266: AssertionError
+_________ TestEppsPulleyCharacteristicFunction.test_empirical_cf_shape _________
+
+self = <test_epps_pulley.TestEppsPulleyCharacteristicFunction object at 0x767bf1b2f440>
+ep_test = EppsPulley()
+
+    def test_empirical_cf_shape(self, ep_test):
+        """Test empirical CF returns correct shape."""
+        x = torch.randn(100, 3)
+        t = torch.linspace(-3, 3, 10)
+    
+>       cf = ep_test.empirical_cf(x, t)
+             ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:337: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), name = 'empirical_cf'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'EppsPulley' object has no attribute 'empirical_cf'
+
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1976: AttributeError
+______ TestEppsPulleyCharacteristicFunction.test_empirical_cf_is_complex _______
+
+self = <test_epps_pulley.TestEppsPulleyCharacteristicFunction object at 0x767bf1b2eb70>
+ep_test = EppsPulley()
+
+    def test_empirical_cf_is_complex(self, ep_test):
+        """Test that empirical CF returns complex values."""
+        x = torch.randn(100, 2)
+        t = torch.linspace(-3, 3, 10)
+    
+>       cf = ep_test.empirical_cf(x, t)
+             ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), name = 'empirical_cf'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'EppsPulley' object has no attribute 'empirical_cf'
+
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1976: AttributeError
+________ TestEppsPulleyCharacteristicFunction.test_empirical_cf_at_zero ________
+
+self = <test_epps_pulley.TestEppsPulleyCharacteristicFunction object at 0x767bf1b28b60>
+ep_test = EppsPulley()
+
+    def test_empirical_cf_at_zero(self, ep_test):
+        """Test that empirical CF at t=0 equals 1."""
+        x = torch.randn(100, 3)
+        t = torch.tensor([0.0])
+    
+>       cf = ep_test.empirical_cf(x, t)
+             ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), name = 'empirical_cf'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'EppsPulley' object has no attribute 'empirical_cf'
+
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1976: AttributeError
+___ TestEppsPulleyCharacteristicFunction.test_empirical_cf_magnitude_bounded ___
+
+self = <test_epps_pulley.TestEppsPulleyCharacteristicFunction object at 0x767bf1b28590>
+ep_test = EppsPulley()
+
+    def test_empirical_cf_magnitude_bounded(self, ep_test):
+        """Test that |empirical CF| <= 1."""
+        x = torch.randn(100, 3)
+        t = torch.linspace(-5, 5, 20)
+    
+>       cf = ep_test.empirical_cf(x, t)
+             ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:368: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), name = 'empirical_cf'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'EppsPulley' object has no attribute 'empirical_cf'
+
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1976: AttributeError
+__________ TestEppsPulleyCharacteristicFunction.test_normal_cf_shape ___________
+
+self = <test_epps_pulley.TestEppsPulleyCharacteristicFunction object at 0x767bf1b33cb0>
+ep_test = EppsPulley()
+
+    def test_normal_cf_shape(self, ep_test):
+        """Test normal CF returns correct shape."""
+        t = torch.linspace(-3, 3, 10)
+    
+>       cf = ep_test.normal_cf(t, mu=0.0, sigma=1.0)
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), name = 'normal_cf'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'EppsPulley' object has no attribute 'normal_cf'
+
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1976: AttributeError
+_________ TestEppsPulleyCharacteristicFunction.test_normal_cf_at_zero __________
+
+self = <test_epps_pulley.TestEppsPulleyCharacteristicFunction object at 0x767bf1b33320>
+ep_test = EppsPulley()
+
+    def test_normal_cf_at_zero(self, ep_test):
+        """Test that normal CF at t=0 equals 1."""
+        t = torch.tensor([0.0])
+    
+>       cf = ep_test.normal_cf(t, mu=0.0, sigma=1.0)
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), name = 'normal_cf'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'EppsPulley' object has no attribute 'normal_cf'
+
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1976: AttributeError
+_________ TestEppsPulleyCharacteristicFunction.test_normal_cf_formula __________
+
+self = <test_epps_pulley.TestEppsPulleyCharacteristicFunction object at 0x767bf1b32c30>
+ep_test = EppsPulley()
+
+    def test_normal_cf_formula(self, ep_test):
+        """Test normal CF formula for N(0,1)."""
+        t = torch.tensor([1.0, 2.0])
+    
+>       cf = ep_test.normal_cf(t, mu=0.0, sigma=1.0)
+             ^^^^^^^^^^^^^^^^^
+
+tests/test_epps_pulley.py:398: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = EppsPulley(), name = 'normal_cf'
+
+    def __getattr__(self, name: str) -> Union[Tensor, "Module"]:
+        if "_parameters" in self.__dict__:
+            _parameters = self.__dict__["_parameters"]
+            if name in _parameters:
+                return _parameters[name]
+        if "_buffers" in self.__dict__:
+            _buffers = self.__dict__["_buffers"]
+            if name in _buffers:
+                return _buffers[name]
+        if "_modules" in self.__dict__:
+            modules = self.__dict__["_modules"]
+            if name in modules:
+                return modules[name]
+>       raise AttributeError(
+            f"'{type(self).__name__}' object has no attribute '{name}'"
+        )
+E       AttributeError: 'EppsPulley' object has no attribute 'normal_cf'
+
+.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1976: AttributeError
+_______________ TestEppsPulleyEdgeCases.test_very_narrow_t_range _______________
+
+self = <test_epps_pulley.TestEppsPulleyEdgeCases object at 0x767bf1b23d10>
+
+    def test_very_narrow_t_range(self):
+        """Test with very narrow t range."""
+>       ep_test = EppsPulley(t_range=(-0.5, 0.5))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 't_range'
+
+tests/test_epps_pulley.py:573: TypeError
+________________ TestEppsPulleyEdgeCases.test_very_wide_t_range ________________
+
+self = <test_epps_pulley.TestEppsPulleyEdgeCases object at 0x767bf1b24f50>
+
+    def test_very_wide_t_range(self):
+        """Test with very wide t range."""
+>       ep_test = EppsPulley(t_range=(-20, 20))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 't_range'
+
+tests/test_epps_pulley.py:583: TypeError
+_________ TestEppsPulleyStatistical.test_convergence_with_sample_size __________
+
+self = <test_epps_pulley.TestEppsPulleyStatistical object at 0x767bf1b2f950>
+ep_test = EppsPulley()
+
+    def test_convergence_with_sample_size(self, ep_test):
+        """Test that statistic decreases with sample size for N(0,1)."""
+        torch.manual_seed(42)
+    
+        x_small = torch.randn(100, 1)
+        x_large = torch.randn(2000, 1)
+    
+        stat_small = ep_test(x_small)[0]
+        stat_large = ep_test(x_large)[0]
+    
+        # Larger sample should have smaller statistic (better estimate)
+        # This is probabilistic, so not always true
+        # Just check both are reasonable
+        assert stat_small < 0.5
+>       assert stat_large < 0.3
+E       assert tensor(0.3151) < 0.3
+
+tests/test_epps_pulley.py:670: AssertionError
+___________ TestEppsPulleyComparison.test_gaussian_vs_uniform_weight ___________
+
+self = <test_epps_pulley.TestEppsPulleyComparison object at 0x767bf1b1c1d0>
+
+    def test_gaussian_vs_uniform_weight(self):
+        """Test that gaussian and uniform weights give different results."""
+        torch.manual_seed(42)
+        x = torch.randn(200, 2)
+    
+>       ep_gaussian = EppsPulley(weight_type="gaussian")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 'weight_type'
+
+tests/test_epps_pulley.py:681: TypeError
+_____ TestEppsPulleyComparison.test_wider_range_includes_more_information ______
+
+self = <test_epps_pulley.TestEppsPulleyComparison object at 0x767bf1b1c530>
+
+    def test_wider_range_includes_more_information(self):
+        """Test that wider t-range captures more information."""
+        torch.manual_seed(42)
+        # Use non-normal data
+        x = torch.rand(200, 2)
+    
+>       ep_narrow = EppsPulley(t_range=(-1, 1))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: EppsPulley.__init__() got an unexpected keyword argument 't_range'
+
+tests/test_epps_pulley.py:698: TypeError
+=============================== warnings summary ===============================
+tests/test_bhep.py:26
+  /work/tests/test_bhep.py:26: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+tests/test_bhep.py:51
+  /work/tests/test_bhep.py:51: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:57
+  /work/tests/test_bhep.py:57: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:63
+  /work/tests/test_bhep.py:63: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:69
+  /work/tests/test_bhep.py:69: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:77
+  /work/tests/test_bhep.py:77: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:84
+  /work/tests/test_bhep.py:84: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:95
+  /work/tests/test_bhep.py:95: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:104
+  /work/tests/test_bhep.py:104: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:113
+  /work/tests/test_bhep.py:113: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:121
+  /work/tests/test_bhep.py:121: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:131
+  /work/tests/test_bhep.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:139
+  /work/tests/test_bhep.py:139: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:151
+  /work/tests/test_bhep.py:151: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:161
+  /work/tests/test_bhep.py:161: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:176
+  /work/tests/test_bhep.py:176: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:189
+  /work/tests/test_bhep.py:189: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:201
+  /work/tests/test_bhep.py:201: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:216
+  /work/tests/test_bhep.py:216: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:224
+  /work/tests/test_bhep.py:224: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:232
+  /work/tests/test_bhep.py:232: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:241
+  /work/tests/test_bhep.py:241: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:251
+  /work/tests/test_bhep.py:251: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:261
+  /work/tests/test_bhep.py:261: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:271
+  /work/tests/test_bhep.py:271: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:284
+  /work/tests/test_bhep.py:284: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:295
+  /work/tests/test_bhep.py:295: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:305
+  /work/tests/test_bhep.py:305: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:314
+  /work/tests/test_bhep.py:314: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:324
+  /work/tests/test_bhep.py:324: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:334
+  /work/tests/test_bhep.py:334: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:343
+  /work/tests/test_bhep.py:343: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:352
+  /work/tests/test_bhep.py:352: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:366
+  /work/tests/test_bhep.py:366: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:386
+  /work/tests/test_bhep.py:386: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:398
+  /work/tests/test_bhep.py:398: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_bhep.py:410
+  /work/tests/test_bhep.py:410: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:46
+  /work/tests/test_hz.py:46: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:52
+  /work/tests/test_hz.py:52: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:61
+  /work/tests/test_hz.py:61: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:69
+  /work/tests/test_hz.py:69: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:80
+  /work/tests/test_hz.py:80: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:86
+  /work/tests/test_hz.py:86: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:92
+  /work/tests/test_hz.py:92: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:98
+  /work/tests/test_hz.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:104
+  /work/tests/test_hz.py:104: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:110
+  /work/tests/test_hz.py:110: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:116
+  /work/tests/test_hz.py:116: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:128
+  /work/tests/test_hz.py:128: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:135
+  /work/tests/test_hz.py:135: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:143
+  /work/tests/test_hz.py:143: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:151
+  /work/tests/test_hz.py:151: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:160
+  /work/tests/test_hz.py:160: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:167
+  /work/tests/test_hz.py:167: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:176
+  /work/tests/test_hz.py:176: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:193
+  /work/tests/test_hz.py:193: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:204
+  /work/tests/test_hz.py:204: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:213
+  /work/tests/test_hz.py:213: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:222
+  /work/tests/test_hz.py:222: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:230
+  /work/tests/test_hz.py:230: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:238
+  /work/tests/test_hz.py:238: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:247
+  /work/tests/test_hz.py:247: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:258
+  /work/tests/test_hz.py:258: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:267
+  /work/tests/test_hz.py:267: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:277
+  /work/tests/test_hz.py:277: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:288
+  /work/tests/test_hz.py:288: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:297
+  /work/tests/test_hz.py:297: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:307
+  /work/tests/test_hz.py:307: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:317
+  /work/tests/test_hz.py:317: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:331
+  /work/tests/test_hz.py:331: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:348
+  /work/tests/test_hz.py:348: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:355
+  /work/tests/test_hz.py:355: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:364
+  /work/tests/test_hz.py:364: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:371
+  /work/tests/test_hz.py:371: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:379
+  /work/tests/test_hz.py:379: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:387
+  /work/tests/test_hz.py:387: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:395
+  /work/tests/test_hz.py:395: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:405
+  /work/tests/test_hz.py:405: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:414
+  /work/tests/test_hz.py:414: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:423
+  /work/tests/test_hz.py:423: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:434
+  /work/tests/test_hz.py:434: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:445
+  /work/tests/test_hz.py:445: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:453
+  /work/tests/test_hz.py:453: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:465
+  /work/tests/test_hz.py:465: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:473
+  /work/tests/test_hz.py:473: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:481
+  /work/tests/test_hz.py:481: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:491
+  /work/tests/test_hz.py:491: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:502
+  /work/tests/test_hz.py:502: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:513
+  /work/tests/test_hz.py:513: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:521
+  /work/tests/test_hz.py:521: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:528
+  /work/tests/test_hz.py:528: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:538
+  /work/tests/test_hz.py:538: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:556
+  /work/tests/test_hz.py:556: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:578
+  /work/tests/test_hz.py:578: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:590
+  /work/tests/test_hz.py:590: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:608
+  /work/tests/test_hz.py:608: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:620
+  /work/tests/test_hz.py:620: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:637
+  /work/tests/test_hz.py:637: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:649
+  /work/tests/test_hz.py:649: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:661
+  /work/tests/test_hz.py:661: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_hz.py:682
+  /work/tests/test_hz.py:682: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_utils.py:9
+  /work/tests/test_utils.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_utils.py:70
+  /work/tests/test_utils.py:70: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_utils.py:99
+  /work/tests/test_utils.py:99: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_utils.py:230
+  /work/tests/test_utils.py:230: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_utils.py:288
+  /work/tests/test_utils.py:288: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_utils.py:325
+  /work/tests/test_utils.py:325: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+tests/test_anderson_darling.py::TestAndersonDarling::test_comparison_with_scipy_single_column
+  /work/tests/test_anderson_darling.py:229: FutureWarning: As of SciPy 1.17, users must choose a p-value calculation method by providing the `method` parameter. `method='interpolate'` interpolates the p-value from pre-calculated tables; `method` may also be an instance of `MonteCarloMethod` to approximate the p-value via Monte Carlo simulation. When `method` is specified, the result object will include a `pvalue` attribute and not attributes `critical_value`, `significance_level`, or `fit_result`. Beginning in 1.19.0, these other attributes will no longer be available, and a p-value will always be computed according to one of the available `method` options.
+    scipy_result = stats.anderson(x[:, 0].numpy(), dist="norm")
+
+tests/test_anderson_darling.py::TestAndersonDarling::test_comparison_with_scipy_multiple_columns
+  /work/tests/test_anderson_darling.py:244: FutureWarning: As of SciPy 1.17, users must choose a p-value calculation method by providing the `method` parameter. `method='interpolate'` interpolates the p-value from pre-calculated tables; `method` may also be an instance of `MonteCarloMethod` to approximate the p-value via Monte Carlo simulation. When `method` is specified, the result object will include a `pvalue` attribute and not attributes `critical_value`, `significance_level`, or `fit_result`. Beginning in 1.19.0, these other attributes will no longer be available, and a p-value will always be computed according to one of the available `method` options.
+    scipy_result = stats.anderson(x[:, i].numpy(), dist="norm")
+
+tests/test_hz.py::TestHZ::test_bandwidth_warning_small_sample
+  /work/tests/test_hz.py:108: UserWarning: Dimensionality (3) is high relative to sample size (5). Ratio D/N = 0.60 > 0.1. Test power may be reduced. Consider dimension reduction.
+    HZ.compute_bandwidth(n_samples=5, n_dims=3)
+
+tests/test_hz.py::TestHZ::test_single_sample
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Sample size 1 is very small (< 10). The Henze-Zirkler test may not be reliable. Consider collecting more data or using a different test.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::TestHZ::test_single_sample
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Dimensionality (2) is high relative to sample size (1). Ratio D/N = 2.00 > 0.1. Test power may be reduced. Consider dimension reduction.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::TestHZ::test_identical_points
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Dimensionality (2) is high relative to sample size (10). Ratio D/N = 0.20 > 0.1. Test power may be reduced. Consider dimension reduction.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::TestHZ::test_two_samples
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Sample size 2 is very small (< 10). The Henze-Zirkler test may not be reliable. Consider collecting more data or using a different test.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::TestHZ::test_two_samples
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Dimensionality (2) is high relative to sample size (2). Ratio D/N = 1.00 > 0.1. Test power may be reduced. Consider dimension reduction.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::test_various_dimensions[15]
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Dimensionality (15) is high relative to sample size (100). Ratio D/N = 0.15 > 0.1. Test power may be reduced. Consider dimension reduction.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::test_various_dimensions[20]
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Dimensionality (20) is high relative to sample size (100). Ratio D/N = 0.20 > 0.1. Test power may be reduced. Consider dimension reduction.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::test_multiple_dimensions_same_instance[50-10]
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Dimensionality (10) is high relative to sample size (50). Ratio D/N = 0.20 > 0.1. Test power may be reduced. Consider dimension reduction.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_hz.py::test_multiple_dimensions_same_instance[50-10]
+  /work/lejepa/multivariate/hz.py:383: UserWarning: Dimensionality (12) is high relative to sample size (50). Ratio D/N = 0.24 > 0.1. Test power may be reduced. Consider dimension reduction.
+    optimal_beta = self.compute_bandwidth(n_samples=N, n_dims=D)
+
+tests/test_jarque_bera.py::TestExtendedJarqueBera::test_empty_columns
+  /work/.venv/lib/python3.12/site-packages/torch/utils/_device.py:122: UserWarning: var(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/ReduceOps.cpp:1927.)
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_standard_normal_samples_low_statistic
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_t_ranges[t_range0]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_t_ranges[t_range1]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_t_ranges[t_range2]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_t_ranges[t_range3]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_n_points[10]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_n_points[20]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_n_points[50]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_weight_types[gaussian]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_weight_types[uniform]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_invalid_weight_type_raises
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_more_points_more_accurate
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_large_sample_size - as...
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_different_dtypes[dtype1]
+FAILED tests/test_epps_pulley.py::TestEppsPulley::test_perfect_standard_normal_low_statistic
+FAILED tests/test_epps_pulley.py::TestEppsPulleyCharacteristicFunction::test_empirical_cf_shape
+FAILED tests/test_epps_pulley.py::TestEppsPulleyCharacteristicFunction::test_empirical_cf_is_complex
+FAILED tests/test_epps_pulley.py::TestEppsPulleyCharacteristicFunction::test_empirical_cf_at_zero
+FAILED tests/test_epps_pulley.py::TestEppsPulleyCharacteristicFunction::test_empirical_cf_magnitude_bounded
+FAILED tests/test_epps_pulley.py::TestEppsPulleyCharacteristicFunction::test_normal_cf_shape
+FAILED tests/test_epps_pulley.py::TestEppsPulleyCharacteristicFunction::test_normal_cf_at_zero
+FAILED tests/test_epps_pulley.py::TestEppsPulleyCharacteristicFunction::test_normal_cf_formula
+FAILED tests/test_epps_pulley.py::TestEppsPulleyEdgeCases::test_very_narrow_t_range
+FAILED tests/test_epps_pulley.py::TestEppsPulleyEdgeCases::test_very_wide_t_range
+FAILED tests/test_epps_pulley.py::TestEppsPulleyStatistical::test_convergence_with_sample_size
+FAILED tests/test_epps_pulley.py::TestEppsPulleyComparison::test_gaussian_vs_uniform_weight
+FAILED tests/test_epps_pulley.py::TestEppsPulleyComparison::test_wider_range_includes_more_information
+ERROR tests/test_epps_pulley.py::TestEppsPulleyWeightFunction::test_gaussian_weight_shape
+ERROR tests/test_epps_pulley.py::TestEppsPulleyWeightFunction::test_uniform_weight_shape
+ERROR tests/test_epps_pulley.py::TestEppsPulleyWeightFunction::test_gaussian_weight_at_zero
+ERROR tests/test_epps_pulley.py::TestEppsPulleyWeightFunction::test_gaussian_weight_decreases
+ERROR tests/test_epps_pulley.py::TestEppsPulleyWeightFunction::test_uniform_weight_is_one
+ERROR tests/test_epps_pulley.py::TestEppsPulleyWeightFunction::test_gaussian_weight_positive
+27 failed, 483 passed, 120 warnings, 6 errors in 10.37s
