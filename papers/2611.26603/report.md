@@ -54,3 +54,4 @@ None in upstream `src/` (no patch). Our script added resumable downloads (`curl 
 - **Wall-clock**: `36 min` for the final full run on Colab Tesla T4.
 - **Colab compute**: **`0.68` units** final run (`1.60` units cumulative including earlier troubleshooting). Peak VRAM: `0.77 GB` (`depthpro2-s`) and `5.52 GB` (`depthpro2-h`).
 - **Peak local disk**: `72 MB` prior to cleaning `tmp/`.
+- **Authors notified**: `SIN AVISAR` (upstream GitHub repo has issues and discussions disabled; HF Community available at `apple/DepthPro2` pending manual posting or email).

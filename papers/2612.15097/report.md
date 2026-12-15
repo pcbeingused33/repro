@@ -54,3 +54,4 @@ Zero modifications to upstream repository files (`git diff` empty). Environment 
 - **Compute**: **14.74 Colab compute units** total across initial diagnostic run without `fla` (3.74 u.), cancelled BRIGHT/aops attempt (0.80 u.), SSH drop at 49 min (2.23 u.), and final detached `nohup` run (7.51 u. + 0.46 u. session billing delta).
 - **Wall-clock time**: ~2h53m final run (28m `LongEmbed` fast-5 + 35m 25 compact text tasks + 1h28m `narrativeqa`) + 28m audio run.
 - **Peak local disk**: **31 MB** (datasets and weights lived on ephemeral Colab VM disk).
+- **Authors notified**: [Tencent/WeMM-Embedding#22](https://github.com/Tencent/WeMM-Embedding/issues/22) (verified `OPEN`, 2026-12-14).

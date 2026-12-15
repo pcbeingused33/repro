@@ -46,3 +46,4 @@ Zero edits to upstream source (`git diff` empty). Our Colab script (`scripts/run
 - **Compute**: **3.12 Colab compute units** total (0.29 u. initial run stopped by missing `SHA256SUMS` + 2.83 u. full 1h10m benchmark run).
 - **Wall-clock time**: 1h10m (48s setup + 3m 24 GB dataset download/extract + 2m `prepare.py` + 51m51s `run.py` on 18,836 frames + 2m `evaluate.py`).
 - **Peak local disk**: **165 MB** (24 GB VBR data and 4.6 GB checkpoint stayed on ephemeral Colab disk).
+- **Authors notified**: [Robbyant/lingbot-map-v2#11](https://github.com/Robbyant/lingbot-map-v2/issues/11) (verified `OPEN`, 2026-12-14).

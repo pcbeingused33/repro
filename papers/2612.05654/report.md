@@ -55,3 +55,4 @@ Zero edits to repository source (`git diff` empty). Within the local sandbox env
 ## Cost
 - **Hardware**: Local CPU (4 threads, 10 GB RAM cap, 0 GPU).
 - **Peak disk**: **19 GB** before cleaning `tmp/` and `.lake` build caches.
+- **Authors notified**: [TensorLean/TensorLean#15](https://github.com/TensorLean/TensorLean/issues/15) (verified `OPEN`, 2026-12-14).
