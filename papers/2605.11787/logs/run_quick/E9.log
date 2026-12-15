@@ -1,0 +1,6 @@
+[     0.1s] === e9_pyrochlore started; output /logs/run_quick/e9_pyrochlore_20261214_213225
+[     1.6s] S=1 printed couplings: eigenvalue <= -1.6380246425 vs published -1.632985: contradiction True (margin 5.040e-03)
+[     1.9s] S=1 printed couplings, sector [0, 0, 0, 2, 0, 2] (d=2495): lowest eigenvalue -1.63298666 (floating point) vs published -1.632985
+[     1.9s] S=1 printed couplings, sector [0, 2, 2, 0, 2, 2] (d=51315): lowest eigenvalue -1.63298489 (floating point) vs published -1.632985
+[     2.6s] S=1 landscape at c1=0.0539751, c3=0.0828827: lowest class [0, 0, 0, 0, 0, 0] at -1.63434644 (33 classes evaluated, floating point)
+[     2.6s] === finished in 2.6s

@@ -1,0 +1,127 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+....................ssssss..s........................................... [  8%]
+............................................ssssssssssssssssss.......... [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+......................................................................s. [ 18%]
+....ssssss.............................s...........s..s................. [ 21%]
+.............s.s.ss..s.ss..ss...s.......s...ss......s.s......s.......... [ 24%]
+....s..s..............................s.s.ss..s.ss..ss...s.......s...ss. [ 26%]
+.....s.s......s........s.....s..s..............................s.s.ss..s [ 29%]
+.ss..ss...s.......s...ss...............s................................ [ 32%]
+........................................................s.ss...s..s..... [ 34%]
+....................................ss.................................. [ 37%]
+............................................s..............sssssssssssss [ 40%]
+..s..............................................s.....s.......s........ [ 42%]
+..............s..sssssssssss.s.......................................... [ 45%]
+....................................sssssssssssss................ssss... [ 48%]
+.sss.....s........s.....s..s.....s....s............s.................... [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................s...........................ss.s..s............. [ 64%]
+.........ssss........................................................... [ 66%]
+.............ss......................................................... [ 69%]
+......................................ss................................ [ 72%]
+..................................ssssss................................ [ 74%]
+..s......F.............................................................. [ 77%]
+.........s.............................................................. [ 80%]
+........................................................................ [ 83%]
+..................................................................ss..s. [ 85%]
+...s............s...........................s........s........s......... [ 88%]
+........................................................................ [ 91%]
+............................................................s.s......... [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............s....s.....                                                [100%]
+=================================== FAILURES ===================================
+____________________ test_cli_certify_from_recorded_bundle _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-caja/pytest-1/test_cli_certify_from_recorded0')
+chain = (ModelSpec(n_sites=8, local=LocalSpace(kind='spin', q=2, spin='1/2', convention='spin', n_max=0, jw_string=''), terms=...2.43945489e-19],
+       [ 3.46944695e-17, -4.09067341e-17, -3.08148791e-33,
+         2.37169225e-19]], shape=(256, 4)))
+
+    def test_cli_certify_from_recorded_bundle(tmp_path, chain):
+        spec, H, w, V = chain
+        path = str(tmp_path / "cli.bundle")
+        with ce.record(spec, path) as rec:
+            rec.capture(w, V, H)
+        env = dict(os.environ)
+        env.pop("PYTHONSAFEPATH", None)
+        r = subprocess.run([sys.executable, "-m", "certify_ed.cli", "certify", "--from", path, "--only", "S1,S2",
+                            "--reason", "test"], cwd=ROOT, capture_output=True, text=True, env=env)
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert "S2.eigenpairs" in r.stdout and "CERTIFIED" in r.stdout
+        assert os.path.exists(os.path.join(path, "certificate.json"))
+        # the conform subcommand accepts it too
+        r = subprocess.run([sys.executable, "-m", "certify_ed.cli", "conform", path], cwd=ROOT, capture_output=True,
+                           text=True, env=env)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: bundle: /tmp/pytest-of-caja/pytest-1/test_cli_certify_from_recorded0/cli.bundle
+E           [  ok] layout               eigenvalues.npz, eigenvectors.npz, operator.npz, spec.json, meta.json
+E           [  ok] meta_schema          valid
+E           [  ok] import               4 eigenvalues, eigenvectors yes, operator yes, spec yes, kind lowest
+E           [  ok] certify              S1 CERTIFIED, S2 CERTIFIED, S3 CERTIFIED, S4 CERTIFIED, S8 CERTIFIED
+E           [FAIL] certificate_schema   certificate does not conform to certify-ed/certificate/2.1: statements/3/seconds: -1.775461 is less than the minimum of 0; timing/total_seconds: -1.6676170825958252 is less than the minimum of 0
+E         NOT CONFORMANT
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/work/.venv/bin/python', '-m', 'certify_ed.cli', 'conform', '/tmp/pytest-of-caja/pytest-1/test...he minimum of 0; timing/total_seconds: -1.6676170825958252 is less than the minimum of 0\nNOT CONFORMANT\n', stderr='').returncode
+
+tests/test_recorder.py:88: AssertionError
+=============================== warnings summary ===============================
+tests/test_envcapture.py::test_a_certificate_after_the_matrix_market_reader
+  /work/tests/test_envcapture.py:580: DeprecationWarning: The default value for `spmatrix` is changing to `False` in v1.20.
+               That means the default return type will be a sparse array.
+               Unless you use * instead of @, ** for matrix power, or you depend
+               on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
+               See the spmatrix to sparray migration guide for details.
+               https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+               
+    scipy.io.mmread(p)                                         # registers SciPy's mmio controller in threadpoolctl
+
+tests/test_exact_dot_range.py::test_random_vectors_at_the_top_of_the_range
+tests/test_exact_dot_range.py::test_beyond_the_range_stays_not_finite
+  /work/certify_ed/fp.py:867: RuntimeWarning: overflow encountered in multiply
+    prod = a * b
+
+tests/test_exact_dot_range.py::test_rayleigh_interval_at_the_top_of_the_range
+tests/test_independent_check.py::test_huge_claimed_vector_gives_no_finite_enclosure
+  /work/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2820: RuntimeWarning: overflow encountered in multiply
+    s = (x.conj() * x).real
+
+tests/test_exact_dot_range.py::test_rayleigh_interval_at_the_top_of_the_range
+tests/test_exact_dot_range.py::test_statements_decided_at_the_top_of_the_range
+tests/test_independent_check.py::test_norm2_lower_is_zero_when_the_squared_norm_overflows
+tests/test_independent_check.py::test_huge_claimed_vector_gives_no_finite_enclosure
+  /work/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+    sqnorm = x.dot(x)
+
+tests/test_labels_underflow.py::test_labels_hook_adds_the_model_shift_term_only_when_sigma_is_positive
+  /work/certify_ed/fp.py:137: RuntimeWarning: overflow encountered in add
+    return np.nextafter(np.add(a, b), np.inf)
+
+tests/test_records_3_4.py::test_write_bundle_without_nonzero_imaginary_parts_writes_no_field
+  /work/certify_ed/precision.py:714: ComplexWarning: Casting complex values to real discards the imaginary part
+    out = np.array(values, dtype=float)
+
+tests/test_single_precision.py::test_widening_entries_carry_the_source_hash_and_lists_are_treated_like_arrays
+tests/test_single_precision.py::test_widening_entries_carry_the_source_hash_and_lists_are_treated_like_arrays
+  /work/certify_ed/certify.py:1948: FutureWarning: Input has data type int64, but the output has been cast to float64.  In the future, the output data type will match the input. To avoid this warning, set the `dtype` parameter to `None` to have the output dtype match the input, or set it to the desired output data type.
+    certify_quantum_numbers(ec, X, sp.diags(sdiag), name, lattice=lattice,
+
+tests/test_version_floors.py::test_linalg_eigh_matches_scipy_on_a_1x1_matrix[float16]
+  /work/tests/test_version_floors.py:91: DeprecationWarning: Calling eigh with arguments of dtype=float16 (a.dtype.char = 'e') is deprecated in SciPy 1.18.0 and will be removed in SciPy 1.20.0. Please cast array inputs to one of np.float{32,64} or np.complex{64,128} manually.
+    w_ref, X_ref = la.eigh(a, driver="ev")
+
+tests/test_version_floors.py::test_linalg_eigh_matches_scipy_on_a_1x1_matrix[bool]
+  /work/tests/test_version_floors.py:91: DeprecationWarning: Calling eigh with arguments of dtype=bool (a.dtype.char = '?') is deprecated in SciPy 1.18.0 and will be removed in SciPy 1.20.0. Please cast array inputs to one of np.float{32,64} or np.complex{64,128} manually.
+    w_ref, X_ref = la.eigh(a, driver="ev")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_recorder.py::test_cli_certify_from_recorded_bundle - Assert...
+1 failed, 2504 passed, 188 skipped, 15 warnings in 310.33s (0:05:10)

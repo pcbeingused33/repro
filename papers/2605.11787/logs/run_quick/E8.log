@@ -1,0 +1,20 @@
+[     0.1s] === e8_symveig_comparison started; output /logs/run_quick/e8_symveig_comparison_20261214_213254
+[     0.1s] symveig source: /work/legacy/symveig_1_0_0
+[     0.1s] 1D Heisenberg OBC L=4: symveig 9.33e-15 (0.00s), certify_ed 1.24e-14 (0.00s), ratio 0.8; medians 7.7e-15 / 5.6e-15; complete True, reference outside by 0.0e+00
+[     0.1s] 1D Heisenberg OBC L=6: symveig 6.26e-14 (0.00s), certify_ed 3.38e-14 (0.00s), ratio 1.9; medians 6.0e-14 / 1.5e-14; complete True, reference outside by 0.0e+00
+[     0.2s] 1D Heisenberg OBC L=8: symveig 4.56e-13 (0.00s), certify_ed 1.19e-13 (0.01s), ratio 3.8; medians 4.5e-13 / 5.2e-14; complete True, reference outside by 0.0e+00
+[     0.8s] 1D Heisenberg OBC L=10: symveig 3.44e-12 (0.04s), certify_ed 4.99e-13 (0.10s), ratio 6.9; medians 3.0e-12 / 2.0e-13; complete True, reference outside by 0.0e+00
+[    24.1s] 1D Heisenberg OBC L=12: symveig 2.64e-11 (1.67s), certify_ed 2.13e-12 (2.02s), ratio 12.4; medians 2.3e-11 / 8.1e-13; complete True, reference outside by 0.0e+00
+[    24.2s] 1D Heisenberg PBC L=4: symveig 1.15e-14 (0.00s), certify_ed 1.51e-14 (0.00s), ratio 0.8; medians 1.0e-14 / 9.8e-15; complete True, reference outside by 0.0e+00
+[    24.2s] 1D Heisenberg PBC L=6: symveig 6.88e-14 (0.00s), certify_ed 4.45e-14 (0.01s), ratio 1.5; medians 5.5e-14 / 2.8e-14; complete True, reference outside by 0.0e+00
+[    24.4s] 1D Heisenberg PBC L=8: symveig 4.88e-13 (0.01s), certify_ed 1.39e-13 (0.07s), ratio 3.5; medians 4.1e-13 / 8.3e-14; complete True, reference outside by 0.0e+00
+[    25.2s] 1D Heisenberg PBC L=10: symveig 3.64e-12 (0.05s), certify_ed 6.23e-13 (0.34s), ratio 5.8; medians 3.1e-12 / 3.1e-13; complete True, reference outside by 0.0e+00
+[    51.0s] 1D Heisenberg PBC L=12: symveig 2.77e-11 (1.63s), certify_ed 2.72e-12 (4.15s), ratio 10.1; medians 2.4e-11 / 1.2e-12; complete True, reference outside by 0.0e+00
+[    51.0s] 1D J1-J2 PBC L=4: symveig 1.20e-14 (0.00s), certify_ed 2.26e-14 (0.00s), ratio 0.5; medians 1.2e-14 / 1.7e-14; complete True, reference outside by 0.0e+00
+[    51.1s] 1D J1-J2 PBC L=6: symveig 7.42e-14 (0.00s), certify_ed 5.13e-14 (0.01s), ratio 1.4; medians 7.2e-14 / 3.7e-14; complete True, reference outside by 0.0e+00
+[    51.3s] 1D J1-J2 PBC L=8: symveig 5.30e-13 (0.00s), certify_ed 2.30e-13 (0.06s), ratio 2.3; medians 4.4e-13 / 1.0e-13; complete True, reference outside by 0.0e+00
+[    52.0s] 1D J1-J2 PBC L=10: symveig 3.99e-12 (0.04s), certify_ed 6.78e-13 (0.29s), ratio 5.9; medians 3.4e-12 / 3.9e-13; complete True, reference outside by 0.0e+00
+[    75.5s] 1D J1-J2 PBC L=12: symveig 3.05e-11 (1.65s), certify_ed 3.67e-12 (1.81s), ratio 8.3; medians 2.7e-11 / 1.5e-12; complete True, reference outside by 0.0e+00
+[    75.9s] 2D Heisenberg 3x3 PBC L=9: symveig 1.67e-12 (0.01s), certify_ed 8.36e-13 (0.26s), ratio 2.0; medians 1.7e-12 / 3.8e-13; complete True, reference outside by 0.0e+00
+[    99.1s] 2D Heisenberg 4x3 PBC L=12: symveig 3.84e-11 (1.57s), certify_ed 6.99e-12 (4.12s), ratio 5.5; medians 3.4e-11 / 2.0e-12; complete True, reference outside by 0.0e+00
+[    99.1s] === finished in 99.1s

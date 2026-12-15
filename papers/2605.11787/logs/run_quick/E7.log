@@ -1,0 +1,35 @@
+[     0.0s] === e7_exact_benchmarks started; output /logs/run_quick/e7_exact_benchmarks_20261214_213157
+[     1.4s]     sector {'Tx': 0, 'Ty': 0, 'spin_flip': 0}: dim 441
+[     1.7s]     sector {'Tx': 0, 'Ty': 0, 'spin_flip': 1}: dim 381
+[     2.0s]     sector {'Tx': 0, 'Ty': 1, 'spin_flip': 0}: dim 392
+[     2.3s]     sector {'Tx': 0, 'Ty': 1, 'spin_flip': 1}: dim 408
+[     2.7s]     sector {'Tx': 0, 'Ty': 2, 'spin_flip': 0}: dim 430
+[     3.0s]     sector {'Tx': 0, 'Ty': 2, 'spin_flip': 1}: dim 386
+[     3.3s]     sector {'Tx': 0, 'Ty': 3, 'spin_flip': 0}: dim 392
+[     3.6s]     sector {'Tx': 0, 'Ty': 3, 'spin_flip': 1}: dim 408
+[     3.9s]     sector {'Tx': 1, 'Ty': 0, 'spin_flip': 0}: dim 392
+[     4.2s]     sector {'Tx': 1, 'Ty': 0, 'spin_flip': 1}: dim 408
+[     4.5s]     sector {'Tx': 1, 'Ty': 1, 'spin_flip': 0}: dim 392
+[     4.9s]     sector {'Tx': 1, 'Ty': 1, 'spin_flip': 1}: dim 408
+[     5.2s]     sector {'Tx': 1, 'Ty': 2, 'spin_flip': 0}: dim 392
+[     5.5s]     sector {'Tx': 1, 'Ty': 2, 'spin_flip': 1}: dim 408
+[     5.9s]     sector {'Tx': 1, 'Ty': 3, 'spin_flip': 0}: dim 392
+[     6.2s]     sector {'Tx': 1, 'Ty': 3, 'spin_flip': 1}: dim 408
+[     6.6s]     sector {'Tx': 2, 'Ty': 0, 'spin_flip': 0}: dim 430
+[     6.9s]     sector {'Tx': 2, 'Ty': 0, 'spin_flip': 1}: dim 386
+[     7.3s]     sector {'Tx': 2, 'Ty': 1, 'spin_flip': 0}: dim 392
+[     7.7s]     sector {'Tx': 2, 'Ty': 1, 'spin_flip': 1}: dim 408
+[     8.1s]     sector {'Tx': 2, 'Ty': 2, 'spin_flip': 0}: dim 430
+[     8.4s]     sector {'Tx': 2, 'Ty': 2, 'spin_flip': 1}: dim 386
+[     8.7s]     sector {'Tx': 2, 'Ty': 3, 'spin_flip': 0}: dim 392
+[     9.1s]     sector {'Tx': 2, 'Ty': 3, 'spin_flip': 1}: dim 408
+[     9.4s]     sector {'Tx': 3, 'Ty': 0, 'spin_flip': 0}: dim 392
+[     9.8s]     sector {'Tx': 3, 'Ty': 0, 'spin_flip': 1}: dim 408
+[    10.1s]     sector {'Tx': 3, 'Ty': 1, 'spin_flip': 0}: dim 392
+[    10.4s]     sector {'Tx': 3, 'Ty': 1, 'spin_flip': 1}: dim 408
+[    10.8s]     sector {'Tx': 3, 'Ty': 2, 'spin_flip': 0}: dim 392
+[    11.2s]     sector {'Tx': 3, 'Ty': 2, 'spin_flip': 1}: dim 408
+[    11.7s]     sector {'Tx': 3, 'Ty': 3, 'spin_flip': 0}: dim 392
+[    12.0s]     sector {'Tx': 3, 'Ty': 3, 'spin_flip': 1}: dim 408
+[    55.9s] E7 Heisenberg square 4x4, PBC (Sz=0): E0 = -11.228483208429, exact radius 1.203101297864281e-14, status CERTIFIED, 56s
+[    55.9s] === finished in 55.9s
