@@ -1,6 +1,6 @@
 # Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free (arXiv 2505.06708)
 
-Repo: [`qiuzh20/gated_attention@f4c2a5f`](https://github.com/qiuzh20/gated_attention/tree/f4c2a5f6ffd6ec709e0c60072c95ed4f5ce5b5d2) · Official Weights: [`QwQZh/gated_attention`](https://huggingface.co/QwQZh/gated_attention) · Date: 2026-12-14 · Verdict: **R2**
+Repo: [`qiuzh20/gated_attention@f4c2a5f`](https://github.com/qiuzh20/gated_attention/tree/f4c2a5f6ffd6ec709e0c60072c95ed4f5ce5b5d2) · Official Weights: [`QwQZh/gated_attention`](https://huggingface.co/QwQZh/gated_attention) · Date: 2026-12-14 · Verdict: **R2** · Authors notified: [qiuzh20/gated_attention#14](https://github.com/qiuzh20/gated_attention/issues/14)
 
 ## Paper Claims
 *Gated Attention for Large Language Models* (Zihan Qiu et al., Qwen Team / Alibaba, NeurIPS 2025 Best Paper Award) applies a query-dependent sigmoid gate immediately after scaled dot-product attention (`SDPA`) — either `headwise` or `elementwise` — and reports in Table 4 (on the `15A2B` MoE model):

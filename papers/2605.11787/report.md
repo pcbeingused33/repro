@@ -4,7 +4,7 @@
 - **Upstream repository**: [sarang-kernel/CERTIFY-ED@c2af9f1c](https://github.com/sarang-kernel/CERTIFY-ED/tree/c2af9f1c082116a6abcec67e4af4a4a0c245c1f2) (`certify-ed==3.3.1.dev0`, `computational source 49b811fdccb04f50`)
 - **Hardware & environment**: Local CPU (AMD Ryzen 5 7600, 2 threads in isolated offline sandbox, `0` Colab GPU units), Python 3.12, `numpy`, `scipy`, `python-flint==0.9.0`, `jsonschema`, `pytest` (optional `quspin` and `matplotlib` not installed).
 - **Global verdict**: **R3 partial** *(60-case planted-error corpus + `E7`/`E8`/`E9`/`E10` exact FLINT certifications)*
-- **Authors notified**: Pending *(GitHub daily 3-issue cap reached on 2026-12-14)*
+- **Authors notified**: [sarang-kernel/CERTIFY-ED#1](https://github.com/sarang-kernel/CERTIFY-ED/issues/1) (2026-12-15)
 
 ## Results
 The 60-case planted-error corpus (`53/53` planted errors detected, `0` missed, `0` false alarms on `7/7` clean controls, `62 s`) and the exact FLINT (`S6`) applications in `run.py` (`E9` Pyrochlore `S=1` contradiction `λ_min ≤ -1.6380246425` vs. `-1.632985`, `E10` AKLT exact `η` bounds on 4 lattices + 6-site kernel check, `E7` Heisenberg 4×4 `CERTIFIED`, `E8` `symveig` comparison across 17 systems) reproduce with unmodified upstream code. O1 is graded `≈`/`—` because the repository evolved from `arXiv:2605.11787v2` (v1) to v3.3.1 (`2,693` tests), `E0`/`E1`/`E3` were skipped without optional `quspin`, and each of the two `pytest` runs recorded `2,504` passed, `188` skipped, and `1` failure (`1` different flaky failure per run).

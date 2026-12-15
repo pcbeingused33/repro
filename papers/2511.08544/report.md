@@ -6,7 +6,7 @@
   - **O1**: Local CPU (isolated offline sandbox, `2` threads, `0` Colab units).
   - **O2 + O3**: Google Colab **NVIDIA RTX PRO 6000 Blackwell Server Edition (`G4`, `94.97 GB` VRAM, peak `9.53 GB`)**, `torch==2.14.1+cu130`, `timm==1.0.31`, BF16, `3h 40m` (`~45` Colab units at `12.35/hr`).
 - **Global verdict**: **R2** *(O1 `pytest` failed `27` tests + `6` errors in `tests/test_epps_pulley.py`; O2 reached `90.32%` best at epoch `591` and `89.48%` at epoch `600` with `0 NaNs`, but Colab reclaimed the G4 VM before completing `800` epochs)*
-- **Authors notified**: Pending *(GitHub daily 3-issue cap reached on 2026-12-15 UTC)*
+- **Authors notified**: [galilai-group/lejepa#53](https://github.com/galilai-group/lejepa/issues/53) (2026-12-15)
 
 ## Results
 The exact `MINIMAL.md` training loop (`ViT/s-8`, `128×128`, `SIGReg(knots=17, slices=256)`, `lamb=0.02`, `V=4`, `proj_dim=16`, `lr=2e-3`, `bs=256`, `seed=0`, BF16, no stop-gradient, no EMA, no gradient clipping) trained stably on `frgfm/imagenette` (`9,469` train / `3,925` val) with **`0` NaN/Inf steps** through **epoch `600/800`**, reaching **`90.32%`** online linear-probe top-1 accuracy at epoch `591` (`89.48%` at epoch `600`, `effective_rank = 28.03`, vs. published `90.7%` at `800` epochs, `Δ = −0.38 pp` at peak). Because Colab reclaimed the G4 VM at `~3h 40m` before reaching `800` epochs (graded `≈` per our pre-registered rule) and O1 `pytest` recorded `27` failures and `6` errors in `tests/test_epps_pulley.py` (`✘`), the global verdict is **R2**.

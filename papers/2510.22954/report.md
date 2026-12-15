@@ -1,6 +1,6 @@
 # Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond) (arXiv 2510.22954)
 
-Repo: [`liweijiang/artificial-hivemind@ff3b875`](https://github.com/liweijiang/artificial-hivemind/tree/ff3b875669db2c6d8bb9f3970fb383013d936d60) · Official Datasets: [`liweijiang/infinite-chats-*`](https://huggingface.co/collections/liweijiang/artificial-hivemind-6826e108da3260c02a1a2ec0) · Date: 2026-12-14 · Verdict: **R2** *(corrected from initial R3)*
+Repo: [`liweijiang/artificial-hivemind@ff3b875`](https://github.com/liweijiang/artificial-hivemind/tree/ff3b875669db2c6d8bb9f3970fb383013d936d60) · Official Datasets: [`liweijiang/infinite-chats-*`](https://huggingface.co/collections/liweijiang/artificial-hivemind-6826e108da3260c02a1a2ec0) · Date: 2026-12-14 · Verdict: **R2** *(corrected from initial R3)* · Authors notified: [liweijiang/artificial-hivemind#4](https://github.com/liweijiang/artificial-hivemind/issues/4)
 
 ## Paper Claims
 *Artificial Hivemind* (Liwei Jiang et al., AI2 / University of Washington, NeurIPS 2025 Best Paper Award — Datasets & Benchmarks Track) introduces **INFINITY-CHAT** (`26,070` open-ended queries + `INFINITY-CHAT100` + dense human ratings) and reports:

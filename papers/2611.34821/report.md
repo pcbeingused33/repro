@@ -7,7 +7,7 @@
   - **O1**: Local CPU (AMD Ryzen 5 7600, 2 threads in isolated offline sandbox, Python 3.15.2, `pytest==8.3.3`, `0` Colab units).
   - **O2 + O3**: Google Colab **NVIDIA L4 (22.03 GB VRAM)**, `torch==2.14.1+cu130`, `transformers==5.20.2`, `tokenizers==0.23.3`, `safetensors==0.8.0`, `7h 10m` (`~19.6` Colab units at `2.73/hr`).
 - **Global verdict**: **R3 partial** *(10/10 DCLM test checkpoints & Phase-1 budgets ✔; 2/690 `pytest` failures in O1a)*
-- **Authors notified**: Pending *(GitHub daily 3-issue cap reached on 2026-12-14)*
+- **Authors notified**: [datamllab/LoopTitan#325](https://github.com/datamllab/LoopTitan/issues/325) (2026-12-15)
 
 ## Results
 The official DCLM `test` split reconstructed with unmodified `scripts/recipe_data.py` matches `docs/evidence/p1-data-manifest.json` bit-for-bit (`10/10` test-shard SHA-256 matches, `10,009,889` valid label tokens, `8,212` documents, `44,371,521` label bytes, `byte_table_sha256: b504f8826a5ed6fc6a83ceb55c1c96f6c757ada30c6e38c46995ae2e5b74e17c`), and all **10/10 official checkpoints** in **O2 + O3** reproduce their published `test_bpb` within **`±0.000174 mBPB`** across the 9 checkpoints with 12-decimal references and **`+0.041997 mBPB`** against the 4-decimal Table B2 entry for `MoE12-Deep` (pre-registered tolerance: `±0.5 mBPB`, all **✔**). Analytical Phase-1 budget checks (`scripts/compare_recipes.py`, O1b) confirm all 6 pairs within `±5%` (**✔**), while the non-torch `pytest` suite (O1a) recorded `688` passed, `96` skipped, and `2` failed (**✘**), setting the global verdict to **R3 partial** under our pre-registered rule.
