@@ -31,3 +31,4 @@
 ## Execution status / deviations
 - **2026-12-14 (interrupted run)**: A first Colab T4 session (`N_SAMPLES=35, N_REPEATS=2`) reached `math 25/35` (50 runs/regime: `FULL=60.0% | CONCAT=52.0% | SHARDED=10.0%`) before the Colab VM was reclaimed at 02:24 UTC without final JSON download.
 - **2026-12-15 (relaunch)**: Adjusted `N_SAMPLES=25` (50 runs/regime per task across both `math` and `actions`, down from `40` in original objectives) and added periodic local sync of `lost_in_conv_summary.json` so both tasks finish reliably within a single T4 runtime window.
+- **2026-12-15 (completed)**: Finished `25` samples × `2` repeats on both `math` and `actions` (`2,536` LLM calls, `0` script errors, `139.73 min`, `6.46 GB` peak VRAM on Tesla T4). Global verdict: **R2** as pre-registered (qualitative confirmation of `FULL ≈ CONCAT ≫ SHARDED`; O3 unreliability gap inverted by floor effect because `SHARDED` dropped to `0–2%`).

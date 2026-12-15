@@ -1,0 +1,101 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "quantization": "4-bit NF4 (bitsandbytes)",
+  "simulator_model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "n_samples_per_task": 25,
+  "n_repeats": 2,
+  "seed": 42,
+  "published_ref_table1_llama31_8b": {
+    "math": {
+      "full": 63.9,
+      "concat": 62.6,
+      "sharded": 37.4,
+      "concat_over_full": 98.0,
+      "sharded_over_full": 58.5
+    },
+    "actions": {
+      "full": 82.9,
+      "concat": 83.0,
+      "sharded": 45.5,
+      "concat_over_full": 100.1,
+      "sharded_over_full": 54.9
+    },
+    "overall_6tasks": {
+      "concat_over_full": 91.6,
+      "sharded_over_full": 62.5
+    }
+  },
+  "tasks": {
+    "math": {
+      "completed_samples": 25,
+      "full": {
+        "n_samples": 25,
+        "n_runs": 50,
+        "mean_pct": 42.0,
+        "aptitude_best_of_n_pct": 56.0,
+        "unreliability_gap_pct": 28.0
+      },
+      "concat": {
+        "n_samples": 25,
+        "n_runs": 50,
+        "mean_pct": 54.0,
+        "aptitude_best_of_n_pct": 72.0,
+        "unreliability_gap_pct": 36.0
+      },
+      "sharded": {
+        "n_samples": 25,
+        "n_runs": 50,
+        "mean_pct": 2.0,
+        "aptitude_best_of_n_pct": 4.0,
+        "unreliability_gap_pct": 4.0
+      },
+      "concat_over_full_pct": 128.57,
+      "sharded_over_full_pct": 4.76,
+      "sharded_rel_drop_pct": -95.24,
+      "avg_sharded_turns": 7.52,
+      "errors": 0
+    },
+    "actions": {
+      "completed_samples": 25,
+      "full": {
+        "n_samples": 25,
+        "n_runs": 50,
+        "mean_pct": 84.0,
+        "aptitude_best_of_n_pct": 92.0,
+        "unreliability_gap_pct": 16.0
+      },
+      "concat": {
+        "n_samples": 25,
+        "n_runs": 50,
+        "mean_pct": 78.0,
+        "aptitude_best_of_n_pct": 84.0,
+        "unreliability_gap_pct": 12.0
+      },
+      "sharded": {
+        "n_samples": 25,
+        "n_runs": 50,
+        "mean_pct": 0.0,
+        "aptitude_best_of_n_pct": 0.0,
+        "unreliability_gap_pct": 0.0
+      },
+      "concat_over_full_pct": 92.86,
+      "sharded_over_full_pct": 0.0,
+      "sharded_rel_drop_pct": -100.0,
+      "avg_sharded_turns": 7.16,
+      "errors": 0
+    }
+  },
+  "overall": {
+    "mean_full_pct": 63.0,
+    "mean_concat_pct": 66.0,
+    "mean_sharded_pct": 1.0,
+    "avg_concat_over_full_pct": 110.72,
+    "avg_sharded_over_full_pct": 2.38,
+    "avg_rel_drop_pct": -97.62,
+    "total_llm_calls": 2536,
+    "peak_vram_gb": 6.46,
+    "elapsed_min": 139.73
+  }
+}
