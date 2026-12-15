@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PAPER_DIR="/home/owner/projects/repro/papers/2505.06708"
-COLAB="/home/owner/.local/bin/colab"
+PAPER_DIR="${PAPER_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
+COLAB="${COLAB:-colab}"
 SESS="2505-06708"
 GPU="${COLAB_GPU:-T4}"
 LOGS="$PAPER_DIR/logs"
