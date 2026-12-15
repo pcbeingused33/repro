@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PAPER_DIR="/home/owner/projects/repro/papers/2611.26603"
+PAPER_DIR="${PAPER_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
 LOGS="$PAPER_DIR/logs"
 TMP="$PAPER_DIR/tmp"
 SESS="2611-26603"
 GPU="${COLAB_GPU:-T4}"
-COLAB="/home/owner/.local/bin/colab"
+COLAB="${COLAB:-colab}"
 mkdir -p "$LOGS" "$TMP"
 
 cleanup() {

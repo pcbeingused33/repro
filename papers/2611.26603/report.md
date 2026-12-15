@@ -22,15 +22,15 @@ Repo: [`apple-aiml-research/ml-depth-pro-2@aa389cb`](https://github.com/apple-ai
 - **Colab units**: **`0.68 u.`** for the final complete run (`2472.25 → 2471.57 u.`, ~36 min T4 VM); **`1.60 u.`** cumulative including 3 earlier troubleshooting attempts (ETH3D resolution OOM `0.21 u.`, Apple CDN reset at 32% `0.16 u.`, and VM disk-space eviction `0.55 u.`).
 
 ## Results
-Global verdict is **R3**: all four primary metric figures in **O1** across the full DIODE split (771/771 images, Tables 2 & 14) and the `H+` vs. `S` scaling gain (**O3**) match the paper within `±0.11 pp`. **O2** (ETH3D) is marked partial/non-comparable (`—`) because no official evaluation script is provided and our 3-scene check used unrectified fisheye DSLR images (`*_dslr_jpg.7z`) resized to `1536 px`.
+Global verdict is **R3**: all four primary metric figures in **O1** across the full DIODE split (771/771 images, Tables 2 & 14) and the `H+` vs. `S` scaling gain (**O3**) match the paper within `±0.11 pp` (using corrected `f=1322.5 px` from `diode-devkit#20`; legacy `886.81 px` yields `12.17%`/`25.04%`). **O1 Relative `δ1`** falls outside the `±1.5 pp` tolerance (`85.66%` vs. `83.0%`, `Δ = +2.66 pp`, marked **✘**). **O2** (ETH3D) is marked non-comparable (**—**) because no official evaluation script is provided and our 3-scene check used unrectified fisheye DSLR images (`*_dslr_jpg.7z`) resized to `1536 px`.
 
 | Claim | Published | Obtained | Verdict |
 | --- | --- | --- | --- |
-| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-H+` Metric `δ1` (GT intrinsics) | `74.2%` | **`74.11%`** (`f=1322.5 px`; `12.17%` with `886.81 px`) | ✔ |
-| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-H+` Metric `δ1` (Pred intrinsics) | `69.2%` | **`69.09%`** (`med_f = 1290.5 px`, 97.41% within ±25% of `1322.5`) | ✔ |
-| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-S` Metric `δ1` (GT intrinsics) | `56.6%` | **`56.69%`** (`f=1322.5 px`; `25.04%` with `886.81 px`) | ✔ |
-| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-S` Metric `δ1` (Pred intrinsics) | `56.4%` | **`56.39%`** | ✔ |
-| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-H+` Relative `δ1` (affine inv-depth, 80% trim) | `83.0%` | **`85.66%`** (`+2.66 pp`; 3-pass trimmed OLS without `[0.6, 350] m` clip) | ≈ |
+| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-H+` Metric `δ1` (GT intrinsics, tol `±1.5 pp`) | `74.2%` | **`74.11%`** (`f=1322.5 px`; `12.17%` with `886.81 px`) | ✔ |
+| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-H+` Metric `δ1` (Pred intrinsics, tol `±1.5 pp`) | `69.2%` | **`69.09%`** (`med_f = 1290.5 px`, 97.41% within ±25% of `1322.5`) | ✔ |
+| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-S` Metric `δ1` (GT intrinsics, tol `±1.5 pp`) | `56.6%` | **`56.69%`** (`f=1322.5 px`; `25.04%` with `886.81 px`) | ✔ |
+| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-S` Metric `δ1` (Pred intrinsics, tol `±1.5 pp`) | `56.4%` | **`56.39%`** | ✔ |
+| **O1** DIODE `val` (771 imgs) · `Depth Pro 2-H+` Relative `δ1` (affine inv-depth 80% trim, tol `±1.5 pp`) | `83.0%` | **`85.66%`** (`Δ = +2.66 pp`, outside `±1.5 pp` tolerance; 3-pass trimmed OLS without `[0.6, 350] m` clip) | ✘ |
 | **O2** ETH3D DSLR (3/13 scenes, 87 imgs, raw fisheye → `1536 px`) · `H+` `δ1` GT / Pred / Rel | `97.8%` / `91.8%` (13 scenes) | `79.05%` / `80.73%` / Rel **`98.62%`** (`AbsRel` `0.154` / `0.152`) | — |
 | **O2** ETH3D DSLR (3/13 scenes, 87 imgs, raw fisheye → `1536 px`) · `S` `δ1` GT / Pred / Rel | `77.8%` / `74.1%` (13 scenes) | `72.43%` / `71.74%` / Rel **`96.60%`** (`AbsRel` `0.177` / `0.182`) | — |
 | **O3** `H+` vs. `S` scaling on DIODE (`Δδ1` GT) + T4 (`fp16`) cost | `+17.6 pp` | **`+17.42 pp`** (`744.3 ms`, `5.52 GB` vs. `80.4 ms`, `0.77 GB`) | ✔ |
@@ -48,7 +48,7 @@ None in upstream `src/` (no patch). Our script added resumable downloads (`curl 
 
 ## Limitations
 - Only still-image monocular depth was verified (full DIODE + 3 ETH3D scenes); video depth, boundary `F1`, bokeh rendering, and the other 9 Table 2 datasets remain out of scope.
-- For DIODE Relative `δ1`, our 3-pass 80%-trimmed OLS in inverse-depth space yielded `85.66%` vs. published `83.0%` (`+2.66 pp`), likely due to minor differences in depth-range clipping or residual trimming.
+- For DIODE Relative `δ1`, our 3-pass 80%-trimmed OLS in inverse-depth space yielded `85.66%` vs. published `83.0%` (`Δ = +2.66 pp`, outside `±1.5 pp`). Possible cause (not verified): differences in depth-range clipping (`[0.6, 350] m`) or trimmed affine solver details relative to Apple's unreleased evaluation script.
 
 ## Cost
 - **Wall-clock**: `36 min` for the final full run on Colab Tesla T4.
