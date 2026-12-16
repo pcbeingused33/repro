@@ -1,0 +1,12 @@
+HMC|0.0    divergentes=0/30  mediana_no_div=0.0031362302966836146
+HMC|0.01   divergentes=0/30  mediana_no_div=0.0027768186698836307
+HMC|0.1    divergentes=0/30  mediana_no_div=0.0014526081657837348
+HMC|1.0    divergentes=30/30  mediana_no_div=None
+HMC|2.0    divergentes=30/30  mediana_no_div=None
+HMC|5.0    divergentes=30/30  mediana_no_div=None
+MALA|0.0   divergentes=0/30  mediana_no_div=0.016096122505192288
+MALA|0.01  divergentes=0/30  mediana_no_div=0.01603327747141649
+MALA|0.1   divergentes=0/30  mediana_no_div=0.015774413443943022
+MALA|1.0   divergentes=0/30  mediana_no_div=0.011459305761333145
+MALA|2.0   divergentes=0/30  mediana_no_div=0.009298201322302468
+MALA|5.0   divergentes=0/30  mediana_no_div=0.006287067895634722

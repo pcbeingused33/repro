@@ -1,0 +1,156 @@
+[
+  {
+    "name": "heisenberg_2d_4x3_pbc",
+    "dim": 4096,
+    "norm_H_F": 135.7645019878171,
+    "norm_H_2": 7.368217694134071,
+    "hermitian_err": 0.0,
+    "ground_state": -7.368217694134071,
+    "highest": 6.0000000000000036,
+    "eigh_global_time": 147.1712143421173,
+    "global_t1": {
+      "count": 423,
+      "total_eigs": 4096,
+      "max_halfwidth": 3.4929392711546825e-10,
+      "median_halfwidth": 3.4927827297082104e-10,
+      "min_halfwidth": 3.492750533240496e-10,
+      "max_multiplicity": 93,
+      "tier_counts": {
+        "bauer-fike": 24,
+        "merged": 399
+      },
+      "time": 13.514677286148071,
+      "all_contained": true,
+      "total_time_incl_eigh": 160.68589162826538
+    },
+    "global_t2": null,
+    "sector_t1": {
+      "count": 1817,
+      "total_eigs": 4096,
+      "max_halfwidth": 3.838440676418031e-11,
+      "median_halfwidth": 2.935773846246548e-11,
+      "min_halfwidth": 6.217248937900877e-15,
+      "max_multiplicity": 17,
+      "tier_counts": {
+        "bauer-fike": 521,
+        "merged": 1296
+      },
+      "time": 1.6194429397583008,
+      "all_contained": true
+    },
+    "sector_t2": null,
+    "per_sector": [
+      {
+        "sector_label": -6.0,
+        "dim": 1,
+        "norm_H_s_F": 6.0,
+        "norm_H_s_2": 6.0,
+        "max_halfwidth": 6.217248937900877e-15,
+        "median_halfwidth": 6.217248937900877e-15
+      },
+      {
+        "sector_label": -5.0,
+        "dim": 12,
+        "norm_H_s_F": 14.2828568570857,
+        "norm_H_s_2": 6.0,
+        "max_halfwidth": 1.163513729807164e-13,
+        "median_halfwidth": 1.1513012765362873e-13
+      },
+      {
+        "sector_label": -4.0,
+        "dim": 66,
+        "norm_H_s_F": 22.44994432064365,
+        "norm_H_s_2": 6.0,
+        "max_halfwidth": 9.42801392511683e-13,
+        "median_halfwidth": 9.385547894424917e-13
+      },
+      {
+        "sector_label": -3.0,
+        "dim": 220,
+        "norm_H_s_F": 30.397368307141328,
+        "norm_H_s_2": 6.0,
+        "max_halfwidth": 4.212630244637694e-12,
+        "median_halfwidth": 4.209133042110125e-12
+      },
+      {
+        "sector_label": -2.0,
+        "dim": 495,
+        "norm_H_s_F": 43.40506882842141,
+        "norm_H_s_2": 6.000000000000001,
+        "max_halfwidth": 1.3523404618354107e-11,
+        "median_halfwidth": 1.3505807583413798e-11
+      },
+      {
+        "sector_label": -1.0,
+        "dim": 792,
+        "norm_H_s_F": 58.9915248150105,
+        "norm_H_s_2": 6.47653175009581,
+        "max_halfwidth": 2.938005394526044e-11,
+        "median_halfwidth": 2.935840459628025e-11
+      },
+      {
+        "sector_label": 0.0,
+        "dim": 924,
+        "norm_H_s_F": 66.09084656743322,
+        "norm_H_s_2": 7.368217694134072,
+        "max_halfwidth": 3.838440676418031e-11,
+        "median_halfwidth": 3.837033468734319e-11
+      },
+      {
+        "sector_label": 1.0,
+        "dim": 792,
+        "norm_H_s_F": 58.9915248150105,
+        "norm_H_s_2": 6.476531750095814,
+        "max_halfwidth": 2.938094212368014e-11,
+        "median_halfwidth": 2.935829357397779e-11
+      },
+      {
+        "sector_label": 2.0,
+        "dim": 495,
+        "norm_H_s_F": 43.40506882842141,
+        "norm_H_s_2": 6.000000000000001,
+        "max_halfwidth": 1.3520740083095006e-11,
+        "median_halfwidth": 1.350566880553572e-11
+      },
+      {
+        "sector_label": 3.0,
+        "dim": 220,
+        "norm_H_s_F": 30.397368307141328,
+        "norm_H_s_2": 6.000000000000001,
+        "max_halfwidth": 4.2161829583164945e-12,
+        "median_halfwidth": 4.208966508656431e-12
+      },
+      {
+        "sector_label": 4.0,
+        "dim": 66,
+        "norm_H_s_F": 22.44994432064365,
+        "norm_H_s_2": 6.0000000000000036,
+        "max_halfwidth": 9.423573033018329e-13,
+        "median_halfwidth": 9.388045896230324e-13
+      },
+      {
+        "sector_label": 5.0,
+        "dim": 12,
+        "norm_H_s_F": 14.2828568570857,
+        "norm_H_s_2": 6.0,
+        "max_halfwidth": 1.163513729807164e-13,
+        "median_halfwidth": 1.1513012765362873e-13
+      },
+      {
+        "sector_label": 6.0,
+        "dim": 1,
+        "norm_H_s_F": 6.0,
+        "norm_H_s_2": 6.0,
+        "max_halfwidth": 6.217248937900877e-15,
+        "median_halfwidth": 6.217248937900877e-15
+      }
+    ],
+    "ratio_t1_max": 9.09989124650022,
+    "ratio_t1_med": 11.897315367714073,
+    "speedup_global_over_sector": 99.22294122462104,
+    "L": 12,
+    "Lx": 4,
+    "Ly": 3,
+    "label": "2D Heisenberg 4x3 PBC"
+  }
+]

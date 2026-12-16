@@ -1,0 +1,16 @@
+alpha=3.0 N=100000: ULA escapa en 6/10 semillas; SR-ULA escapa en 10/10
+  SR primer cruce x>0: [782, 1770, 3975, 8839, 13306, 14920, 18429, 23072, 23868, 40108]  mediana: 14113.0
+  SR en [1k,3k]: 1  <=3k: 2
+  SR escapa antes que ULA (o ULA no escapa): 8
+  |theta_N| SR: [0.03, 0.024, 0.004, 0.013, 0.06, 0.02, 0.015, 0.012, 0.057, 0.063]
+  frac_right SR: [0.95, 0.66, 0.21, 0.46, 0.54, 0.45, 0.49, 0.48, 0.74, 0.83]  (verdad ~0.195)
+  frac_right ULA: [0.0, 0.33, 0.0, 0.15, 0.42, 0.45, 0.0, 0.0, 0.64, 0.49]
+  media x1 SR: [1.88, 0.69, -1.17, -0.14, 0.21, -0.18, 0.02, -0.04, 1.01, 1.41]  (verdad -1.2)
+alpha=1.53 N=4000: ULA escapa en 0/10 semillas; SR-ULA escapa en 2/10
+  SR primer cruce x>0: [113, 1775]  mediana: 944.0
+  SR en [1k,3k]: 1  <=3k: 2
+  SR escapa antes que ULA (o ULA no escapa): 2
+  |theta_N| SR: [0.235, 0.026, 0.025, 0.106, 0.094, 0.054, 0.091, 0.031, 0.248, 0.036]
+  frac_right SR: [0.54, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.96, 0.0]  (verdad ~0.195)
+  frac_right ULA: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  media x1 SR: [0.2, -2.0, -2.0, -2.0, -2.0, -2.0, -2.0, -2.0, 2.07, -2.0]  (verdad -1.2)

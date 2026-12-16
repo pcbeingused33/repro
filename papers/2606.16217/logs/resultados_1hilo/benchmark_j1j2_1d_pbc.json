@@ -1,0 +1,600 @@
+[
+  {
+    "name": "j1j2_1d_pbc",
+    "dim": 16,
+    "norm_H_F": 4.242640687119285,
+    "norm_H_2": 1.5000000000000004,
+    "hermitian_err": 0.0,
+    "ground_state": -1.5,
+    "highest": 1.5000000000000004,
+    "eigh_global_time": 0.0002219676971435547,
+    "global_t1": {
+      "count": 3,
+      "total_eigs": 16,
+      "max_halfwidth": 4.463096558993129e-14,
+      "median_halfwidth": 4.4547698863084406e-14,
+      "min_halfwidth": 4.440892098500626e-14,
+      "max_multiplicity": 9,
+      "tier_counts": {
+        "merged": 3
+      },
+      "time": 0.00024628639221191406,
+      "all_contained": true,
+      "total_time_incl_eigh": 0.00046825408935546875
+    },
+    "global_t2": null,
+    "sector_t1": {
+      "count": 9,
+      "total_eigs": 16,
+      "max_halfwidth": 1.199040866595169e-14,
+      "median_halfwidth": 5.551115123125783e-15,
+      "min_halfwidth": 1.5543122344752192e-15,
+      "max_multiplicity": 3,
+      "tier_counts": {
+        "merged": 4,
+        "bauer-fike": 5
+      },
+      "time": 0.0008733272552490234,
+      "all_contained": true
+    },
+    "sector_t2": null,
+    "per_sector": [
+      {
+        "sector_label": -2.0,
+        "dim": 1,
+        "norm_H_s_F": 1.5,
+        "norm_H_s_2": 1.5,
+        "max_halfwidth": 1.5543122344752192e-15,
+        "median_halfwidth": 1.5543122344752192e-15
+      },
+      {
+        "sector_label": -1.0,
+        "dim": 4,
+        "norm_H_s_F": 1.7320508075688772,
+        "norm_H_s_2": 1.5,
+        "max_halfwidth": 5.551115123125783e-15,
+        "median_halfwidth": 5.2735593669694936e-15
+      },
+      {
+        "sector_label": 0.0,
+        "dim": 6,
+        "norm_H_s_F": 2.7386127875258306,
+        "norm_H_s_2": 1.5,
+        "max_halfwidth": 1.199040866595169e-14,
+        "median_halfwidth": 1.176836406102666e-14
+      },
+      {
+        "sector_label": 1.0,
+        "dim": 4,
+        "norm_H_s_F": 1.7320508075688772,
+        "norm_H_s_2": 1.5,
+        "max_halfwidth": 5.551115123125783e-15,
+        "median_halfwidth": 5.2735593669694936e-15
+      },
+      {
+        "sector_label": 2.0,
+        "dim": 1,
+        "norm_H_s_F": 1.5,
+        "norm_H_s_2": 1.5,
+        "max_halfwidth": 1.5543122344752192e-15,
+        "median_halfwidth": 1.5543122344752192e-15
+      }
+    ],
+    "ratio_t1_max": 3.7222222222222223,
+    "ratio_t1_med": 8.025,
+    "speedup_global_over_sector": 0.5361725361725361,
+    "L": 4,
+    "label": "1D J1-J2 Heisenberg (J2=0.5) PBC"
+  },
+  {
+    "name": "j1j2_1d_pbc",
+    "dim": 64,
+    "norm_H_F": 9.486832980505138,
+    "norm_H_2": 2.2500000000000018,
+    "hermitian_err": 0.0,
+    "ground_state": -2.250000000000001,
+    "highest": 2.2500000000000018,
+    "eigh_global_time": 0.00042724609375,
+    "global_t1": {
+      "count": 11,
+      "total_eigs": 64,
+      "max_halfwidth": 3.8746783559417963e-13,
+      "median_halfwidth": 3.850253449400043e-13,
+      "min_halfwidth": 3.8455276405079617e-13,
+      "max_multiplicity": 10,
+      "tier_counts": {
+        "merged": 11
+      },
+      "time": 0.00023031234741210938,
+      "all_contained": true,
+      "total_time_incl_eigh": 0.0006575584411621094
+    },
+    "global_t2": null,
+    "sector_t1": {
+      "count": 39,
+      "total_eigs": 64,
+      "max_halfwidth": 7.416289804496046e-14,
+      "median_halfwidth": 4.1300296516055823e-14,
+      "min_halfwidth": 2.6645352591003757e-15,
+      "max_multiplicity": 2,
+      "tier_counts": {
+        "merged": 25,
+        "bauer-fike": 14
+      },
+      "time": 0.0010831356048583984,
+      "all_contained": true
+    },
+    "sector_t2": null,
+    "per_sector": [
+      {
+        "sector_label": -3.0,
+        "dim": 1,
+        "norm_H_s_F": 2.25,
+        "norm_H_s_2": 2.25,
+        "max_halfwidth": 2.6645352591003757e-15,
+        "median_halfwidth": 2.6645352591003757e-15
+      },
+      {
+        "sector_label": -2.0,
+        "dim": 6,
+        "norm_H_s_F": 2.669269563007828,
+        "norm_H_s_2": 2.2499999999999996,
+        "max_halfwidth": 1.1712852909795402e-14,
+        "median_halfwidth": 1.1306894151102519e-14
+      },
+      {
+        "sector_label": -1.0,
+        "dim": 15,
+        "norm_H_s_F": 4.175823272122517,
+        "norm_H_s_2": 2.2499999999999996,
+        "max_halfwidth": 4.263256414560601e-14,
+        "median_halfwidth": 4.157785227221211e-14
+      },
+      {
+        "sector_label": 0.0,
+        "dim": 20,
+        "norm_H_s_F": 5.545268253204709,
+        "norm_H_s_2": 2.250000000000001,
+        "max_halfwidth": 7.416289804496046e-14,
+        "median_halfwidth": 7.194245199571014e-14
+      },
+      {
+        "sector_label": 1.0,
+        "dim": 15,
+        "norm_H_s_F": 4.175823272122517,
+        "norm_H_s_2": 2.2499999999999996,
+        "max_halfwidth": 4.1744385725905886e-14,
+        "median_halfwidth": 4.107825191113079e-14
+      },
+      {
+        "sector_label": 2.0,
+        "dim": 6,
+        "norm_H_s_F": 2.669269563007828,
+        "norm_H_s_2": 2.2499999999999996,
+        "max_halfwidth": 1.1712852909795402e-14,
+        "median_halfwidth": 1.1306894151102519e-14
+      },
+      {
+        "sector_label": 3.0,
+        "dim": 1,
+        "norm_H_s_F": 2.25,
+        "norm_H_s_2": 2.25,
+        "max_halfwidth": 2.6645352591003757e-15,
+        "median_halfwidth": 2.6645352591003757e-15
+      }
+    ],
+    "ratio_t1_max": 5.224550898203593,
+    "ratio_t1_med": 9.32258064516129,
+    "speedup_global_over_sector": 0.6070878274268104,
+    "L": 6,
+    "label": "1D J1-J2 Heisenberg (J2=0.5) PBC"
+  },
+  {
+    "name": "j1j2_1d_pbc",
+    "dim": 256,
+    "norm_H_F": 21.908902300206645,
+    "norm_H_2": 3.0000000000000036,
+    "hermitian_err": 0.0,
+    "ground_state": -3.0000000000000036,
+    "highest": 3.000000000000002,
+    "eigh_global_time": 0.016078472137451172,
+    "global_t1": {
+      "count": 36,
+      "total_eigs": 256,
+      "max_halfwidth": 3.5336178427769482e-12,
+      "median_halfwidth": 3.529123519324838e-12,
+      "min_halfwidth": 3.5280667276538225e-12,
+      "max_multiplicity": 21,
+      "tier_counts": {
+        "merged": 34,
+        "bauer-fike": 2
+      },
+      "time": 0.004534244537353516,
+      "all_contained": true,
+      "total_time_incl_eigh": 0.020612716674804688
+    },
+    "global_t2": null,
+    "sector_t1": {
+      "count": 140,
+      "total_eigs": 256,
+      "max_halfwidth": 5.304645611658998e-13,
+      "median_halfwidth": 3.4994229736184934e-13,
+      "min_halfwidth": 3.1086244689504383e-15,
+      "max_multiplicity": 7,
+      "tier_counts": {
+        "merged": 94,
+        "bauer-fike": 46
+      },
+      "time": 0.004067897796630859,
+      "all_contained": true
+    },
+    "sector_t2": null,
+    "per_sector": [
+      {
+        "sector_label": -4.0,
+        "dim": 1,
+        "norm_H_s_F": 3.0,
+        "norm_H_s_2": 3.0,
+        "max_halfwidth": 3.1086244689504383e-15,
+        "median_halfwidth": 3.1086244689504383e-15
+      },
+      {
+        "sector_label": -3.0,
+        "dim": 8,
+        "norm_H_s_F": 4.795831523312719,
+        "norm_H_s_2": 3.0000000000000004,
+        "max_halfwidth": 2.7533531010703882e-14,
+        "median_halfwidth": 2.6173507805538065e-14
+      },
+      {
+        "sector_label": -2.0,
+        "dim": 28,
+        "norm_H_s_F": 6.324555320336759,
+        "norm_H_s_2": 3.0,
+        "max_halfwidth": 1.1457501614131615e-13,
+        "median_halfwidth": 1.1381207777997929e-13
+      },
+      {
+        "sector_label": -1.0,
+        "dim": 56,
+        "norm_H_s_F": 9.848857801796104,
+        "norm_H_s_2": 3.0000000000000013,
+        "max_halfwidth": 3.519962099574059e-13,
+        "median_halfwidth": 3.5016434196677437e-13
+      },
+      {
+        "sector_label": 0.0,
+        "dim": 70,
+        "norm_H_s_F": 11.916375287812984,
+        "norm_H_s_2": 3.000000000000001,
+        "max_halfwidth": 5.304645611658998e-13,
+        "median_halfwidth": 5.282441151166495e-13
+      },
+      {
+        "sector_label": 1.0,
+        "dim": 56,
+        "norm_H_s_F": 9.848857801796104,
+        "norm_H_s_2": 2.9999999999999987,
+        "max_halfwidth": 3.526068326209497e-13,
+        "median_halfwidth": 3.4994229736184934e-13
+      },
+      {
+        "sector_label": 2.0,
+        "dim": 28,
+        "norm_H_s_F": 6.324555320336759,
+        "norm_H_s_2": 3.0000000000000004,
+        "max_halfwidth": 1.155742168634788e-13,
+        "median_halfwidth": 1.1368683772161603e-13
+      },
+      {
+        "sector_label": 3.0,
+        "dim": 8,
+        "norm_H_s_F": 4.795831523312719,
+        "norm_H_s_2": 3.0000000000000004,
+        "max_halfwidth": 2.7533531010703882e-14,
+        "median_halfwidth": 2.6173507805538065e-14
+      },
+      {
+        "sector_label": 4.0,
+        "dim": 1,
+        "norm_H_s_F": 3.0,
+        "norm_H_s_2": 3.0,
+        "max_halfwidth": 3.1086244689504383e-15,
+        "median_halfwidth": 3.1086244689504383e-15
+      }
+    ],
+    "ratio_t1_max": 6.661364587693596,
+    "ratio_t1_med": 10.084872694527789,
+    "speedup_global_over_sector": 5.067166803422811,
+    "L": 8,
+    "label": "1D J1-J2 Heisenberg (J2=0.5) PBC"
+  },
+  {
+    "name": "j1j2_1d_pbc",
+    "dim": 1024,
+    "norm_H_F": 48.98979485566356,
+    "norm_H_2": 3.750000000000003,
+    "hermitian_err": 0.0,
+    "ground_state": -3.7500000000000004,
+    "highest": 3.750000000000003,
+    "eigh_global_time": 1.1115031242370605,
+    "global_t1": {
+      "count": 149,
+      "total_eigs": 1024,
+      "max_halfwidth": 3.1531666166983996e-11,
+      "median_halfwidth": 3.15190651356545e-11,
+      "min_halfwidth": 3.151641447818321e-11,
+      "max_multiplicity": 18,
+      "tier_counts": {
+        "merged": 141,
+        "bauer-fike": 8
+      },
+      "time": 0.47356152534484863,
+      "all_contained": true,
+      "total_time_incl_eigh": 1.5850646495819092
+    },
+    "global_t2": null,
+    "sector_t1": {
+      "count": 605,
+      "total_eigs": 1024,
+      "max_halfwidth": 3.987254970638787e-12,
+      "median_halfwidth": 2.8825830611367564e-12,
+      "min_halfwidth": 3.9968028886505635e-15,
+      "max_multiplicity": 2,
+      "tier_counts": {
+        "merged": 419,
+        "bauer-fike": 186
+      },
+      "time": 0.06901335716247559,
+      "all_contained": true
+    },
+    "sector_t2": null,
+    "per_sector": [
+      {
+        "sector_label": -5.0,
+        "dim": 1,
+        "norm_H_s_F": 3.75,
+        "norm_H_s_2": 3.75,
+        "max_halfwidth": 3.9968028886505635e-15,
+        "median_halfwidth": 3.9968028886505635e-15
+      },
+      {
+        "sector_label": -4.0,
+        "dim": 10,
+        "norm_H_s_F": 7.541551564499178,
+        "norm_H_s_2": 3.7500000000000013,
+        "max_halfwidth": 5.1958437552457326e-14,
+        "median_halfwidth": 5.090372567906343e-14
+      },
+      {
+        "sector_label": -3.0,
+        "dim": 45,
+        "norm_H_s_F": 10.502975768800002,
+        "norm_H_s_2": 3.75,
+        "max_halfwidth": 3.019806626980426e-13,
+        "median_halfwidth": 3.004818616147986e-13
+      },
+      {
+        "sector_label": -2.0,
+        "dim": 120,
+        "norm_H_s_F": 15.083103128998356,
+        "norm_H_s_2": 3.75,
+        "max_halfwidth": 1.1461942506230116e-12,
+        "median_halfwidth": 1.141531313919586e-12
+      },
+      {
+        "sector_label": -1.0,
+        "dim": 210,
+        "norm_H_s_F": 21.808828487564387,
+        "norm_H_s_2": 3.7500000000000004,
+        "max_halfwidth": 2.885691685605707e-12,
+        "median_halfwidth": 2.882694083439219e-12
+      },
+      {
+        "sector_label": 0.0,
+        "dim": 252,
+        "norm_H_s_F": 25.124689052802225,
+        "norm_H_s_2": 3.7500000000000013,
+        "max_halfwidth": 3.987254970638787e-12,
+        "median_halfwidth": 3.983702256959987e-12
+      },
+      {
+        "sector_label": 1.0,
+        "dim": 210,
+        "norm_H_s_F": 21.808828487564387,
+        "norm_H_s_2": 3.7500000000000004,
+        "max_halfwidth": 2.887245997840182e-12,
+        "median_halfwidth": 2.8828051057416815e-12
+      },
+      {
+        "sector_label": 2.0,
+        "dim": 120,
+        "norm_H_s_F": 15.083103128998356,
+        "norm_H_s_2": 3.7499999999999996,
+        "max_halfwidth": 1.1466383398328617e-12,
+        "median_halfwidth": 1.1414202916171234e-12
+      },
+      {
+        "sector_label": 3.0,
+        "dim": 45,
+        "norm_H_s_F": 10.502975768800002,
+        "norm_H_s_2": 3.749999999999998,
+        "max_halfwidth": 3.0309088572266774e-13,
+        "median_halfwidth": 3.009259508246487e-13
+      },
+      {
+        "sector_label": 4.0,
+        "dim": 10,
+        "norm_H_s_F": 7.541551564499178,
+        "norm_H_s_2": 3.7500000000000013,
+        "max_halfwidth": 5.1958437552457326e-14,
+        "median_halfwidth": 5.090372567906343e-14
+      },
+      {
+        "sector_label": 5.0,
+        "dim": 1,
+        "norm_H_s_F": 3.75,
+        "norm_H_s_2": 3.75,
+        "max_halfwidth": 3.9968028886505635e-15,
+        "median_halfwidth": 3.9968028886505635e-15
+      }
+    ],
+    "ratio_t1_max": 7.90811382747675,
+    "ratio_t1_med": 10.934312894777385,
+    "speedup_global_over_sector": 22.96750534610641,
+    "L": 10,
+    "label": "1D J1-J2 Heisenberg (J2=0.5) PBC"
+  },
+  {
+    "name": "j1j2_1d_pbc",
+    "dim": 4096,
+    "norm_H_F": 107.33126291998991,
+    "norm_H_2": 4.500000000000007,
+    "hermitian_err": 0.0,
+    "ground_state": -4.5,
+    "highest": 4.500000000000007,
+    "eigh_global_time": 170.10779070854187,
+    "global_t1": {
+      "count": 539,
+      "total_eigs": 4096,
+      "max_halfwidth": 2.7615243425316294e-10,
+      "median_halfwidth": 2.7612923059194827e-10,
+      "min_halfwidth": 2.7612667707899163e-10,
+      "max_multiplicity": 33,
+      "tier_counts": {
+        "merged": 513,
+        "bauer-fike": 26
+      },
+      "time": 23.870035409927368,
+      "all_contained": true,
+      "total_time_incl_eigh": 193.97782611846924
+    },
+    "global_t2": null,
+    "sector_t1": {
+      "count": 2385,
+      "total_eigs": 4096,
+      "max_halfwidth": 3.0460078903615795e-11,
+      "median_halfwidth": 2.3337110022225716e-11,
+      "min_halfwidth": 5.329070518200751e-15,
+      "max_multiplicity": 4,
+      "tier_counts": {
+        "merged": 1698,
+        "bauer-fike": 687
+      },
+      "time": 2.305830478668213,
+      "all_contained": true
+    },
+    "sector_t2": null,
+    "per_sector": [
+      {
+        "sector_label": -6.0,
+        "dim": 1,
+        "norm_H_s_F": 4.5,
+        "norm_H_s_2": 4.5,
+        "max_halfwidth": 5.329070518200751e-15,
+        "median_halfwidth": 5.329070518200751e-15
+      },
+      {
+        "sector_label": -5.0,
+        "dim": 12,
+        "norm_H_s_F": 10.747092630102339,
+        "norm_H_s_2": 4.5,
+        "max_halfwidth": 8.637535131583718e-14,
+        "median_halfwidth": 8.593126210598712e-14
+      },
+      {
+        "sector_label": -4.0,
+        "dim": 66,
+        "norm_H_s_F": 17.10263137648707,
+        "norm_H_s_2": 4.500000000000001,
+        "max_halfwidth": 7.176481631177012e-13,
+        "median_halfwidth": 7.141509605901319e-13
+      },
+      {
+        "sector_label": -3.0,
+        "dim": 220,
+        "norm_H_s_F": 23.78024390118823,
+        "norm_H_s_2": 4.499999999999998,
+        "max_halfwidth": 3.2960301155071647e-12,
+        "median_halfwidth": 3.2924774018283642e-12
+      },
+      {
+        "sector_label": -2.0,
+        "dim": 495,
+        "norm_H_s_F": 34.521732285619734,
+        "norm_H_s_2": 4.5,
+        "max_halfwidth": 1.0746958878371515e-11,
+        "median_halfwidth": 1.0741629807853315e-11
+      },
+      {
+        "sector_label": -1.0,
+        "dim": 792,
+        "norm_H_s_F": 46.89349635077342,
+        "norm_H_s_2": 4.500000000000001,
+        "max_halfwidth": 2.3346213851027642e-11,
+        "median_halfwidth": 2.3337665133738028e-11
+      },
+      {
+        "sector_label": 0.0,
+        "dim": 924,
+        "norm_H_s_F": 52.44997616777342,
+        "norm_H_s_2": 4.500000000000002,
+        "max_halfwidth": 3.0460078903615795e-11,
+        "median_halfwidth": 3.0450753030208944e-11
+      },
+      {
+        "sector_label": 1.0,
+        "dim": 792,
+        "norm_H_s_F": 46.89349635077342,
+        "norm_H_s_2": 4.500000000000001,
+        "max_halfwidth": 2.3347768163262117e-11,
+        "median_halfwidth": 2.3337665133738028e-11
+      },
+      {
+        "sector_label": 2.0,
+        "dim": 495,
+        "norm_H_s_F": 34.521732285619734,
+        "norm_H_s_2": 4.500000000000003,
+        "max_halfwidth": 1.0748735235210916e-11,
+        "median_halfwidth": 1.0741518785550852e-11
+      },
+      {
+        "sector_label": 3.0,
+        "dim": 220,
+        "norm_H_s_F": 23.78024390118823,
+        "norm_H_s_2": 4.499999999999999,
+        "max_halfwidth": 3.2965852270194773e-12,
+        "median_halfwidth": 3.2924774018283642e-12
+      },
+      {
+        "sector_label": 4.0,
+        "dim": 66,
+        "norm_H_s_F": 17.10263137648707,
+        "norm_H_s_2": 4.500000000000001,
+        "max_halfwidth": 7.198686091669515e-13,
+        "median_halfwidth": 7.144285163462882e-13
+      },
+      {
+        "sector_label": 5.0,
+        "dim": 12,
+        "norm_H_s_F": 10.747092630102339,
+        "norm_H_s_2": 4.5,
+        "max_halfwidth": 8.637535131583718e-14,
+        "median_halfwidth": 8.593126210598712e-14
+      },
+      {
+        "sector_label": 6.0,
+        "dim": 1,
+        "norm_H_s_F": 4.5,
+        "norm_H_s_2": 4.5,
+        "max_halfwidth": 5.329070518200751e-15,
+        "median_halfwidth": 5.329070518200751e-15
+      }
+    ],
+    "ratio_t1_max": 9.066044612917334,
+    "ratio_t1_med": 11.832194746006223,
+    "speedup_global_over_sector": 84.1249293532219,
+    "L": 12,
+    "label": "1D J1-J2 Heisenberg (J2=0.5) PBC"
+  }
+]

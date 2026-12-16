@@ -1,0 +1,84 @@
+     Testing Quadriceps
+      Status `/tmp/jl_7WEqQb/Project.toml`
+  [4c88cf16] Aqua v0.8.19
+  [442a2c76] FastGaussQuadrature v1.3.0
+  [9371e607] Quadriceps v0.1.0 `/work`
+  [8dfed614] Test
+      Status `/tmp/jl_7WEqQb/Manifest.toml`
+  [4c88cf16] Aqua v0.8.19
+  [34da2185] Compat v4.18.1
+  [ffbed154] DocStringExtensions v0.10.2
+  [442a2c76] FastGaussQuadrature v1.3.0
+  [92d709cd] IrrationalConstants v0.2.7
+  [692b3bcd] JLLWrappers v1.8.0
+  [2ab3a3ac] LogExpFunctions v1.0.6
+⌅ [aea7be01] PrecompileTools v1.2.1
+  [21216c6a] Preferences v1.6.1
+  [9371e607] Quadriceps v0.1.0 `/work`
+  [276daf66] SpecialFunctions v2.9.2
+  [90137ffa] StaticArrays v1.9.26
+  [1e83bf80] StaticArraysCore v1.4.5
+  [efe28fd5] OpenSpecFun_jll v0.5.6+0
+  [0dad84c5] ArgTools v1.1.1
+  [56f22d72] Artifacts
+  [2a0f44e3] Base64
+  [ade2ca70] Dates
+  [f43a241f] Downloads v1.6.0
+  [7b1f6079] FileWatching
+  [b77e0a4c] InteractiveUtils
+  [b27032c2] LibCURL v0.6.4
+  [76f85450] LibGit2
+  [8f399da3] Libdl
+  [37e2e46d] LinearAlgebra
+  [56ddb016] Logging
+  [d6f4376e] Markdown
+  [ca575930] NetworkOptions v1.2.0
+  [44cfe95a] Pkg v1.10.0
+  [de0858da] Printf
+  [3fa0cd96] REPL
+  [9a3f8284] Random
+  [ea8e919c] SHA v0.7.0
+  [9e88b42a] Serialization
+  [6462fe0b] Sockets
+  [fa267f1f] TOML v1.0.3
+  [a4e569a6] Tar v1.10.0
+  [8dfed614] Test
+  [cf7118a7] UUIDs
+  [4ec0a83e] Unicode
+  [e66e0078] CompilerSupportLibraries_jll v1.1.2+1
+  [deac9b47] LibCURL_jll v8.7.1+0
+  [e37daf67] LibGit2_jll v1.7.2+0
+  [29816b5a] LibSSH2_jll v1.11.0+1
+  [c8ffd9c3] MbedTLS_jll v2.28.1010+0
+  [14a3606d] MozillaCACerts_jll v2026.10.20
+  [4536629a] OpenBLAS_jll v0.3.23+5
+  [05823500] OpenLibm_jll v0.8.5+0
+  [83775a58] Zlib_jll v1.3.2+0
+  [8e850b90] libblastrampoline_jll v5.11.0+0
+  [8e850ede] nghttp2_jll v1.70.0+0
+  [3f19e933] p7zip_jll v17.8.3+0
+        Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading.
+Precompiling packages...
+   1593.9 ms  ✓ StaticArraysCore
+   1659.3 ms  ✓ OpenLibm_jll
+   1834.2 ms  ✓ Compat
+   1984.4 ms  ✓ CompilerSupportLibraries_jll
+   2277.1 ms  ✓ Preferences
+   3657.5 ms  ✓ IrrationalConstants
+   3304.4 ms  ✓ DocStringExtensions
+   1513.6 ms  ✓ Compat → CompatLinearAlgebraExt
+   1340.0 ms  ✓ JLLWrappers
+   1371.2 ms  ✓ PrecompileTools
+   1295.6 ms  ✓ LogExpFunctions
+   1612.4 ms  ✓ OpenSpecFun_jll
+   7679.2 ms  ✓ Test
+   2934.0 ms  ✓ Aqua
+   5544.2 ms  ✓ SpecialFunctions
+  18227.9 ms  ✓ StaticArrays
+   3073.8 ms  ✓ FastGaussQuadrature
+   3194.6 ms  ✓ Quadriceps
+  18 dependencies successfully precompiled in 30 seconds
+     Testing Running tests...
+Test Summary: | Pass  Total     Time
+Quadriceps    | 2352   2352  1m16.8s
+     Testing Quadriceps tests passed 

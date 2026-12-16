@@ -1,0 +1,60 @@
+config: nrep=30 mala_step=0.01 hmc_step=0.2 L=10 cov=toeplitz
+/work/samplers.py:749: RuntimeWarning: overflow encountered in dot
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:749: RuntimeWarning: invalid value encountered in scalar subtract
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in scalar subtract
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in dot
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:750: RuntimeWarning: overflow encountered in dot
+  prop_H = -log_pi_theta_prop + 0.5 * np.dot(v, v)
+/work/samplers.py:749: RuntimeWarning: overflow encountered in dot
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:749: RuntimeWarning: invalid value encountered in scalar subtract
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in scalar subtract
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in dot
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:750: RuntimeWarning: overflow encountered in dot
+  prop_H = -log_pi_theta_prop + 0.5 * np.dot(v, v)
+/work/samplers.py:749: RuntimeWarning: overflow encountered in dot
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:749: RuntimeWarning: invalid value encountered in scalar subtract
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in scalar subtract
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in dot
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:750: RuntimeWarning: overflow encountered in dot
+  prop_H = -log_pi_theta_prop + 0.5 * np.dot(v, v)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in scalar multiply
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in scalar multiply
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:746: RuntimeWarning: overflow encountered in scalar multiply
+  log_pi_theta_current = self.target.log_prob(x_old) - alpha_t * np.dot(theta, grad_x_old)
+/work/samplers.py:749: RuntimeWarning: overflow encountered in scalar multiply
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:749: RuntimeWarning: overflow encountered in scalar multiply
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+/work/samplers.py:749: RuntimeWarning: overflow encountered in scalar multiply
+  log_pi_theta_prop = self.target.log_prob(x) - alpha_t * np.dot(theta, grad_x_prop)
+HMC|0.0      n=30 acc=0.898 rt=1.0s  40k:1.21e-02±3.7e-03  60k:7.26e-03±2.5e-03  80k:5.79e-03±2.0e-03  100k:5.64e-03±2.6e-03  sum@100k:5.64e-02
+HMC|0.01     n=30 acc=0.898 rt=1.4s  40k:1.14e-02±3.5e-03  60k:6.58e-03±2.2e-03  80k:5.25e-03±1.8e-03  100k:5.09e-03±2.4e-03  sum@100k:5.09e-02
+HMC|0.1      n=30 acc=0.903 rt=1.4s  40k:8.62e-03±2.9e-03  60k:3.87e-03±1.1e-03  80k:2.92e-03±8.9e-04  100k:2.56e-03±1.1e-03  sum@100k:2.56e-02
+/work/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:190: RuntimeWarning: overflow encountered in square
+  x = um.square(x, out=x)
+/work/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:132: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+HMC|1.0      n=30 acc=0.056 rt=1.6s  40k:7.11e+305±inf  60k:7.11e+305±inf  80k:7.11e+305±inf  100k:7.11e+305±inf  sum@100k:inf
+HMC|2.0      n=30 acc=0.022 rt=1.8s  40k:3.50e+305±inf  60k:3.50e+305±inf  80k:3.50e+305±inf  100k:3.50e+305±inf  sum@100k:3.50e+306
+HMC|5.0      n=30 acc=0.013 rt=1.6s  40k:2.27e+305±inf  60k:2.27e+305±inf  80k:2.27e+305±inf  100k:2.27e+305±inf  sum@100k:2.27e+306
+MALA|0.0     n=30 acc=0.987 rt=4.1s  40k:2.04e-01±9.0e-02  60k:1.05e-01±3.9e-02  80k:6.17e-02±3.2e-02  100k:3.51e-02±1.7e-02  sum@100k:3.51e-01
+MALA|0.01    n=30 acc=0.987 rt=6.1s  40k:2.03e-01±9.0e-02  60k:1.05e-01±3.9e-02  80k:6.15e-02±3.2e-02  100k:3.49e-02±1.6e-02  sum@100k:3.49e-01
+MALA|0.1     n=30 acc=0.987 rt=6.0s  40k:1.98e-01±8.8e-02  60k:1.02e-01±3.7e-02  80k:5.96e-02±3.1e-02  100k:3.39e-02±1.6e-02  sum@100k:3.39e-01
+MALA|1.0     n=30 acc=0.988 rt=6.1s  40k:1.62e-01±7.5e-02  60k:8.04e-02±3.0e-02  80k:4.69e-02±2.5e-02  100k:2.69e-02±1.3e-02  sum@100k:2.69e-01
+MALA|2.0     n=30 acc=0.988 rt=6.7s  40k:1.32e-01±6.0e-02  60k:6.58e-02±2.5e-02  80k:3.81e-02±2.1e-02  100k:2.15e-02±1.1e-02  sum@100k:2.15e-01
+MALA|5.0     n=30 acc=0.990 rt=6.4s  40k:7.58e-02±3.4e-02  60k:3.95e-02±1.5e-02  80k:2.20e-02±1.2e-02  100k:1.25e-02±5.8e-03  sum@100k:1.25e-01
+total wall 449s

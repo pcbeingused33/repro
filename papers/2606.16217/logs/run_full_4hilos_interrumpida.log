@@ -1,0 +1,35 @@
+  (auto-throttled BLAS to 4 of 8 threads on --full; override with --threads N)
+Writing results to: /work/.repro_out
+Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39, NumPy 2.4.6
+
+=== Running tests ===
+  running test_certify_eig.py
+    PASS
+  running test_models.py
+    PASS
+  running test_reproducibility.py
+    PASS
+All tests PASSED.
+
+=== Running benchmarks ===
+
+=== Model: heisenberg_1d_obc (1D Heisenberg OBC) ===
+  L=4 (dim=16) done in 0.0s (global eigh 0.0s, sector 0.0s); global=3.15e-14, sector=9.33e-15; sector 0.4x faster
+  L=6 (dim=64) done in 0.0s (global eigh 0.0s, sector 0.0s); global=3.16e-13, sector=6.31e-14; sector 22.9x faster
+  L=8 (dim=256) done in 0.0s (global eigh 0.0s, sector 0.0s); global=2.96e-12, sector=4.56e-13; sector 5.6x faster
+  L=10 (dim=1024) done in 0.7s (global eigh 0.5s, sector 0.0s); global=2.68e-11, sector=3.45e-12; sector 13.2x faster
+  L=12 (dim=4096) done in 68.1s (global eigh 62.3s, sector 1.2s); global=2.36e-10, sector=2.64e-11; sector 56.3x faster
+
+=== Model: heisenberg_1d_pbc (1D Heisenberg PBC) ===
+  L=4 (dim=16) done in 0.0s (global eigh 0.0s, sector 0.0s); global=3.73e-14, sector=1.17e-14; sector 0.4x faster
+  L=6 (dim=64) done in 0.0s (global eigh 0.0s, sector 0.0s); global=3.46e-13, sector=6.93e-14; sector 0.8x faster
+  L=8 (dim=256) done in 0.0s (global eigh 0.0s, sector 0.0s); global=3.16e-12, sector=4.88e-13; sector 2.8x faster
+  L=10 (dim=1024) done in 0.4s (global eigh 0.2s, sector 0.0s); global=2.82e-11, sector=3.64e-12; sector 8.3x faster
+  L=12 (dim=4096) done in 271.7s (global eigh 81.0s, sector 184.1s); global=2.47e-10, sector=2.77e-11; sector 0.5x faster
+
+=== Model: j1j2_1d_pbc (1D J1-J2 Heisenberg (J2=0.5) PBC) ===
+  L=4 (dim=16) done in 0.0s (global eigh 0.0s, sector 0.0s); global=4.46e-14, sector=1.20e-14; sector 0.3x faster
+  L=6 (dim=64) done in 0.1s (global eigh 0.1s, sector 0.0s); global=3.87e-13, sector=7.42e-14; sector 39.8x faster
+  L=8 (dim=256) done in 6.7s (global eigh 6.2s, sector 0.4s); global=3.53e-12, sector=5.30e-13; sector 14.6x faster
+  L=10 (dim=1024) done in 73.9s (global eigh 57.7s, sector 15.7s); global=3.15e-11, sector=3.99e-12; sector 3.7x faster
+  L=12 (dim=4096) 

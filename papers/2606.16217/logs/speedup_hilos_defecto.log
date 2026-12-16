@@ -1,0 +1,2 @@
+heisenberg_1d_pbc L=12 rep0 threads=None eigh=117.05s global_total=121.98s sector=6.555s speedup=18.6 cont=True/True
+heisenberg_1d_pbc L=12 rep1 threads=None eigh=97.48s global_total=102.35s sector=4.112s speedup=24.9 cont=True/True

@@ -1,0 +1,15 @@
+O3: 142 celdas medidas
+  gh: 53 celdas p>1, max=(1.186e-15, '2', '33', '194'), min=(1.898e-17, '3', '3', '6'), por encima de 1.1e-15: 1
+     gh d=2 p=33 n=194 err=1.186e-15
+  le: 81 celdas p>1, max=(3.722e-17, '4', '3', '8'), min=(1.428e-18, '5', '19', '6826'), por encima de 4e-17: 0
+O2: 142 celdas medidas
+  ('gh', 2, 31) N_art=178 N_cod=172 (regla distinta) publicado=7.9e-69 obtenido=3.525e-70 ratio=0.04
+  ('gh', 2, 33) N_art=208 N_cod=194 (regla distinta) publicado=7.2e-69 obtenido=4.735e-74 ratio=0.00
+  ('gh', 5, 19) N_art=7174 N_cod=6854 (regla distinta) publicado=3.0e-79 obtenido=1.132e-79 ratio=0.38
+  ('le', 2, 9) N_art=17 N_cod=17  publicado=1.4e-78 obtenido=6.000e-81 ratio=0.00
+  ('le', 2, 17) N_art=54 N_cod=54  publicado=1.5e-78 obtenido=7.900e-80 ratio=0.05
+  ('le', 2, 21) N_art=81 N_cod=81  publicado=1.4e-78 obtenido=1.340e-80 ratio=0.01
+  ('le', 5, 19) N_art=6826 N_cod=6826  publicado=1.4e-78 obtenido=2.031e-79 ratio=0.15
+  dentro de factor 1.5: 135; fuera: 7
+  gh: max medido 9.279e-69 (cota del artículo 9.3e-69)
+  le: max medido 7.176e-70 (cota del artículo 7.2e-70)

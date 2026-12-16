@@ -1,0 +1,21 @@
+alpha=3.0 N=100000 seed= 1 | ULA cross>0=None frac_right=0.000 | SR cross>0=1770 cross>1=1944 frac_right=0.950 mean=(1.88,-0.02) |theta_N|=0.030 med|s|=4.94
+alpha=3.0 N=100000 seed= 2 | ULA cross>0=8839 frac_right=0.331 | SR cross>0=8839 cross>1=8941 frac_right=0.659 mean=(0.69,-0.01) |theta_N|=0.024 med|s|=7.32
+alpha=3.0 N=100000 seed= 3 | ULA cross>0=None frac_right=0.000 | SR cross>0=23868 cross>1=23901 frac_right=0.205 mean=(-1.17,-0.00) |theta_N|=0.004 med|s|=6.84
+alpha=3.0 N=100000 seed= 4 | ULA cross>0=5707 frac_right=0.146 | SR cross>0=3975 cross>1=3997 frac_right=0.456 mean=(-0.14,0.01) |theta_N|=0.013 med|s|=7.16
+alpha=3.0 N=100000 seed= 5 | ULA cross>0=53773 frac_right=0.422 | SR cross>0=40108 cross>1=40123 frac_right=0.540 mean=(0.21,-0.00) |theta_N|=0.060 med|s|=1.96
+alpha=3.0 N=100000 seed= 6 | ULA cross>0=23071 frac_right=0.446 | SR cross>0=23072 cross>1=23106 frac_right=0.448 mean=(-0.18,-0.00) |theta_N|=0.020 med|s|=7.04
+alpha=3.0 N=100000 seed= 7 | ULA cross>0=None frac_right=0.000 | SR cross>0=13306 cross>1=13395 frac_right=0.495 mean=(0.02,0.00) |theta_N|=0.015 med|s|=7.37
+alpha=3.0 N=100000 seed= 8 | ULA cross>0=None frac_right=0.000 | SR cross>0=782 cross>1=795 frac_right=0.477 mean=(-0.04,0.02) |theta_N|=0.012 med|s|=6.94
+alpha=3.0 N=100000 seed= 9 | ULA cross>0=18432 frac_right=0.641 | SR cross>0=18429 cross>1=18436 frac_right=0.735 mean=(1.01,0.00) |theta_N|=0.057 med|s|=1.14
+alpha=3.0 N=100000 seed=10 | ULA cross>0=49807 frac_right=0.494 | SR cross>0=14920 cross>1=14990 frac_right=0.834 mean=(1.41,-0.00) |theta_N|=0.063 med|s|=1.10
+alpha=1.53 N=4000 seed= 1 | ULA cross>0=None frac_right=0.000 | SR cross>0=1775 cross>1=1946 frac_right=0.538 mean=(0.20,-0.12) |theta_N|=0.235 med|s|=1.41
+alpha=1.53 N=4000 seed= 2 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,0.00) |theta_N|=0.026 med|s|=7.12
+alpha=1.53 N=4000 seed= 3 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,-0.00) |theta_N|=0.025 med|s|=7.40
+alpha=1.53 N=4000 seed= 4 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,0.00) |theta_N|=0.106 med|s|=7.16
+alpha=1.53 N=4000 seed= 5 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,0.00) |theta_N|=0.094 med|s|=6.95
+alpha=1.53 N=4000 seed= 6 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,0.00) |theta_N|=0.054 med|s|=7.15
+alpha=1.53 N=4000 seed= 7 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,0.00) |theta_N|=0.091 med|s|=6.92
+alpha=1.53 N=4000 seed= 8 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,-0.00) |theta_N|=0.031 med|s|=6.89
+alpha=1.53 N=4000 seed= 9 | ULA cross>0=None frac_right=0.000 | SR cross>0=113 cross>1=161 frac_right=0.960 mean=(2.07,-0.06) |theta_N|=0.248 med|s|=1.11
+alpha=1.53 N=4000 seed=10 | ULA cross>0=None frac_right=0.000 | SR cross>0=None cross>1=None frac_right=0.000 mean=(-2.00,0.00) |theta_N|=0.036 med|s|=7.29
+total wall 176s
