@@ -1,0 +1,23 @@
+{
+  "oracle_n": 20000,
+  "oracle_seed": 12345,
+  "query_n": 200,
+  "query_seed": 190602,
+  "n_folds": 2,
+  "num_epochs": 2000,
+  "batch_size": null,
+  "archived_reference": "True propensity for training and evaluation; debiased rank-one endpoint",
+  "source_sha256": {
+    "plot_n.py": "c426f899425bf1472dd2a7955295b254ebf20bf8bff11a20c1a57c4fc22c56a3",
+    "plot_n_debiased_summary_20260120_022747.json": "816a5c2ea783342ad151f12754c1d39a3c143399a663b6d2175831975c422e99",
+    "causal_bound.py": "8f21f4380065167a44b0f7a2f5a621c488558235cbbf479f60494ce41517f70a",
+    "data_generating.py": "dd21b631a28769d6e4998e23bf798f90c62e5ba8a44d8eb60b0322501c61a87b",
+    "divergences.py": "50e9dea3ab1638c311f7701e4c6586395dd2ffdcc0cb5bdb73db55d49b8f262e",
+    "utils.py": "d06e1ec2eb9c46ff2737120d6c19387021cef19f6e3955a0fde6588d616344bf"
+  },
+  "oracle_rows_sha256": "da43a60903442ce9bfc555aa2c5c2fcb023e743e29bbd976bc76d25dacf630d1",
+  "finite_upper_endpoints": 199,
+  "elapsed_wall_s": 363.2153835729996,
+  "elapsed_cpu_s": 379.80085827199997,
+  "oracle_sha256": "1fd8ea5184cfa4c462aaa5595d6a2f329d06d151711390c3992a7315fe79abb1"
+}

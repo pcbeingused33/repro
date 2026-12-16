@@ -27,3 +27,8 @@ Refit all 200 archived cases from scratch (25 replicates per condition, 5 diverg
 - **R3 partial (<scope>)** if only a subset of O1a–O1c finishes within the 2-hour CPU budget and meets tolerances.
 - **R2** if platform (`x86_64` Linux vs. `arm64` macOS) or protocol differences prevent exact comparison on O1.
 - **R4 pending double review** if O1a–O1c systematically diverge from published values under the same code and seeds.
+
+
+## Execution status / deviations
+- **2026-12-16 (Completed on local `x86_64` Linux CPU, 0 Colab units)**: Executed `pytest -q tests/`, `run_paper.py oracle`, all `200/200` `run_paired.py --stage archive` fits (across 2 parallel 1-thread shards in `bin/caja --hilos 2`), and `run_paper.py collect` offline with pinned `reproduction/arxiv_v4/requirements.txt` (`Python 3.12.16`).
+- **Two-pass resume**: Initial `pytest` completed prior to a host local pause (`Modo juego`); the 200 archive fits completed across two consecutive sandbox passes (`3h` + `2h`) using the repository's native per-case checkpoints in `logs/fit-banks/` with zero lost work.
