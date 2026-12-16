@@ -29,3 +29,8 @@
 - **R3**: O1 (`pytest` CPU + CUDA `0` failures) and O3 numerical equivalence (`≤ 1e-5`) pass (`✔`), and O2 (GPU) / O3 (CPU) regime crossovers hold (`≈` for cross-hardware timings).
 - **R2**: Missing benchmark code or environment mismatches prevent direct comparison.
 - **R4 (pending double review)**: Core numerical/autograd tests fail or the GPU/CPU scaling crossover reverses systematically.
+
+## Execution status / deviations
+- **O1**: Executed unmodified `pytest` across all non-notebook tests (`--ignore=/work/tests/test_notebooks.py`, overriding `pytest.ini`'s `--cov` flag with `-o addopts=-v` since `pytest-cov` was not installed): `190 passed, 14 skipped, 0 failed` (`5.78 s`, PyTorch `2.15.0+cu132`, Blackwell RTX 5060 Ti).
+- **O2**: Executed all 27 `(K, W, B)` GPU KAN configs on local `RTX 5060 Ti` (`629.4 MB` peak VRAM) against `Blealtan/efficient-kan@7b6ce1c8` (`0` patches to `src/`). Because the desktop RTX 5060 Ti differs from the paper's laptop RTX PRO 500 and host load was `5.73–6.59`, timing ratios are marked `≈`.
+- **O3**: Executed all 81 B-spline and 81 Legendre CPU configs (`--hilos 2`). B-spline numerical equivalence passed `81/81` (`max |Δ| = 1.19e-07 ≤ 1e-5`, `✔`); Legendre passed `79/81` (`max |Δ| = 2.69e-05 > 1e-5` at degree 63 in `float32`, mechanically `✘` against our `1e-5` threshold).
