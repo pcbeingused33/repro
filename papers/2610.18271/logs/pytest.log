@@ -1,0 +1,91 @@
+=== O3: pytest tests/ ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /work/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /work
+plugins: jaxtyping-0.3.9
+collecting ... collected 62 items
+
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_current_schema_counts_complete_rows_without_writing 
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_current_schema_counts_complete_rows_without_writing PASSED [  1%]
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_legacy_schema_is_rejected_without_modifying_file 
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_legacy_schema_is_rejected_without_modifying_file PASSED [  3%]
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_main_creates_new_current_schema_csv PASSED [  4%]
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_main_explicit_overwrite_can_replace_legacy_schema PASSED [  6%]
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_main_rejects_legacy_before_mutating_any_outputs PASSED [  8%]
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_main_resumes_current_schema_after_partial_tail PASSED [  9%]
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_missing_empty_or_current_header_only_csv_starts_at_zero PASSED [ 11%]
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_same_width_schema_changes_are_rejected 
+tests/test_coordinate_ablation_resume.py::CoordinateAblationResumeTests::test_same_width_schema_changes_are_rejected PASSED [ 12%]
+tests/test_coordinate_ablation_summary.py::CoordinateAblationSummaryTests::test_bootstrap_keeps_strengths_and_method_pairs_together PASSED [ 14%]
+tests/test_coordinate_ablation_summary.py::CoordinateAblationSummaryTests::test_partial_duplicate_and_nonfinite_trials_are_rejected PASSED [ 16%]
+tests/test_coordinate_ablation_summary.py::CoordinateAblationSummaryTests::test_reported_intervals_and_both_holm_families_from_paired_counts PASSED [ 17%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_closed_form_matches_euler_recursion PASSED [ 19%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_common_scale_are_closed_form PASSED [ 20%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_common_scale_are_equality_cells_and_limit PASSED [ 22%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_cumulative_energy_rescaling_can_reverse_order PASSED [ 24%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_equivalence_is_not_nonsignificance PASSED [ 25%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_exact_negative_control_scores PASSED [ 27%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_finite_step_null_energy_weights PASSED [ 29%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_five_component_constant_scale_identity PASSED [ 30%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_no_silent_regularization PASSED [ 32%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_smooth_map_first_variation_error_order PASSED [ 33%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_support_boundary_and_limit PASSED [ 35%]
+tests/test_linear_geometry_mechanism.py::LinearGeometryTests::test_weights_agree_with_explicit_quadratic_energy PASSED [ 37%]
+tests/test_module_imports.py::ModuleImportTests::test_all_diagnostics_import_without_changing_cwd_or_search_path PASSED [ 38%]
+tests/test_module_imports.py::ModuleImportTests::test_calibration_reporting_does_not_import_the_training_runner PASSED [ 40%]
+tests/test_module_imports.py::ModuleImportTests::test_data_and_bi_calculations_do_not_import_training_or_plotting PASSED [ 41%]
+tests/test_paper_entry.py::PaperEntryTests::test_reported_cohort_solver_and_training_settings PASSED [ 43%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_checkpoint_preserves_non_decimal_rank_grid PASSED [ 45%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_country_evaluation_respects_explicit_calendar_window PASSED [ 46%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_default_active_period_and_causal_prefix_are_preserved PASSED [ 48%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_discrete_ks_counts_equal_distances_as_ties PASSED [ 50%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_fixed_calendar_data_keeps_inactive_dates_for_both_holdouts 
+tests/test_release_regressions.py::ReleaseRegressionTests::test_fixed_calendar_data_keeps_inactive_dates_for_both_holdouts PASSED [ 51%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_holdout_anchor_cannot_use_a_future_positive_total PASSED [ 53%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_ks_rejects_nonfinite_or_off_grid_inputs 
+tests/test_release_regressions.py::ReleaseRegressionTests::test_ks_rejects_nonfinite_or_off_grid_inputs PASSED [ 54%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_linear_runner_creates_output_directory_and_writes_paired_trials PASSED [ 56%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_nonfinite_statistics_cannot_become_significant_ranks 
+tests/test_release_regressions.py::ReleaseRegressionTests::test_nonfinite_statistics_cannot_become_significant_ranks PASSED [ 58%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_resume_requires_matching_row_and_metadata_seeds PASSED [ 59%]
+tests/test_release_regressions.py::ReleaseRegressionTests::test_retained_results_rebuild_tables_without_fitting PASSED [ 61%]
+tests/test_retained_results.py::RetainedResultsTests::test_feedback_final_tests_and_level_bound PASSED [ 62%]
+tests/test_retained_results.py::RetainedResultsTests::test_joint_feedback_exclusion_bounds PASSED [ 64%]
+tests/test_retained_results.py::RetainedResultsTests::test_nonlinear_interval_bounds_support_displayed_rounding PASSED [ 66%]
+tests/test_sde_native_country_audit.py::SDENativeCountryAuditTests::test_country_partition_and_endpoint_settings_are_explicit PASSED [ 67%]
+tests/test_sde_native_country_audit.py::SDENativeCountryAuditTests::test_country_seed_is_stable_and_purpose_separated PASSED [ 69%]
+tests/test_sde_native_country_audit.py::SDENativeCountryAuditTests::test_diagnostic_generator_does_not_enter_primary_global_max PASSED [ 70%]
+tests/test_sde_native_country_audit.py::SDENativeCountryAuditTests::test_explicit_banks_match_the_existing_even_odd_split PASSED [ 72%]
+tests/test_sde_native_country_audit.py::SDENativeCountryAuditTests::test_path_metric_order_matches_frozen_specification PASSED [ 74%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_constant_energy_path_can_be_scored PASSED [ 75%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_degenerate_lag_pairs_have_zero_score_component 
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_degenerate_lag_pairs_have_zero_score_component PASSED [ 77%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_invalid_lag_inputs_are_not_treated_as_zero_correlation 
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_invalid_lag_inputs_are_not_treated_as_zero_correlation PASSED [ 79%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_nonfinite_observed_components_cannot_produce_a_rank 
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_nonfinite_observed_components_cannot_produce_a_rank PASSED [ 80%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_nonfinite_pilot_and_reference_components_are_rejected 
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_nonfinite_pilot_and_reference_components_are_rejected PASSED [ 82%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_rank_rejects_invalid_scores_and_retains_finite_ties 
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_rank_rejects_invalid_scores_and_retains_finite_ties PASSED [ 83%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_vectorized_features_match_scalar_convention PASSED [ 85%]
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_vectorized_scoring_and_comparison_reject_nonfinite_values 
+tests/test_sde_native_score_edges.py::ScoreEdgeTests::test_vectorized_scoring_and_comparison_reject_nonfinite_values PASSED [ 87%]
+tests/test_sir_beta_clipping_audit.py::BetaAuditTests::test_alignment_draws_are_individual_one_day_paths PASSED [ 88%]
+tests/test_sir_beta_clipping_audit.py::BetaAuditTests::test_bank_specs_preserve_historical_seeds_and_sizes PASSED [ 90%]
+tests/test_sir_beta_clipping_audit.py::BetaAuditTests::test_maximum_derivative_convention PASSED [ 91%]
+tests/test_sir_beta_clipping_audit.py::BetaAuditTests::test_single_observed_path PASSED [ 93%]
+tests/test_sir_beta_clipping_audit.py::BetaAuditTests::test_strict_negatives_are_distinct_from_numerical_zeros PASSED [ 95%]
+tests/test_training_invariants.py::TrainingInvariantTests::test_explicit_pathwise_controls_match_frame_builder PASSED [ 96%]
+tests/test_training_invariants.py::TrainingInvariantTests::test_integration_horizon_must_equal_one_day PASSED [ 98%]
+tests/test_training_invariants.py::TrainingInvariantTests::test_optimizer_cannot_change_normalization_arrays PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/jax/_src/config.py:284
+  /work/.venv/lib/python3.13/site-packages/jax/_src/config.py:284: DeprecationWarning: Setting `jax_pmap_shmap_merge` is deprecated in JAX v0.9.0 and will be removed in JAX v0.10.0.
+    value = self._parser(value)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============== 62 passed, 1 warning, 69 subtests passed in 33.41s ==============
+PYTEST_RC=0

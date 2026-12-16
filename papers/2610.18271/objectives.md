@@ -25,3 +25,8 @@ Run unmodified `experiments/sir_refit_scale/run.py` (`seed=2026100702`, `10,000`
 - **R3 partial (<scope>)** if O2/O3 pass but O1 does not complete within the local CPU budget (< 2 h).
 - **R2** if missing external archive files or protocol differences prevent exact comparison on O1.
 - **R4 pending double review** if the from-scratch O1 simulation systematically disagrees with Table S6 under identical settings and seed.
+
+
+## Execution status / deviations
+- **2026-12-15 (Completed on local CPU, 0 Colab units)**: Executed `pytest -v tests/`, `reproduce.py tables`, `experiments/linear_boundary/plot_score_gap.py`, `experiments/sir_refit_scale/run.py`, and `experiments/sir_refit_scale/joint_training.py` offline inside `bin/caja --hilos 2` with pinned Python 3.13 (`requirements.txt`).
+- **Symlink workaround for `--out-dir` isolation**: Because `joint_training.py` reads `n0_replicates.npz` and `n64_replicates.npz` from `experiments/sir_refit_scale/results/` when running with the formal parameters, our runner temporarily symlinked the freshly generated `/logs/sir_refit_scale/n{0,64}_replicates.npz` into that path during `joint_training.py` and removed the symlinks immediately afterwards, leaving `src/` unmodified (`git status` clean) and never overwriting retained CSVs.

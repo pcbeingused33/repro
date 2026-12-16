@@ -1,0 +1,16 @@
+=== O2a: reproduce.py tables ===
+Tables written to /logs/repro_tables/tables
+Elapsed: 0.77 seconds
+TABLES_RC=0
+=== O2b: linear_boundary/plot_score_gap.py ===
+ kappa_hat  gap_whitening  conditional_mean_error_rms  fitted_conditional_sd  rms_error_over_fitted_sd  gap_fixed_identity  argmax_4T_whitening  argmax_4T_fixed_identity  search_upper_4T  held_mean_T_fixed_identity  reference_mean_T_fixed_identity
+    1.0000        0.45754                    0.838153               0.287228                  2.918073        5.268538e-02             8.515535                  4.040159       119.734425                    0.750000                         0.642500
+    0.1000        0.45754                    0.083815               0.028723                  2.918073        8.246693e-04             8.515535                  2.570034        67.083293                    0.502500                         0.501425
+    0.0100        0.45754                    0.008382               0.002872                  2.918073        8.293408e-06             8.515535                  2.554775        66.948968                    0.500025                         0.500014
+    0.0010        0.45754                    0.000838               0.000287                  2.918073        8.293878e-08             8.515535                  2.554686        66.947626                    0.500000                         0.500000
+    0.0001        0.45754                    0.000084               0.000029                  2.918073        8.293884e-10             8.515535                  2.555095        66.947612                    0.500000                         0.500000
+{
+  "max_refinement_change": 9.43689570931383e-16,
+  "output": "/logs/linear_boundary"
+}
+LINEAR_BOUNDARY_RC=0
