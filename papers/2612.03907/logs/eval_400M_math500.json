@@ -1,0 +1,13 @@
+{
+  "model": "zgcagi/Recurloop-400M",
+  "model_sha256": "375f12b8b2f561753db7a71be0b0a93c32586c9410e0b4047a756a375dbeeb45",
+  "passes": 2,
+  "depth": 8,
+  "tasks": {
+    "math500": {
+      "correct": 79,
+      "evaluated": 500,
+      "accuracy": 15.8
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "paper": "2612.03907",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.0,
+  "torch": "2.14.1+cu130",
+  "runs": {
+    "1.3B_arc_challenge": {
+      "rc": 0,
+      "elapsed_s": 10093.8,
+      "published_pct": 52.3,
+      "tolerance_pp": 2.5,
+      "accuracy": 50.51,
+      "delta_pp": -1.79,
+      "within_tolerance": true,
+      "result": {
+        "model": "zgcagi/Recurloop-1.3B",
+        "model_sha256": "e2ee2a58d4c0450fb83323c686f47eaa7be4de231ea7bcb4f81cca78f44d40cb",
+        "passes": 2,
+        "depth": 8,
+        "tasks": {
+          "arc_challenge": {
+            "correct": 592,
+            "evaluated": 1172,
+            "accuracy": 50.51
+          }
+        }
+      },
+      "tail": [
+        "[arc_challenge] 800 done (49.62%)",
+        "[arc_challenge] 850 done (49.06%)",
+        "[arc_challenge] 900 done (49.56%)",
+        "[arc_challenge] 950 done (50.00%)",
+        "[arc_challenge] 1000 done (49.80%)",
+        "[arc_challenge] 1050 done (49.90%)",
+        "[arc_challenge] 1100 done (50.36%)",
+        "[arc_challenge] 1150 done (50.52%)",
+        "[arc_challenge] 592/1172 = 50.51%",
+        "Saved summary to /content/work/eval_1.3B_arc_challenge.json"
+      ]
+    },
+    "400M_math500": {
+      "rc": 1,
+      "elapsed_s": 36.7,
+      "published_pct": 17.6,
+      "tolerance_pp": 3.0,
+      "accuracy": null,
+      "delta_pp": null,
+      "within_tolerance": null,
+      "result": null,
+      "tail": [
+        "    cases = _load_cases(task)",
+        "  File \"/content/src/evaluation/public_eval.py\", line 319, in _load_cases",
+        "    math_prefix = _math_4shot_prefix()",
+        "  File \"/content/src/evaluation/public_eval.py\", line 184, in _math_4shot_prefix",
+        "    from ._minerva_math_utils import list_fewshot_samples",
+        "  File \"/content/src/evaluation/_minerva_math_utils.py\", line 24, in <module>",
+        "    raise type(e)(",
+        "    ...<2 lines>...",
+        "    ) from e",
+        "ModuleNotFoundError: `sympy` and `antlr4-python3-runtime==4.11.*` are required for MATH grading. Install them via: pip install -e '.[grading]'"
+      ]
+    },
+    "1.3B_math500": {
+      "rc": 1,
+      "elapsed_s": 30.4,
+      "published_pct": 41.2,
+      "tolerance_pp": 3.0,
+      "accuracy": null,
+      "delta_pp": null,
+      "within_tolerance": null,
+      "result": null,
+      "tail": [
+        "    cases = _load_cases(task)",
+        "  File \"/content/src/evaluation/public_eval.py\", line 319, in _load_cases",
+        "    math_prefix = _math_4shot_prefix()",
+        "  File \"/content/src/evaluation/public_eval.py\", line 184, in _math_4shot_prefix",
+        "    from ._minerva_math_utils import list_fewshot_samples",
+        "  File \"/content/src/evaluation/_minerva_math_utils.py\", line 24, in <module>",
+        "    raise type(e)(",
+        "    ...<2 lines>...",
+        "    ) from e",
+        "ModuleNotFoundError: `sympy` and `antlr4-python3-runtime==4.11.*` are required for MATH grading. Install them via: pip install -e '.[grading]'"
+      ]
+    },
+    "1.3B_gsm8k": {
+      "rc": 0,
+      "elapsed_s": 22475.2,
+      "published_pct": 73.24,
+      "tolerance_pp": 3.0,
+      "accuracy": 73.24,
+      "delta_pp": 0.0,
+      "within_tolerance": true,
+      "result": {
+        "model": "zgcagi/Recurloop-1.3B",
+        "model_sha256": "e2ee2a58d4c0450fb83323c686f47eaa7be4de231ea7bcb4f81cca78f44d40cb",
+        "passes": 2,
+        "depth": 8,
+        "tasks": {
+          "gsm8k": {
+            "correct": 966,
+            "evaluated": 1319,
+            "accuracy": 73.24
+          }
+        }
+      },
+      "tail": [
+        "[gsm8k] 950 done (73.58%)",
+        "[gsm8k] 1000 done (73.10%)",
+        "[gsm8k] 1050 done (73.14%)",
+        "[gsm8k] 1100 done (72.91%)",
+        "[gsm8k] 1150 done (72.78%)",
+        "[gsm8k] 1200 done (72.33%)",
+        "[gsm8k] 1250 done (72.88%)",
+        "[gsm8k] 1300 done (73.23%)",
+        "[gsm8k] 966/1319 = 73.24%",
+        "Saved summary to /content/work/eval_1.3B_gsm8k.json"
+      ]
+    }
+  }
+}

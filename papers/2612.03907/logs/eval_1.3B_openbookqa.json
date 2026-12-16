@@ -1,0 +1,13 @@
+{
+  "model": "zgcagi/Recurloop-1.3B",
+  "model_sha256": "e2ee2a58d4c0450fb83323c686f47eaa7be4de231ea7bcb4f81cca78f44d40cb",
+  "passes": 2,
+  "depth": 8,
+  "tasks": {
+    "openbookqa": {
+      "correct": 194,
+      "evaluated": 500,
+      "accuracy": 38.8
+    }
+  }
+}
