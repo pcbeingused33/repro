@@ -26,3 +26,8 @@ Run unmodified upstream functions on `N=10,000` sequences for **Fig. 3(b)** (`T=
 - **R3 partial (<scope>)** if O1 gives exact `✔` on all 9 Table 2 entries while O2/O3 are qualitative (`≈`) due to plot-only references or the `σ` vs. `σ²` paper–code discrepancy.
 - **R2** if only qualitative checks complete or missing data prevent exact verification.
 - **R4 pending double review** if `KM-ARL` or `KM-ADD` systematically exhibit higher error than `LB`/`Naive` under the Figure 2–3 regimes.
+
+
+## Execution status / deviations
+- **2026-12-16 (Completed on local CPU, 0 Colab units)**: Executed `scripts/verify_kmarl.py` offline inside `bin/caja --hilos 2` with Python `3.11.18`, `torch==2.6.0+cpu`, `numpy==1.26.4`, `lifelines==0.30.0`, and `scikit-learn==1.6.1` (`3m 48s` total wall time).
+- **Paper–code `sigma` vs. `variance` check**: Ran both `sigma=0.1` (`variance=0.01`, `save_dataset_Gauss.py:261–262`) across 3 seeds and literal Section 5 text `variance=0.1` (`sigma=sqrt(0.1)`). The code setting (`sigma=0.1`) reproduces the Figure 2 (`True ARL @5.5 = 419.48`) and Figure 3 (`True ADD @20 = 37.44`) scales, whereas `variance=0.1` yields `True ARL @5.5 = 288.84`.

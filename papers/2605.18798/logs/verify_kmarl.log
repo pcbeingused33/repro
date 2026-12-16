@@ -1,0 +1,34 @@
+[06:57:40] === O1: WISDM Table 2 audit ===
+[06:57:40] O1 WISDM keys=['feature_sequences', 'label_sequences', 'changepoints', 'durations', 'names_features', 'userID_to_seq_int', 'norm_params'] got={'n_sequences': 83, 'n_frames': 5435, 'n_100pct_pos': 37, 'n_0pct_pos': 17, 'n_mixed': 29, 'positive_frame_ratio': 0.7406, 'mean_length': 65.48, 'min_length': 1, 'max_length': 565}
+[06:57:40] === O2: True ARL & Fig. 2 with code sigma=0.1 (var=0.01) ===
+[06:57:42] True ARL (sigma=0.1, var=0.01) @ thr=5.5: {'true_arl': 419.48, 'sem': 9.54, 'hit_rate': 1.0}
+[06:57:51] O2 [code_sigma=0.1] fig2a_T1000_p0.1 seed=0: MAE={'kme': 6.18, 'lb': 11.81, 'nai': 12.35} | thr=5.5 {'gt': 419.48, 'kme': 368.01, 'lb': 308.65, 'nai': 304.42}
+[06:58:01] O2 [code_sigma=0.1] fig2a_T1000_p0.1 seed=1: MAE={'kme': 5.01, 'lb': 10.16, 'nai': 10.81} | thr=5.5 {'gt': 419.48, 'kme': 389.93, 'lb': 324.7, 'nai': 318.95}
+[06:58:12] O2 [code_sigma=0.1] fig2a_T1000_p0.1 seed=2: MAE={'kme': 4.08, 'lb': 9.35, 'nai': 9.73} | thr=5.5 {'gt': 419.48, 'kme': 398.06, 'lb': 328.48, 'nai': 322.99}
+[06:58:21] O2 [code_sigma=0.1] fig2b_T1000_p0.9 seed=0: MAE={'kme': 7.28, 'lb': 20.94, 'nai': 28.59} | thr=5.5 {'gt': 419.48, 'kme': 365.55, 'lb': 249.96, 'nai': 236.78}
+[06:58:30] O2 [code_sigma=0.1] fig2b_T1000_p0.9 seed=1: MAE={'kme': 5.28, 'lb': 12.42, 'nai': 25.58} | thr=5.5 {'gt': 419.48, 'kme': 391.05, 'lb': 330.73, 'nai': 234.4}
+[06:58:41] O2 [code_sigma=0.1] fig2b_T1000_p0.9 seed=2: MAE={'kme': 3.41, 'lb': 11.95, 'nai': 22.77} | thr=5.5 {'gt': 419.48, 'kme': 406.0, 'lb': 315.39, 'nai': 242.62}
+[06:58:50] O2 [code_sigma=0.1] fig2c_T100_1000_p0.9 seed=0: MAE={'kme': 7.51, 'lb': 36.89, 'nai': 39.28} | thr=5.5 {'gt': 419.48, 'kme': 365.61, 'lb': 193.25, 'nai': 192.68}
+[06:58:59] O2 [code_sigma=0.1] fig2c_T100_1000_p0.9 seed=1: MAE={'kme': 6.53, 'lb': 33.9, 'nai': 36.38} | thr=5.5 {'gt': 419.48, 'kme': 380.04, 'lb': 197.21, 'nai': 190.1}
+[06:59:08] O2 [code_sigma=0.1] fig2c_T100_1000_p0.9 seed=2: MAE={'kme': 5.23, 'lb': 30.63, 'nai': 33.08} | thr=5.5 {'gt': 419.48, 'kme': 381.39, 'lb': 207.63, 'nai': 198.34}
+[06:59:18] O2 [code_sigma=0.1] fig2d_T30_300_p0.9 seed=0: MAE={'kme': 14.49, 'lb': 42.45, 'nai': 43.48} | thr=5.5 {'gt': 419.48, 'kme': 218.12, 'lb': 101.57, 'nai': 98.66}
+[06:59:27] O2 [code_sigma=0.1] fig2d_T30_300_p0.9 seed=1: MAE={'kme': 15.11, 'lb': 44.86, 'nai': 45.05} | thr=5.5 {'gt': 419.48, 'kme': 214.4, 'lb': 97.84, 'nai': 97.22}
+[06:59:36] O2 [code_sigma=0.1] fig2d_T30_300_p0.9 seed=2: MAE={'kme': 16.45, 'lb': 45.35, 'nai': 45.81} | thr=5.5 {'gt': 419.48, 'kme': 216.26, 'lb': 93.46, 'nai': 91.66}
+[06:59:36] === O2-check: True ARL & Fig. 2 with paper text variance=0.1 (sigma=sqrt(0.1)) ===
+[06:59:37] True ARL (sigma=sqrt(0.1), var=0.1) @ thr=5.5: {'true_arl': 288.84, 'sem': 5.87, 'hit_rate': 1.0}
+[06:59:47] O2 [paper_var=0.1] fig2a_T1000_p0.1 seed=0: MAE={'kme': 1.46, 'lb': 3.03, 'nai': 3.54} | thr=5.5 {'gt': 288.84, 'kme': 283.47, 'lb': 260.96, 'nai': 258.35}
+[06:59:56] O2 [paper_var=0.1] fig2b_T1000_p0.9 seed=0: MAE={'kme': 1.98, 'lb': 6.12, 'nai': 10.18} | thr=5.5 {'gt': 288.84, 'kme': 279.77, 'lb': 246.82, 'nai': 221.37}
+[07:00:04] O2 [paper_var=0.1] fig2c_T100_1000_p0.9 seed=0: MAE={'kme': 2.49, 'lb': 14.36, 'nai': 16.11} | thr=5.5 {'gt': 288.84, 'kme': 273.09, 'lb': 179.49, 'nai': 180.93}
+[07:00:13] O2 [paper_var=0.1] fig2d_T30_300_p0.9 seed=0: MAE={'kme': 9.55, 'lb': 28.4, 'nai': 28.9} | thr=5.5 {'gt': 288.84, 'kme': 200.15, 'lb': 108.88, 'nai': 106.08}
+[07:00:13] === O3: Fig. 3 ADD with code sigma=0.1 (var=0.01) ===
+[07:00:13] O3 True ADD (sigma=0.1): {'1.0': 1.08, '2.0': 2.31, '3.0': 3.85, '4.0': 5.64, '5.0': 7.55, '7.0': 11.39, '10.0': 17.59, '12.0': 21.47, '15.0': 27.39, '20.0': 37.44}
+[07:00:23] O3 fig3a_T100_p0.25 seed=0: MAE={'kme': 0.512, 'lb': 0.515} | thr=20 {'gt': 37.44, 'kme': 36.91, 'lb': 36.9}
+[07:00:30] O3 fig3a_T100_p0.25 seed=1: MAE={'kme': 0.52, 'lb': 0.523} | thr=20 {'gt': 37.44, 'kme': 36.78, 'lb': 36.75}
+[07:00:39] O3 fig3a_T100_p0.25 seed=2: MAE={'kme': 0.629, 'lb': 0.634} | thr=20 {'gt': 37.44, 'kme': 36.58, 'lb': 36.53}
+[07:00:47] O3 fig3b_T100_p0.001 seed=0: MAE={'kme': 1.058, 'lb': 1.573} | thr=20 {'gt': 37.44, 'kme': 36.17, 'lb': 34.14}
+[07:00:56] O3 fig3b_T100_p0.001 seed=1: MAE={'kme': 0.899, 'lb': 1.492} | thr=20 {'gt': 37.44, 'kme': 36.55, 'lb': 34.42}
+[07:01:05] O3 fig3b_T100_p0.001 seed=2: MAE={'kme': 1.098, 'lb': 1.634} | thr=20 {'gt': 37.44, 'kme': 36.35, 'lb': 34.21}
+[07:01:13] O3 fig3c_T10_100_p0.001 seed=0: MAE={'kme': 0.873, 'lb': 1.852} | thr=20 {'gt': 37.44, 'kme': 36.25, 'lb': 32.67}
+[07:01:22] O3 fig3c_T10_100_p0.001 seed=1: MAE={'kme': 1.063, 'lb': 2.095} | thr=20 {'gt': 37.44, 'kme': 35.49, 'lb': 32.8}
+[07:01:30] O3 fig3c_T10_100_p0.001 seed=2: MAE={'kme': 0.851, 'lb': 1.909} | thr=20 {'gt': 37.44, 'kme': 37.05, 'lb': 32.97}
+[07:01:30] ALL DONE in 230.2s
