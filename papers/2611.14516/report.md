@@ -47,4 +47,4 @@ None (`git diff` empty).
 - Peak disk: `7.8 GB` (mostly PyTorch 2.15 + CUDA 13.2 venv; cleaned up after run).
 
 ## Author Notification
-*(To be updated with verified issue URL.)*
+- Verified `OPEN` GitHub issue: https://github.com/alexshtf/torchcurves/issues/79 (2026-12-16)
