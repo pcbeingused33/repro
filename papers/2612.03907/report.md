@@ -9,7 +9,7 @@
 - **Verdict**: **R3**
 - **Date**: 2026-12-16
 - **Compute**: Local `NVIDIA GeForce RTX 5060 Ti` (`8 GB` VRAM, Blackwell `sm_120`, `PyTorch 2.15.0+cu132`, offline inside `bin/caja --gpu`) + Colab `NVIDIA L4` (`22 GB` VRAM, `PyTorch 2.14.1+cu130`, `transformers 4.57.6`, `8h 54m`, **`24.68` Colab units**: `2244.82 → 2220.14`)
-- **Author notification**: *(pending link after opening issue)*
+- **Author notification**: [zgcagi/Recurloop#4](https://github.com/zgcagi/Recurloop/issues/4) (`OPEN`)
 
 ## Summary
 
