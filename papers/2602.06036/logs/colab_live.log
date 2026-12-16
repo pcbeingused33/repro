@@ -1,0 +1,1773 @@
+[poll setup 23:04:16] DONE:0
+  OK 2.14.1+cu130 5.25.0 NVIDIA RTX PRO 6000 Blackwell Server Edition
+[poll run 23:05:08] RUNNING
+  [23:04:29] GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition (95.0 GB) | torch=2.14.1+cu130
+  [23:04:29] Resuming from existing /content/work/dflash_summary.json (models=['qwen3_8b'])
+  [23:04:29] === Loading qwen3_8b: target=Qwen/Qwen3-8B, draft=z-lab/Qwen3-8B-DFlash-b16 ===
+  Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]
+[poll run 23:05:52] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16059.52it/s]
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+[poll run 23:06:35] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16059.52it/s]
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+[poll run 23:07:19] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16059.52it/s]
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+[poll run 23:08:02] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16059.52it/s]
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+[poll run 23:08:46] RUNNING
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+[poll run 23:09:33] RUNNING
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+[poll run 23:10:22] RUNNING
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+[poll run 23:11:06] RUNNING
+  [23:05:34] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+[poll run 23:11:49] RUNNING
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+[poll run 23:12:32] RUNNING
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+[poll run 23:13:15] RUNNING
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+[poll run 23:13:59] RUNNING
+  [23:05:37] === SKIP qwen3_8b/mt-bench (already completed: tau=4.249) ===
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+[poll run 23:14:42] RUNNING
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+[poll run 23:15:26] RUNNING
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+[poll run 23:16:09] RUNNING
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+[poll run 23:16:54] RUNNING
+  Generating test split:   0%|          | 0/164 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 164/164 [00:00<00:00, 63514.85 examples/s]
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+[poll run 23:17:41] RUNNING
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+[poll run 23:18:28] RUNNING
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+[poll run 23:19:12] RUNNING
+  [23:05:39] === Evaluating qwen3_8b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+[poll run 23:19:57] RUNNING
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+[poll run 23:20:40] RUNNING
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+[poll run 23:21:24] RUNNING
+  [23:08:44] [qwen3_8b humaneval] 16/164 | speedup=4.56x | tau=6.577 | lossless=2/16
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+[poll run 23:22:07] RUNNING
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+[poll run 23:22:53] RUNNING
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+[poll run 23:23:37] RUNNING
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+[poll run 23:24:20] RUNNING
+  [23:11:15] [qwen3_8b humaneval] 32/164 | speedup=4.45x | tau=6.440 | lossless=4/32
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+[poll run 23:25:03] RUNNING
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+[poll run 23:25:45] RUNNING
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+[poll run 23:26:28] RUNNING
+  [23:14:21] [qwen3_8b humaneval] 48/164 | speedup=4.41x | tau=6.381 | lossless=8/48
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+[poll run 23:27:12] RUNNING
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+  [23:26:50] [qwen3_8b humaneval] 128/164 | speedup=4.55x | tau=6.575 | lossless=20/128
+[poll run 23:27:55] RUNNING
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+  [23:26:50] [qwen3_8b humaneval] 128/164 | speedup=4.55x | tau=6.575 | lossless=20/128
+[poll run 23:28:39] RUNNING
+  [23:17:01] [qwen3_8b humaneval] 64/164 | speedup=4.44x | tau=6.409 | lossless=9/64
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+  [23:26:50] [qwen3_8b humaneval] 128/164 | speedup=4.55x | tau=6.575 | lossless=20/128
+[poll run 23:29:22] RUNNING
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+  [23:26:50] [qwen3_8b humaneval] 128/164 | speedup=4.55x | tau=6.575 | lossless=20/128
+  [23:29:20] [qwen3_8b humaneval] 144/164 | speedup=4.54x | tau=6.546 | lossless=24/144
+[poll run 23:30:05] RUNNING
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+  [23:26:50] [qwen3_8b humaneval] 128/164 | speedup=4.55x | tau=6.575 | lossless=20/128
+  [23:29:20] [qwen3_8b humaneval] 144/164 | speedup=4.54x | tau=6.546 | lossless=24/144
+[poll run 23:30:48] RUNNING
+  [23:19:38] [qwen3_8b humaneval] 80/164 | speedup=4.49x | tau=6.512 | lossless=10/80
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+  [23:26:50] [qwen3_8b humaneval] 128/164 | speedup=4.55x | tau=6.575 | lossless=20/128
+  [23:29:20] [qwen3_8b humaneval] 144/164 | speedup=4.54x | tau=6.546 | lossless=24/144
+[poll run 23:31:33] RUNNING
+  [23:22:05] [qwen3_8b humaneval] 96/164 | speedup=4.53x | tau=6.560 | lossless=12/96
+  [23:24:31] [qwen3_8b humaneval] 112/164 | speedup=4.55x | tau=6.574 | lossless=15/112
+  [23:26:50] [qwen3_8b humaneval] 128/164 | speedup=4.55x | tau=6.575 | lossless=20/128
+  [23:29:20] [qwen3_8b humaneval] 144/164 | speedup=4.54x | tau=6.546 | lossless=24/144
+  [23:31:30] [qwen3_8b humaneval] 160/164 | speedup=4.52x | tau=6.515 | lossless=27/160
+[poll run 23:32:16] RUNNING
+  Generating train split:   0%|          | 0/120 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 120/120 [00:00<00:00, 57959.06 examples/s]
+  Generating test split:   0%|          | 0/257 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 257/257 [00:00<00:00, 181409.65 examples/s]
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+[poll run 23:32:59] RUNNING
+  Generating train split:   0%|          | 0/120 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 120/120 [00:00<00:00, 57959.06 examples/s]
+  Generating test split:   0%|          | 0/257 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 257/257 [00:00<00:00, 181409.65 examples/s]
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+[poll run 23:33:42] RUNNING
+  Generating train split:   0%|          | 0/120 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 120/120 [00:00<00:00, 57959.06 examples/s]
+  Generating test split:   0%|          | 0/257 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 257/257 [00:00<00:00, 181409.65 examples/s]
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+[poll run 23:34:25] RUNNING
+  Generating test split:   0%|          | 0/257 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 257/257 [00:00<00:00, 181409.65 examples/s]
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+[poll run 23:35:08] RUNNING
+  Generating test split:   0%|          | 0/257 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 257/257 [00:00<00:00, 181409.65 examples/s]
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+[poll run 23:35:53] RUNNING
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+[poll run 23:36:39] RUNNING
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+[poll run 23:37:23] RUNNING
+  Generating validation split:   0%|          | 0/43 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 43/43 [00:00<00:00, 36912.62 examples/s]
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+[poll run 23:38:07] RUNNING
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+[poll run 23:38:50] RUNNING
+  Generating prompt split:   0%|          | 0/7 [00:00<?, ? examples/s]Generating prompt split: 100%|██████████| 7/7 [00:00<00:00, 5983.32 examples/s]
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+[poll run 23:39:33] RUNNING
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+[poll run 23:40:18] RUNNING
+  [23:32:08] === Evaluating qwen3_8b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+[poll run 23:41:02] RUNNING
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+[poll run 23:41:45] RUNNING
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+[poll run 23:42:28] RUNNING
+  [23:33:52] [qwen3_8b mbpp] 16/257 | speedup=3.98x | tau=5.622 | lossless=9/16
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+[poll run 23:43:11] RUNNING
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+[poll run 23:43:54] RUNNING
+  [23:35:42] [qwen3_8b mbpp] 32/257 | speedup=4.08x | tau=5.849 | lossless=15/32
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+[poll run 23:44:39] RUNNING
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+[poll run 23:45:23] RUNNING
+  [23:37:24] [qwen3_8b mbpp] 48/257 | speedup=4.18x | tau=5.963 | lossless=21/48
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+[poll run 23:46:06] RUNNING
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+[poll run 23:46:50] RUNNING
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+[poll run 23:47:38] RUNNING
+  [23:39:05] [qwen3_8b mbpp] 64/257 | speedup=4.15x | tau=5.904 | lossless=29/64
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+[poll run 23:48:22] RUNNING
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+[poll run 23:49:08] RUNNING
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+[poll run 23:49:52] RUNNING
+  [23:40:49] [qwen3_8b mbpp] 80/257 | speedup=4.08x | tau=5.802 | lossless=36/80
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+[poll run 23:50:36] RUNNING
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+[poll run 23:51:20] RUNNING
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+[poll run 23:52:02] RUNNING
+  [23:42:33] [qwen3_8b mbpp] 96/257 | speedup=4.10x | tau=5.836 | lossless=39/96
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+[poll run 23:52:45] RUNNING
+  [23:44:08] [qwen3_8b mbpp] 112/257 | speedup=4.12x | tau=5.871 | lossless=47/112
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+[poll run 23:53:30] RUNNING
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+[poll run 23:54:13] RUNNING
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+[poll run 23:54:57] RUNNING
+  [23:46:04] [qwen3_8b mbpp] 128/257 | speedup=4.08x | tau=5.819 | lossless=53/128
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+[poll run 23:55:40] RUNNING
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+[poll run 23:56:24] RUNNING
+  [23:48:06] [qwen3_8b mbpp] 144/257 | speedup=4.04x | tau=5.765 | lossless=59/144
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+[poll run 23:57:08] RUNNING
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+  [23:56:54] [qwen3_8b mbpp] 224/257 | speedup=4.14x | tau=5.923 | lossless=87/224
+[poll run 23:57:54] RUNNING
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+  [23:56:54] [qwen3_8b mbpp] 224/257 | speedup=4.14x | tau=5.923 | lossless=87/224
+[poll run 23:58:38] RUNNING
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+  [23:56:54] [qwen3_8b mbpp] 224/257 | speedup=4.14x | tau=5.923 | lossless=87/224
+[poll run 23:59:19] RUNNING
+  [23:50:02] [qwen3_8b mbpp] 160/257 | speedup=4.05x | tau=5.769 | lossless=65/160
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+  [23:56:54] [qwen3_8b mbpp] 224/257 | speedup=4.14x | tau=5.923 | lossless=87/224
+[poll run 00:00:02] RUNNING
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+  [23:56:54] [qwen3_8b mbpp] 224/257 | speedup=4.14x | tau=5.923 | lossless=87/224
+  [23:59:28] [qwen3_8b mbpp] 240/257 | speedup=4.13x | tau=5.909 | lossless=90/240
+[poll run 00:00:45] RUNNING
+  [23:52:03] [qwen3_8b mbpp] 176/257 | speedup=4.10x | tau=5.854 | lossless=71/176
+  [23:53:26] [qwen3_8b mbpp] 192/257 | speedup=4.12x | tau=5.894 | lossless=78/192
+  [23:55:18] [qwen3_8b mbpp] 208/257 | speedup=4.12x | tau=5.902 | lossless=81/208
+  [23:56:54] [qwen3_8b mbpp] 224/257 | speedup=4.14x | tau=5.923 | lossless=87/224
+  [23:59:28] [qwen3_8b mbpp] 240/257 | speedup=4.13x | tau=5.909 | lossless=90/240
+[poll run 00:01:27] RUNNING
+  [00:01:11] [qwen3_8b mbpp] 256/257 | speedup=4.15x | tau=5.931 | lossless=98/256
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:02:12] RUNNING
+  [00:01:11] [qwen3_8b mbpp] 256/257 | speedup=4.15x | tau=5.931 | lossless=98/256
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:02:55] RUNNING
+  [00:01:11] [qwen3_8b mbpp] 256/257 | speedup=4.15x | tau=5.931 | lossless=98/256
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:03:37] RUNNING
+  [00:01:11] [qwen3_8b mbpp] 256/257 | speedup=4.15x | tau=5.931 | lossless=98/256
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:04:20] RUNNING
+  [00:01:11] [qwen3_8b mbpp] 256/257 | speedup=4.15x | tau=5.931 | lossless=98/256
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:05:03] RUNNING
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+[poll run 00:05:45] RUNNING
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+[poll run 00:06:30] RUNNING
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+[poll run 00:07:13] RUNNING
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+[poll run 00:07:55] RUNNING
+  [00:01:16] [qwen3_8b mbpp] 257/257 | speedup=4.15x | tau=5.927 | lossless=98/257
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+[poll run 00:08:38] RUNNING
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+[poll run 00:09:22] RUNNING
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+[poll run 00:10:04] RUNNING
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+[poll run 00:10:48] RUNNING
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+[poll run 00:11:31] RUNNING
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+[poll run 00:12:14] RUNNING
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+[poll run 00:12:57] RUNNING
+  [00:01:16] DONE qwen3_8b/mbpp: speedup=4.15x (H200=4.65x) | tau=5.927 (paper=5.95, delta=-0.023) | lossless=98/257
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+[poll run 00:13:38] RUNNING
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+[poll run 00:14:21] RUNNING
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+[poll run 00:15:05] RUNNING
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+[poll run 00:15:46] RUNNING
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+[poll run 00:16:29] RUNNING
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+[poll run 00:17:11] RUNNING
+  Generating test split:   0%|          | 0/500 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 500/500 [00:00<00:00, 221733.14 examples/s]
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+[poll run 00:17:53] RUNNING
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+[poll run 00:18:35] RUNNING
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+[poll run 00:19:23] RUNNING
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+[poll run 00:20:05] RUNNING
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+[poll run 00:20:48] RUNNING
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+[poll run 00:21:29] RUNNING
+  [00:01:17] === Evaluating qwen3_8b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+[poll run 00:22:11] RUNNING
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+[poll run 00:22:53] RUNNING
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+[poll run 00:23:36] RUNNING
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+[poll run 00:24:18] RUNNING
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+[poll run 00:24:59] RUNNING
+  [00:04:27] [qwen3_8b math500] 16/128 | speedup=5.57x | tau=8.013 | lossless=3/16
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+[poll run 00:25:40] RUNNING
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+[poll run 00:26:21] RUNNING
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+[poll run 00:27:02] RUNNING
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+[poll run 00:27:44] RUNNING
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+[poll run 00:28:24] RUNNING
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+[poll run 00:29:06] RUNNING
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+[poll run 00:29:46] RUNNING
+  [00:08:35] [qwen3_8b math500] 32/128 | speedup=5.49x | tau=7.960 | lossless=4/32
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+[poll run 00:30:27] RUNNING
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+  [00:30:23] [qwen3_8b math500] 112/128 | speedup=5.24x | tau=7.826 | lossless=17/112
+[poll run 00:31:08] RUNNING
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+  [00:30:23] [qwen3_8b math500] 112/128 | speedup=5.24x | tau=7.826 | lossless=17/112
+[poll run 00:31:50] RUNNING
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+  [00:30:23] [qwen3_8b math500] 112/128 | speedup=5.24x | tau=7.826 | lossless=17/112
+[poll run 00:32:32] RUNNING
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+  [00:30:23] [qwen3_8b math500] 112/128 | speedup=5.24x | tau=7.826 | lossless=17/112
+[poll run 00:33:14] RUNNING
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+  [00:30:23] [qwen3_8b math500] 112/128 | speedup=5.24x | tau=7.826 | lossless=17/112
+[poll run 00:33:55] RUNNING
+  [00:13:09] [qwen3_8b math500] 48/128 | speedup=5.14x | tau=7.624 | lossless=7/48
+  [00:17:52] [qwen3_8b math500] 64/128 | speedup=5.22x | tau=7.762 | lossless=8/64
+  [00:21:54] [qwen3_8b math500] 80/128 | speedup=5.30x | tau=7.918 | lossless=10/80
+  [00:25:36] [qwen3_8b math500] 96/128 | speedup=5.33x | tau=7.957 | lossless=15/96
+  [00:30:23] [qwen3_8b math500] 112/128 | speedup=5.24x | tau=7.826 | lossless=17/112
+[poll run 00:34:37] RUNNING
+  [00:34:02] [qwen3_8b math500] 128/128 | speedup=5.25x | tau=7.828 | lossless=23/128
+  [00:34:02] DONE qwen3_8b/math500: speedup=5.25x (H200=6.08x) | tau=7.828 (paper=7.87, delta=-0.042) | lossless=23/128
+  Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 919746.29 examples/s]
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:35:19] RUNNING
+  [00:34:02] DONE qwen3_8b/math500: speedup=5.25x (H200=6.08x) | tau=7.828 (paper=7.87, delta=-0.042) | lossless=23/128
+  Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 919746.29 examples/s]
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+[poll run 00:36:03] RUNNING
+  [00:34:02] DONE qwen3_8b/math500: speedup=5.25x (H200=6.08x) | tau=7.828 (paper=7.87, delta=-0.042) | lossless=23/128
+  Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 919746.29 examples/s]
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+[poll run 00:36:45] RUNNING
+  [00:34:02] DONE qwen3_8b/math500: speedup=5.25x (H200=6.08x) | tau=7.828 (paper=7.87, delta=-0.042) | lossless=23/128
+  Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 919746.29 examples/s]
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+[poll run 00:37:27] RUNNING
+  Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 919746.29 examples/s]
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+[poll run 00:38:07] RUNNING
+  Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 919746.29 examples/s]
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+[poll run 00:38:49] RUNNING
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+[poll run 00:39:31] RUNNING
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+[poll run 00:40:12] RUNNING
+  Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 666942.37 examples/s]
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+[poll run 00:40:54] RUNNING
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+[poll run 00:41:35] RUNNING
+  [00:34:03] === Evaluating qwen3_8b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+[poll run 00:42:18] RUNNING
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+  [00:41:55] [qwen3_8b gsm8k] 80/128 | speedup=4.49x | tau=6.345 | lossless=30/80
+[poll run 00:42:59] RUNNING
+  [00:35:17] [qwen3_8b gsm8k] 16/128 | speedup=4.70x | tau=6.682 | lossless=8/16
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+  [00:41:55] [qwen3_8b gsm8k] 80/128 | speedup=4.49x | tau=6.345 | lossless=30/80
+[poll run 00:43:40] RUNNING
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+  [00:41:55] [qwen3_8b gsm8k] 80/128 | speedup=4.49x | tau=6.345 | lossless=30/80
+  [00:43:31] [qwen3_8b gsm8k] 96/128 | speedup=4.53x | tau=6.392 | lossless=39/96
+[poll run 00:44:23] RUNNING
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+  [00:41:55] [qwen3_8b gsm8k] 80/128 | speedup=4.49x | tau=6.345 | lossless=30/80
+  [00:43:31] [qwen3_8b gsm8k] 96/128 | speedup=4.53x | tau=6.392 | lossless=39/96
+[poll run 00:45:04] RUNNING
+  [00:37:00] [qwen3_8b gsm8k] 32/128 | speedup=4.65x | tau=6.576 | lossless=15/32
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+  [00:41:55] [qwen3_8b gsm8k] 80/128 | speedup=4.49x | tau=6.345 | lossless=30/80
+  [00:43:31] [qwen3_8b gsm8k] 96/128 | speedup=4.53x | tau=6.392 | lossless=39/96
+[poll run 00:45:45] RUNNING
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+  [00:41:55] [qwen3_8b gsm8k] 80/128 | speedup=4.49x | tau=6.345 | lossless=30/80
+  [00:43:31] [qwen3_8b gsm8k] 96/128 | speedup=4.53x | tau=6.392 | lossless=39/96
+  [00:45:10] [qwen3_8b gsm8k] 112/128 | speedup=4.49x | tau=6.359 | lossless=47/112
+[poll run 00:46:27] RUNNING
+  [00:38:42] [qwen3_8b gsm8k] 48/128 | speedup=4.59x | tau=6.494 | lossless=20/48
+  [00:40:15] [qwen3_8b gsm8k] 64/128 | speedup=4.53x | tau=6.415 | lossless=24/64
+  [00:41:55] [qwen3_8b gsm8k] 80/128 | speedup=4.49x | tau=6.345 | lossless=30/80
+  [00:43:31] [qwen3_8b gsm8k] 96/128 | speedup=4.53x | tau=6.392 | lossless=39/96
+  [00:45:10] [qwen3_8b gsm8k] 112/128 | speedup=4.49x | tau=6.359 | lossless=47/112
+[poll run 00:47:07] RUNNING
+  [00:45:10] [qwen3_8b gsm8k] 112/128 | speedup=4.49x | tau=6.359 | lossless=47/112
+  [00:46:43] [qwen3_8b gsm8k] 128/128 | speedup=4.52x | tau=6.394 | lossless=53/128
+  [00:46:43] DONE qwen3_8b/gsm8k: speedup=4.52x (H200=5.15x) | tau=6.394 (paper=6.54, delta=-0.146) | lossless=53/128
+  [00:46:43] === Loading qwen3_4b: target=Qwen/Qwen3-4B, draft=z-lab/Qwen3-4B-DFlash-b16 ===
+  Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:01<00:02,  1.17s/it]
+[poll run 00:47:48] RUNNING
+  Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 16385.77it/s]
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:48:30] RUNNING
+  Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 16385.77it/s]
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:49:11] RUNNING
+  Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 16385.77it/s]
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:49:52] RUNNING
+  Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 16385.77it/s]
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:50:33] RUNNING
+  Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 16385.77it/s]
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:51:14] RUNNING
+  Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 16385.77it/s]
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+[poll run 00:51:54] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+[poll run 00:52:40] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+[poll run 00:53:21] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+[poll run 00:54:02] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+[poll run 00:54:43] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+[poll run 00:55:24] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+[poll run 00:56:04] RUNNING
+  Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16178.07it/s]
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+[poll run 00:56:46] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 00:57:27] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 00:58:08] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 00:58:50] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 00:59:31] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 01:00:12] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 01:00:53] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 01:01:34] RUNNING
+  [00:47:14] Loaded qwen3_4b (block_size=16, stops=[151645, 151643])
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+[poll run 01:02:15] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:02:55] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:03:36] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:04:17] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:04:58] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:05:39] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:06:20] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:07:01] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:07:42] RUNNING
+  Generating train split:   0%|          | 0/80 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 80/80 [00:00<00:00, 37799.29 examples/s]
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+[poll run 01:08:23] RUNNING
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+[poll run 01:09:05] RUNNING
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+[poll run 01:09:46] RUNNING
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+[poll run 01:10:27] RUNNING
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+[poll run 01:11:08] RUNNING
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+[poll run 01:11:49] RUNNING
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+[poll run 01:12:29] RUNNING
+  [00:47:16] === Evaluating qwen3_4b on mt-bench (80/80 prompts, T=0, reasoning=off, b=16) ===
+  [00:51:31] [qwen3_4b mt-bench] 16/80 | speedup=3.12x | tau=5.394 | lossless=10/32
+  [00:56:27] [qwen3_4b mt-bench] 32/80 | speedup=2.70x | tau=4.770 | lossless=19/64
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+[poll run 01:13:12] RUNNING
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:13:53] RUNNING
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:14:33] RUNNING
+  [01:01:50] [qwen3_4b mt-bench] 48/80 | speedup=2.59x | tau=4.602 | lossless=27/96
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:15:14] RUNNING
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+[poll run 01:15:56] RUNNING
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+[poll run 01:16:36] RUNNING
+  [01:08:11] [qwen3_4b mt-bench] 64/80 | speedup=2.53x | tau=4.507 | lossless=31/128
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+[poll run 01:17:19] RUNNING
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+[poll run 01:18:00] RUNNING
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+[poll run 01:18:40] RUNNING
+  [01:12:39] [qwen3_4b mt-bench] 80/80 | speedup=2.45x | tau=4.359 | lossless=38/160
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+[poll run 01:19:21] RUNNING
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+[poll run 01:20:02] RUNNING
+  [01:12:39] DONE qwen3_4b/mt-bench: speedup=2.45x (H200=2.85x) | tau=4.359 (paper=4.35, delta=+0.009) | lossless=38/160
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+[poll run 01:20:43] RUNNING
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+[poll run 01:21:26] RUNNING
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+[poll run 01:22:08] RUNNING
+  [01:12:39] === Evaluating qwen3_4b on humaneval (164/164 prompts, T=0, reasoning=off, b=16) ===
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+[poll run 01:22:49] RUNNING
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+[poll run 01:23:32] RUNNING
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+[poll run 01:24:13] RUNNING
+  [01:15:04] [qwen3_4b humaneval] 16/164 | speedup=4.88x | tau=6.943 | lossless=3/16
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+[poll run 01:24:54] RUNNING
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+[poll run 01:25:36] RUNNING
+  [01:16:56] [qwen3_4b humaneval] 32/164 | speedup=4.69x | tau=6.597 | lossless=5/32
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+[poll run 01:26:18] RUNNING
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+[poll run 01:27:00] RUNNING
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+[poll run 01:27:42] RUNNING
+  [01:18:50] [qwen3_4b humaneval] 48/164 | speedup=4.68x | tau=6.628 | lossless=13/48
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+[poll run 01:28:24] RUNNING
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+  [01:28:02] [qwen3_4b humaneval] 128/164 | speedup=4.75x | tau=6.721 | lossless=43/128
+[poll run 01:29:06] RUNNING
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+  [01:28:02] [qwen3_4b humaneval] 128/164 | speedup=4.75x | tau=6.721 | lossless=43/128
+[poll run 01:29:48] RUNNING
+  [01:20:34] [qwen3_4b humaneval] 64/164 | speedup=4.65x | tau=6.589 | lossless=18/64
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+  [01:28:02] [qwen3_4b humaneval] 128/164 | speedup=4.75x | tau=6.721 | lossless=43/128
+[poll run 01:30:31] RUNNING
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+  [01:28:02] [qwen3_4b humaneval] 128/164 | speedup=4.75x | tau=6.721 | lossless=43/128
+  [01:29:57] [qwen3_4b humaneval] 144/164 | speedup=4.72x | tau=6.672 | lossless=48/144
+[poll run 01:31:12] RUNNING
+  [01:22:32] [qwen3_4b humaneval] 80/164 | speedup=4.73x | tau=6.730 | lossless=27/80
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+  [01:28:02] [qwen3_4b humaneval] 128/164 | speedup=4.75x | tau=6.721 | lossless=43/128
+  [01:29:57] [qwen3_4b humaneval] 144/164 | speedup=4.72x | tau=6.672 | lossless=48/144
+[poll run 01:31:54] RUNNING
+  [01:24:22] [qwen3_4b humaneval] 96/164 | speedup=4.74x | tau=6.728 | lossless=36/96
+  [01:26:11] [qwen3_4b humaneval] 112/164 | speedup=4.75x | tau=6.723 | lossless=39/112
+  [01:28:02] [qwen3_4b humaneval] 128/164 | speedup=4.75x | tau=6.721 | lossless=43/128
+  [01:29:57] [qwen3_4b humaneval] 144/164 | speedup=4.72x | tau=6.672 | lossless=48/144
+  [01:31:43] [qwen3_4b humaneval] 160/164 | speedup=4.71x | tau=6.662 | lossless=53/160
+[poll run 01:32:35] RUNNING
+  [01:29:57] [qwen3_4b humaneval] 144/164 | speedup=4.72x | tau=6.672 | lossless=48/144
+  [01:31:43] [qwen3_4b humaneval] 160/164 | speedup=4.71x | tau=6.662 | lossless=53/160
+  [01:32:06] [qwen3_4b humaneval] 164/164 | speedup=4.69x | tau=6.641 | lossless=56/164
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:33:17] RUNNING
+  [01:29:57] [qwen3_4b humaneval] 144/164 | speedup=4.72x | tau=6.672 | lossless=48/144
+  [01:31:43] [qwen3_4b humaneval] 160/164 | speedup=4.71x | tau=6.662 | lossless=53/160
+  [01:32:06] [qwen3_4b humaneval] 164/164 | speedup=4.69x | tau=6.641 | lossless=56/164
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:34:00] RUNNING
+  [01:31:43] [qwen3_4b humaneval] 160/164 | speedup=4.71x | tau=6.662 | lossless=53/160
+  [01:32:06] [qwen3_4b humaneval] 164/164 | speedup=4.69x | tau=6.641 | lossless=56/164
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+[poll run 01:34:41] RUNNING
+  [01:31:43] [qwen3_4b humaneval] 160/164 | speedup=4.71x | tau=6.662 | lossless=53/160
+  [01:32:06] [qwen3_4b humaneval] 164/164 | speedup=4.69x | tau=6.641 | lossless=56/164
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+[poll run 01:35:24] RUNNING
+  [01:32:06] [qwen3_4b humaneval] 164/164 | speedup=4.69x | tau=6.641 | lossless=56/164
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+[poll run 01:36:04] RUNNING
+  [01:32:06] [qwen3_4b humaneval] 164/164 | speedup=4.69x | tau=6.641 | lossless=56/164
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+[poll run 01:36:46] RUNNING
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+[poll run 01:37:27] RUNNING
+  [01:32:06] DONE qwen3_4b/humaneval: speedup=4.69x (H200=5.21x) | tau=6.641 (paper=6.64, delta=+0.001) | lossless=56/164
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+[poll run 01:38:09] RUNNING
+  [01:32:06] === Evaluating qwen3_4b on mbpp (257/257 prompts, T=0, reasoning=off, b=16) ===
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+[poll run 01:38:50] RUNNING
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+[poll run 01:39:32] RUNNING
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+[poll run 01:40:12] RUNNING
+  [01:33:22] [qwen3_4b mbpp] 16/257 | speedup=3.99x | tau=5.534 | lossless=9/16
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+[poll run 01:40:53] RUNNING
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+[poll run 01:41:35] RUNNING
+  [01:34:43] [qwen3_4b mbpp] 32/257 | speedup=4.00x | tau=5.577 | lossless=15/32
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+[poll run 01:42:16] RUNNING
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+[poll run 01:42:58] RUNNING
+  [01:36:05] [qwen3_4b mbpp] 48/257 | speedup=4.14x | tau=5.762 | lossless=17/48
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+[poll run 01:43:39] RUNNING
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+[poll run 01:44:20] RUNNING
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+[poll run 01:45:00] RUNNING
+  [01:37:33] [qwen3_4b mbpp] 64/257 | speedup=4.06x | tau=5.679 | lossless=25/64
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+[poll run 01:45:42] RUNNING
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+[poll run 01:46:24] RUNNING
+  [01:38:49] [qwen3_4b mbpp] 80/257 | speedup=4.06x | tau=5.687 | lossless=29/80
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+[poll run 01:47:05] RUNNING
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+[poll run 01:47:46] RUNNING
+  [01:40:30] [qwen3_4b mbpp] 96/257 | speedup=4.10x | tau=5.744 | lossless=37/96
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+[poll run 01:48:27] RUNNING
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+[poll run 01:49:08] RUNNING
+  [01:41:43] [qwen3_4b mbpp] 112/257 | speedup=4.13x | tau=5.798 | lossless=44/112
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+[poll run 01:49:49] RUNNING
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+[poll run 01:50:32] RUNNING
+  [01:43:16] [qwen3_4b mbpp] 128/257 | speedup=4.19x | tau=5.908 | lossless=48/128
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+[poll run 01:51:12] RUNNING
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+  [01:50:50] [qwen3_4b mbpp] 208/257 | speedup=4.26x | tau=6.012 | lossless=74/208
+[poll run 01:51:54] RUNNING
+  [01:45:05] [qwen3_4b mbpp] 144/257 | speedup=4.17x | tau=5.883 | lossless=52/144
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+  [01:50:50] [qwen3_4b mbpp] 208/257 | speedup=4.26x | tau=6.012 | lossless=74/208
+[poll run 01:52:36] RUNNING
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+  [01:50:50] [qwen3_4b mbpp] 208/257 | speedup=4.26x | tau=6.012 | lossless=74/208
+  [01:52:00] [qwen3_4b mbpp] 224/257 | speedup=4.27x | tau=6.028 | lossless=82/224
+[poll run 01:53:17] RUNNING
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+  [01:50:50] [qwen3_4b mbpp] 208/257 | speedup=4.26x | tau=6.012 | lossless=74/208
+  [01:52:00] [qwen3_4b mbpp] 224/257 | speedup=4.27x | tau=6.028 | lossless=82/224
+[poll run 01:53:57] RUNNING
+  [01:46:25] [qwen3_4b mbpp] 160/257 | speedup=4.18x | tau=5.893 | lossless=59/160
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+  [01:50:50] [qwen3_4b mbpp] 208/257 | speedup=4.26x | tau=6.012 | lossless=74/208
+  [01:52:00] [qwen3_4b mbpp] 224/257 | speedup=4.27x | tau=6.028 | lossless=82/224
+[poll run 01:54:41] RUNNING
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+  [01:50:50] [qwen3_4b mbpp] 208/257 | speedup=4.26x | tau=6.012 | lossless=74/208
+  [01:52:00] [qwen3_4b mbpp] 224/257 | speedup=4.27x | tau=6.028 | lossless=82/224
+  [01:54:17] [qwen3_4b mbpp] 240/257 | speedup=4.25x | tau=6.000 | lossless=86/240
+[poll run 01:55:22] RUNNING
+  [01:48:17] [qwen3_4b mbpp] 176/257 | speedup=4.22x | tau=5.967 | lossless=66/176
+  [01:49:18] [qwen3_4b mbpp] 192/257 | speedup=4.25x | tau=6.000 | lossless=71/192
+  [01:50:50] [qwen3_4b mbpp] 208/257 | speedup=4.26x | tau=6.012 | lossless=74/208
+  [01:52:00] [qwen3_4b mbpp] 224/257 | speedup=4.27x | tau=6.028 | lossless=82/224
+  [01:54:17] [qwen3_4b mbpp] 240/257 | speedup=4.25x | tau=6.000 | lossless=86/240
+[poll run 01:56:03] RUNNING
+  [01:54:17] [qwen3_4b mbpp] 240/257 | speedup=4.25x | tau=6.000 | lossless=86/240
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:56:44] RUNNING
+  [01:54:17] [qwen3_4b mbpp] 240/257 | speedup=4.25x | tau=6.000 | lossless=86/240
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:57:26] RUNNING
+  [01:54:17] [qwen3_4b mbpp] 240/257 | speedup=4.25x | tau=6.000 | lossless=86/240
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:58:07] RUNNING
+  [01:54:17] [qwen3_4b mbpp] 240/257 | speedup=4.25x | tau=6.000 | lossless=86/240
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+[poll run 01:58:50] RUNNING
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+[poll run 01:59:31] RUNNING
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+[poll run 02:00:11] RUNNING
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+[poll run 02:00:53] RUNNING
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+[poll run 02:01:34] RUNNING
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+[poll run 02:02:15] RUNNING
+  [01:55:49] [qwen3_4b mbpp] 256/257 | speedup=4.27x | tau=6.040 | lossless=91/256
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+[poll run 02:02:57] RUNNING
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+[poll run 02:03:38] RUNNING
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+[poll run 02:04:19] RUNNING
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+[poll run 02:05:01] RUNNING
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+[poll run 02:05:43] RUNNING
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+[poll run 02:06:24] RUNNING
+  [01:55:56] [qwen3_4b mbpp] 257/257 | speedup=4.27x | tau=6.038 | lossless=92/257
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+[poll run 02:07:07] RUNNING
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+[poll run 02:07:48] RUNNING
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+[poll run 02:08:29] RUNNING
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+[poll run 02:09:11] RUNNING
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+[poll run 02:09:52] RUNNING
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+[poll run 02:10:34] RUNNING
+  [01:55:56] DONE qwen3_4b/mbpp: speedup=4.27x (H200=4.78x) | tau=6.038 (paper=6.09, delta=-0.052) | lossless=92/257
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+[poll run 02:11:16] RUNNING
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+[poll run 02:11:58] RUNNING
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+[poll run 02:12:39] RUNNING
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+[poll run 02:13:20] RUNNING
+  [01:55:57] === Evaluating qwen3_4b on math500 (128/500 prompts, T=0, reasoning=off, b=16) ===
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+[poll run 02:14:02] RUNNING
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+[poll run 02:14:43] RUNNING
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+[poll run 02:15:25] RUNNING
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+[poll run 02:16:07] RUNNING
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+[poll run 02:16:48] RUNNING
+  [01:58:32] [qwen3_4b math500] 16/128 | speedup=5.94x | tau=8.266 | lossless=5/16
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+[poll run 02:17:29] RUNNING
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+[poll run 02:18:10] RUNNING
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+[poll run 02:18:52] RUNNING
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+[poll run 02:19:35] RUNNING
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+[poll run 02:20:16] RUNNING
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+[poll run 02:20:58] RUNNING
+  [02:02:29] [qwen3_4b math500] 32/128 | speedup=5.74x | tau=8.167 | lossless=9/32
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+[poll run 02:21:39] RUNNING
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+[poll run 02:22:21] RUNNING
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+[poll run 02:23:02] RUNNING
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+[poll run 02:23:46] RUNNING
+  [02:06:41] [qwen3_4b math500] 48/128 | speedup=5.51x | tau=7.931 | lossless=11/48
+  [02:10:36] [qwen3_4b math500] 64/128 | speedup=5.54x | tau=7.981 | lossless=12/64
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+[poll run 02:24:29] RUNNING
+  [02:13:58] [qwen3_4b math500] 80/128 | speedup=5.59x | tau=8.104 | lossless=18/80
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+  [02:24:27] [qwen3_4b math500] 128/128 | speedup=5.49x | tau=8.009 | lossless=29/128
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+[poll run 02:25:10] RUNNING
+  [02:17:11] [qwen3_4b math500] 96/128 | speedup=5.61x | tau=8.165 | lossless=25/96
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+  [02:24:27] [qwen3_4b math500] 128/128 | speedup=5.49x | tau=8.009 | lossless=29/128
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+[poll run 02:25:53] RUNNING
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+  [02:24:27] [qwen3_4b math500] 128/128 | speedup=5.49x | tau=8.009 | lossless=29/128
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+[poll run 02:26:34] RUNNING
+  [02:21:14] [qwen3_4b math500] 112/128 | speedup=5.51x | tau=8.038 | lossless=26/112
+  [02:24:27] [qwen3_4b math500] 128/128 | speedup=5.49x | tau=8.009 | lossless=29/128
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+[poll run 02:27:16] RUNNING
+  [02:24:27] [qwen3_4b math500] 128/128 | speedup=5.49x | tau=8.009 | lossless=29/128
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+[poll run 02:27:59] RUNNING
+  [02:24:27] [qwen3_4b math500] 128/128 | speedup=5.49x | tau=8.009 | lossless=29/128
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+[poll run 02:28:40] RUNNING
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+  [02:28:23] [qwen3_4b gsm8k] 48/128 | speedup=4.43x | tau=6.230 | lossless=24/48
+[poll run 02:29:22] RUNNING
+  [02:24:27] DONE qwen3_4b/math500: speedup=5.49x (H200=6.09x) | tau=8.009 (paper=7.84, delta=+0.169) | lossless=29/128
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+  [02:28:23] [qwen3_4b gsm8k] 48/128 | speedup=4.43x | tau=6.230 | lossless=24/48
+[poll run 02:30:03] RUNNING
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+  [02:28:23] [qwen3_4b gsm8k] 48/128 | speedup=4.43x | tau=6.230 | lossless=24/48
+  [02:29:41] [qwen3_4b gsm8k] 64/128 | speedup=4.39x | tau=6.169 | lossless=33/64
+[poll run 02:30:44] RUNNING
+  [02:24:28] === Evaluating qwen3_4b on gsm8k (128/1319 prompts, T=0, reasoning=off, b=16) ===
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+  [02:28:23] [qwen3_4b gsm8k] 48/128 | speedup=4.43x | tau=6.230 | lossless=24/48
+  [02:29:41] [qwen3_4b gsm8k] 64/128 | speedup=4.39x | tau=6.169 | lossless=33/64
+[poll run 02:31:25] RUNNING
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+  [02:28:23] [qwen3_4b gsm8k] 48/128 | speedup=4.43x | tau=6.230 | lossless=24/48
+  [02:29:41] [qwen3_4b gsm8k] 64/128 | speedup=4.39x | tau=6.169 | lossless=33/64
+  [02:31:00] [qwen3_4b gsm8k] 80/128 | speedup=4.41x | tau=6.175 | lossless=43/80
+[poll run 02:32:08] RUNNING
+  [02:25:35] [qwen3_4b gsm8k] 16/128 | speedup=4.57x | tau=6.480 | lossless=9/16
+  [02:26:55] [qwen3_4b gsm8k] 32/128 | speedup=4.54x | tau=6.373 | lossless=18/32
+  [02:28:23] [qwen3_4b gsm8k] 48/128 | speedup=4.43x | tau=6.230 | lossless=24/48
+  [02:29:41] [qwen3_4b gsm8k] 64/128 | speedup=4.39x | tau=6.169 | lossless=33/64
+  [02:31:00] [qwen3_4b gsm8k] 80/128 | speedup=4.41x | tau=6.175 | lossless=43/80
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      

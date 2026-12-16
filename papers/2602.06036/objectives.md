@@ -37,3 +37,9 @@ Follow `dflash/benchmark.py` (`_select_dataset` with `seed=42`, per-request mean
 - **R3 partial (<scope>)** if only a subset of full O1 benchmarks achieve `✔` within session time.
 - **R2** if only subsets execute or protocol deviations prevent exact `✔` on O1.
 - **R4 pending double review** if `τ` on full datasets falls outside `±0.50` vs. Table 1.
+
+
+## Execution status / deviations
+- **2026-12-15 (Hardware split across two Colab sessions)**: `O1a` (`Qwen3-8B` `mt-bench`, 80/80) completed on Google Colab `NVIDIA A100-SXM4-40GB` (`5,739.3 s`); after an orchestration `SIGPIPE` exit on the local polling loop and peak-hour `A100` unavailability, the remaining runs resumed on Google Colab `NVIDIA RTX PRO 6000 Blackwell Server Edition` (`G4`, `95.0 GB VRAM`) using the same unmodified `z-lab/dflash@1a3834c` code and `transformers==5.25.0`.
+- **2026-12-15 (Power outage during `O2e`)**: All 6/6 full-dataset claims (`O1a–O1c`, `O2a–O2c`) and 3/4 128-sample subsets (`O1d`, `O1e`, `O2d`) completed and synced to `logs/dflash_summary.json`. `O2e` (`Qwen3-4B` `gsm8k`, 128-sample subset) was interrupted at `80/128` (`τ=6.175`, `4.41×`, recorded in `logs/colab_live.log`) by a local power outage and is graded `—` (not completed).
+- **2026-12-15 (`transformers` version requirement)**: Initial run with the default Colab `transformers` raised `TypeError: Cache.activate_past_recording() got an unexpected keyword argument 'recurrent_states_to_keep'` (`logs/colab_run.log`); pinning `transformers==5.25.0` from `pyproject.toml [local]` resolved it with zero patches to `z-lab/dflash`.

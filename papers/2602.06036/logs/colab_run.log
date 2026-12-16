@@ -1,0 +1,33 @@
+[03:10:53] GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition (95.0 GB) | torch=2.14.1+cu130
+[03:10:53] === Loading qwen3_8b: target=Qwen/Qwen3-8B, draft=z-lab/Qwen3-8B-DFlash-b16 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:52<03:29, 52.37s/it]Fetching 5 files: 100%|██████████| 5/5 [00:52<00:00, 10.47s/it]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 16981.85it/s]
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]Loading weights: 100%|██████████| 58/58 [00:00<00:00, 16976.25it/s]
+[03:11:59] Loaded qwen3_8b (block_size=16, stops=[151645, 151643])
+Traceback (most recent call last):
+  File "/content/run_dflash_colab.py", line 194, in <module>
+    main()
+    ~~~~^^
+  File "/content/run_dflash_colab.py", line 187, in main
+    summary["models"][short] = run_pair(short, m_id, d_id, refs, summary)
+                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/run_dflash_colab.py", line 69, in run_pair
+    dflash_generate(
+    ~~~~~~~~~~~~~~~^
+        draft, target=target, input_ids=w_ids, max_new_tokens=32,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stop_token_ids=None, temperature=0.0, top_p=1.0, top_k=0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        block_size=bs, return_stats=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/content/src/dflash/model.py", line 201, in dflash_generate
+    past_key_values_target = _make_cache(target.config, block_size)
+  File "/content/src/dflash/model.py", line 148, in _make_cache
+    cache.activate_past_recording(recurrent_states_to_keep=block_size)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cache.activate_past_recording() got an unexpected keyword argument 'recurrent_states_to_keep'
