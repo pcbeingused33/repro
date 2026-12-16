@@ -8,7 +8,7 @@
   - **O1b–O1e & O2a–O2d**: Google Colab **NVIDIA RTX PRO 6000 Blackwell Server Edition (`G4`, `95.0 GB` VRAM)** (`11,890.2 s` ≈ `3h 18m` for the 8 saved benchmarks; peak VRAM `17.67 GB` on `Qwen3-8B`).
   - **Software**: Python 3.13, `torch==2.14.1+cu130`, `transformers==5.25.0` (pinned in `pyproject.toml [local]`), `bfloat16`, `sdpa`, `temperature=0`, `reasoning=off`, `block_size=16`, `max_new_tokens=2048`.
 - **Global verdict**: **R3** *(all 6/6 full-dataset `τ` claims on `Qwen3-8B` and `Qwen3-4B` match Table 1 within `±0.052`, vs. `±0.50` tolerance)*
-- **Authors notified**: Pending (issue to be opened on `z-lab/dflash`)
+- **Authors notified**: [z-lab/dflash#185](https://github.com/z-lab/dflash/issues/185) (2026-12-15)
 
 ## Results
 Unmodified `z-lab/dflash@1a3834c` reproduces all **6/6 full-dataset** mean acceptance length (`τ`) claims in **O1** (`Qwen3-8B`) and **O2** (`Qwen3-4B`) within **`±0.052`** of Table 1 (pre-registered tolerance `±0.50`, all **✔**): `Qwen3-8B` achieves `4.249` vs. `4.24` (`mt-bench`, 80/80), `6.511` vs. `6.50` (`humaneval`, 164/164), and `5.927` vs. `5.95` (`mbpp`, 257/257); `Qwen3-4B` achieves `4.359` vs. `4.35` (`mt-bench`), `6.641` vs. `6.64` (`humaneval`), and `6.038` vs. `6.09` (`mbpp`). All 3 completed 128-sample subsets (`O1d`, `O1e`, `O2d`) also agree within `±0.169` (`≈` due to subset sampling); `O2e` (`Qwen3-4B` `gsm8k`) was interrupted at `80/128` (`—`) by a local power outage.
