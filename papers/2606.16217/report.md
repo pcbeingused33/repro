@@ -5,7 +5,7 @@
 - **Date executed**: 2026-12-07 *(audited & published 2026-12-15)*
 - **Hardware & environment**: Local CPU (AMD Ryzen 5 7600, 8 logical CPUs under WSL2, shared host load `8–25`, isolated offline sandbox, `0` Colab GPU units), Python 3.14.10, `numpy==2.4.6` (matching authors' `2.4.6`), `scipy==1.17.1`, `matplotlib==3.11.0`, OpenBLAS 0.3.31 (`--exclude-newer 2026-06-15`, unmodified upstream `src/`).
 - **Global verdict**: **R3** *(17/17 Table 1 global/sector half-widths and ratios within `≤0.4%` / `±0.01`, 17/17 containment ✔, 3/3 tests PASS ✔; Table 2 speedup is `≈` at `84.1–104.6×` on 1 BLAS thread due to host load and an upstream `--threads` early-import bug)*
-- **Authors notified**: Pending *(to be opened immediately after publication)*
+- **Authors notified**: [sarang-kernel/symveig#1](https://github.com/sarang-kernel/symveig/issues/1) (2026-12-15)
 
 ## Results
 Global verdict is **R3**: on all **17/17** `(model, L)` configurations from Table 1, unmodified upstream `run.py --full` reproduces global max half-widths within **`±0.2%`** (tol. `±10%`, **✔**), sector max half-widths within **`±0.4%`** (tol. `±10%`, **✔**), global/sector ratios identically to 2 decimals on 16/17 rows and within `+0.01` on `j1j2_1d_pbc L=10` (`7.91` vs. `7.90`, tol. `±0.1`, **✔**), and `all_contained=True` on **17/17** rows for both paths alongside `3/3` passing tests (**✔**). For **O3 (Table 2 timings)**, because `--threads` / auto-throttle did not take effect and our host had load `8–25`, we measured `84.1–104.6×` at $L = 12$ using explicit `OPENBLAS_NUM_THREADS=1` (same order of magnitude, graded **≈**), while raw `eigh` wall-clock time (`147.17–170.11 s`) and 8-thread default runs (`18.6×`, `24.9×`) are non-comparable (**—**).
