@@ -4,7 +4,7 @@
 - **Upstream repository**: [clemmentin/Residual-Model-Criticism-for-Fitted-SDE-Implementations@700638a](https://github.com/clemmentin/Residual-Model-Criticism-for-Fitted-SDE-Implementations/tree/700638abdaa5144568a6e90ab5183052a198d5c3) (unmodified)
 - **Hardware & environment**: Local CPU (AMD Ryzen 5 7600, 2 threads in isolated offline sandbox, `0` Colab units), Python `3.13.18`, pinned `requirements.txt` (`numpy==2.4.2`, `scipy==1.17.0`, `pandas==3.0.1`, `jax==0.9.0.1`, `equinox==0.13.4`, `diffrax==0.7.2`, `pytest==9.2.0`).
 - **Global verdict**: **R3** *(from-scratch `10,000 × 499` SIR repeated-fitting experiment matches all 39/39 Table S6 cells, 10/10 true-null rates, `β` RMSE, and centring-error RMS with `Δ = 0.00 pp`; `62/62` tests pass)*
-- **Authors notified**: Pending (issue to be opened on `clemmentin/Residual-Model-Criticism-for-Fitted-SDE-Implementations`)
+- **Authors notified**: [Residual-Model-Criticism-for-Fitted-SDE-Implementations#1](https://github.com/clemmentin/Residual-Model-Criticism-for-Fitted-SDE-Implementations/issues/1) (2026-12-15)
 
 ## Results
 Running unmodified `experiments/sir_refit_scale/run.py` and `joint_training.py` from scratch (`seed=2026100702`, `10,000` repetitions × `499` references) reproduces all **39/39 cells** of **Table S6** (`13` rows × `3` targets), all **10/10 true-null sensitivity rates** (p. 68), the infection-rate `β` RMSE (`0.006374 → 0.000319`), and the standardised centring-error RMS (`2.498 → 0.1245`) with **`max |Δ| = 0.00 pp`** (**✔**). Retained table aggregation (`reproduce.py tables`, O2a), deterministic singular-boundary CDF integration (`plot_score_gap.py`, O2b), and the full upstream test suite (`62` passed, `69` subtests passed, `0` failed, O3) all pass (**✔**).
