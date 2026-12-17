@@ -43,3 +43,6 @@ None in upstream `src/` (`git diff` empty).
 - **Compute**: Local `RTX 5060 Ti` (`8 GB`), **`0` Colab units**.
 - **Wall-clock time**: `VDB-Image` `~11 m 39 s` (`297.0 s` `0.8B` + `401.9 s` `2B`), `JevBench` `~3 m 32 s` (`97.7 s` `0.8B` + `114.5 s` `2B`), `pytest` `14.34 s`.
 - **Peak disk**: `9.1 GiB` prior to cleanup of `src/.venv` and `tmp/`.
+
+## Author notification
+- Opened and verified: [Valen-Team/Valen#54](https://github.com/Valen-Team/Valen/issues/54) (2026-12-17).
