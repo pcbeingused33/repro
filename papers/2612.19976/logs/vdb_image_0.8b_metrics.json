@@ -1,0 +1,335 @@
+{
+  "data": "/tmp/vdb/visualdecisionbench_image.jsonl",
+  "records": 1402,
+  "questions": 2000,
+  "execution": "shared_state",
+  "world_size": 1,
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "media_kwargs": {
+    "images_kwargs": {
+      "size": {
+        "longest_edge": 1638400,
+        "shortest_edge": 65536
+      }
+    },
+    "videos_kwargs": {
+      "fps": null,
+      "num_frames": 16,
+      "size": {
+        "longest_edge": 2097152,
+        "shortest_edge": 131072
+      }
+    }
+  },
+  "processor_load_seconds": 1.2889585670000088,
+  "evaluation_seconds": 296.9542976520006,
+  "questions_per_second": 6.735043122170237,
+  "timing_scope": "JSONL read, media verification/preprocessing, forward, scoring and writes; excludes model/processor loading and downloads",
+  "metrics": {
+    "domain/general_eval": {
+      "questions": 2000,
+      "metric_counts": {
+        "accuracy": 1700,
+        "brier": 2000,
+        "expected_score_mae": 400,
+        "nll": 2000,
+        "rps": 400
+      },
+      "accuracy": 0.7723529411764706,
+      "brier": 0.2674348749089096,
+      "expected_score_mae": 0.5866957523673773,
+      "nll": 0.7797531897006518,
+      "rps": 0.030972049564625195
+    },
+    "language/en": {
+      "questions": 2000,
+      "metric_counts": {
+        "accuracy": 1700,
+        "brier": 2000,
+        "expected_score_mae": 400,
+        "nll": 2000,
+        "rps": 400
+      },
+      "accuracy": 0.7723529411764706,
+      "brier": 0.2674348749089096,
+      "expected_score_mae": 0.5866957523673773,
+      "nll": 0.7797531897006518,
+      "rps": 0.030972049564625195
+    },
+    "modality/image": {
+      "questions": 2000,
+      "metric_counts": {
+        "accuracy": 1700,
+        "brier": 2000,
+        "expected_score_mae": 400,
+        "nll": 2000,
+        "rps": 400
+      },
+      "accuracy": 0.7723529411764706,
+      "brier": 0.2674348749089096,
+      "expected_score_mae": 0.5866957523673773,
+      "nll": 0.7797531897006518,
+      "rps": 0.030972049564625195
+    },
+    "overall": {
+      "questions": 2000,
+      "metric_counts": {
+        "accuracy": 1700,
+        "brier": 2000,
+        "expected_score_mae": 400,
+        "nll": 2000,
+        "rps": 400
+      },
+      "accuracy": 0.7723529411764706,
+      "brier": 0.2674348749089096,
+      "expected_score_mae": 0.5866957523673773,
+      "nll": 0.7797531897006518,
+      "rps": 0.030972049564625195
+    },
+    "task/choice": {
+      "questions": 1200,
+      "metric_counts": {
+        "accuracy": 1200,
+        "brier": 1200,
+        "nll": 1200
+      },
+      "accuracy": 0.8041666666666667,
+      "brier": 0.27575052579307724,
+      "nll": 0.5642696099854035
+    },
+    "task/noul": {
+      "questions": 400,
+      "metric_counts": {
+        "accuracy": 400,
+        "brier": 400,
+        "nll": 400
+      },
+      "accuracy": 0.7375,
+      "brier": 0.3390512049657699,
+      "nll": 0.5195077510406191,
+      "confusion": {
+        "true_negative": 162.0,
+        "true_positive": 133.0,
+        "false_positive": 70.0,
+        "false_negative": 35.0
+      },
+      "macro_f1": 0.7361129436601135
+    },
+    "task/score": {
+      "questions": 400,
+      "metric_counts": {
+        "accuracy": 100,
+        "brier": 400,
+        "expected_score_mae": 400,
+        "nll": 400,
+        "rps": 400
+      },
+      "accuracy": 0.53,
+      "brier": 0.17087159219954628,
+      "expected_score_mae": 0.5866957523673773,
+      "nll": 1.6864493675064296,
+      "rps": 0.030972049564625195
+    },
+    "task_modality/choice/image": {
+      "questions": 1200,
+      "metric_counts": {
+        "accuracy": 1200,
+        "brier": 1200,
+        "nll": 1200
+      },
+      "accuracy": 0.8041666666666667,
+      "brier": 0.27575052579307724,
+      "nll": 0.5642696099854035
+    },
+    "task_modality/noul/image": {
+      "questions": 400,
+      "metric_counts": {
+        "accuracy": 400,
+        "brier": 400,
+        "nll": 400
+      },
+      "accuracy": 0.7375,
+      "brier": 0.3390512049657699,
+      "nll": 0.5195077510406191,
+      "confusion": {
+        "true_negative": 162.0,
+        "true_positive": 133.0,
+        "false_positive": 70.0,
+        "false_negative": 35.0
+      },
+      "macro_f1": 0.7361129436601135
+    },
+    "task_modality/score/image": {
+      "questions": 400,
+      "metric_counts": {
+        "accuracy": 100,
+        "brier": 400,
+        "expected_score_mae": 400,
+        "nll": 400,
+        "rps": 400
+      },
+      "accuracy": 0.53,
+      "brier": 0.17087159219954628,
+      "expected_score_mae": 0.5866957523673773,
+      "nll": 1.6864493675064296,
+      "rps": 0.030972049564625195
+    }
+  },
+  "subsets": {
+    "visualdecisionbench_image": {
+      "domain/general_eval": {
+        "questions": 2000,
+        "metric_counts": {
+          "accuracy": 1700,
+          "brier": 2000,
+          "expected_score_mae": 400,
+          "nll": 2000,
+          "rps": 400
+        },
+        "accuracy": 0.7723529411764706,
+        "brier": 0.2674348749089096,
+        "expected_score_mae": 0.5866957523673773,
+        "nll": 0.7797531897006518,
+        "rps": 0.030972049564625195
+      },
+      "language/en": {
+        "questions": 2000,
+        "metric_counts": {
+          "accuracy": 1700,
+          "brier": 2000,
+          "expected_score_mae": 400,
+          "nll": 2000,
+          "rps": 400
+        },
+        "accuracy": 0.7723529411764706,
+        "brier": 0.2674348749089096,
+        "expected_score_mae": 0.5866957523673773,
+        "nll": 0.7797531897006518,
+        "rps": 0.030972049564625195
+      },
+      "modality/image": {
+        "questions": 2000,
+        "metric_counts": {
+          "accuracy": 1700,
+          "brier": 2000,
+          "expected_score_mae": 400,
+          "nll": 2000,
+          "rps": 400
+        },
+        "accuracy": 0.7723529411764706,
+        "brier": 0.2674348749089096,
+        "expected_score_mae": 0.5866957523673773,
+        "nll": 0.7797531897006518,
+        "rps": 0.030972049564625195
+      },
+      "overall": {
+        "questions": 2000,
+        "metric_counts": {
+          "accuracy": 1700,
+          "brier": 2000,
+          "expected_score_mae": 400,
+          "nll": 2000,
+          "rps": 400
+        },
+        "accuracy": 0.7723529411764706,
+        "brier": 0.2674348749089096,
+        "expected_score_mae": 0.5866957523673773,
+        "nll": 0.7797531897006518,
+        "rps": 0.030972049564625195
+      },
+      "task/choice": {
+        "questions": 1200,
+        "metric_counts": {
+          "accuracy": 1200,
+          "brier": 1200,
+          "nll": 1200
+        },
+        "accuracy": 0.8041666666666667,
+        "brier": 0.27575052579307724,
+        "nll": 0.5642696099854035
+      },
+      "task/noul": {
+        "questions": 400,
+        "metric_counts": {
+          "accuracy": 400,
+          "brier": 400,
+          "nll": 400
+        },
+        "accuracy": 0.7375,
+        "brier": 0.3390512049657699,
+        "nll": 0.5195077510406191,
+        "confusion": {
+          "true_negative": 162.0,
+          "true_positive": 133.0,
+          "false_positive": 70.0,
+          "false_negative": 35.0
+        },
+        "macro_f1": 0.7361129436601135
+      },
+      "task/score": {
+        "questions": 400,
+        "metric_counts": {
+          "accuracy": 100,
+          "brier": 400,
+          "expected_score_mae": 400,
+          "nll": 400,
+          "rps": 400
+        },
+        "accuracy": 0.53,
+        "brier": 0.17087159219954628,
+        "expected_score_mae": 0.5866957523673773,
+        "nll": 1.6864493675064296,
+        "rps": 0.030972049564625195
+      },
+      "task_modality/choice/image": {
+        "questions": 1200,
+        "metric_counts": {
+          "accuracy": 1200,
+          "brier": 1200,
+          "nll": 1200
+        },
+        "accuracy": 0.8041666666666667,
+        "brier": 0.27575052579307724,
+        "nll": 0.5642696099854035
+      },
+      "task_modality/noul/image": {
+        "questions": 400,
+        "metric_counts": {
+          "accuracy": 400,
+          "brier": 400,
+          "nll": 400
+        },
+        "accuracy": 0.7375,
+        "brier": 0.3390512049657699,
+        "nll": 0.5195077510406191,
+        "confusion": {
+          "true_negative": 162.0,
+          "true_positive": 133.0,
+          "false_positive": 70.0,
+          "false_negative": 35.0
+        },
+        "macro_f1": 0.7361129436601135
+      },
+      "task_modality/score/image": {
+        "questions": 400,
+        "metric_counts": {
+          "accuracy": 100,
+          "brier": 400,
+          "expected_score_mae": 400,
+          "nll": 400,
+          "rps": 400
+        },
+        "accuracy": 0.53,
+        "brier": 0.17087159219954628,
+        "expected_score_mae": 0.5866957523673773,
+        "nll": 1.6864493675064296,
+        "rps": 0.030972049564625195
+      }
+    }
+  },
+  "model": "/cache/hf/hub/models--Valen-Team--Valen-Decision-1.5-0.8B/snapshots/dc9d3924ae3f129264b89ee6ce18ec30c8defb73",
+  "revision": "main",
+  "format": "complete",
+  "attention": "sdpa",
+  "load_seconds": 3.360150734000854
+}
