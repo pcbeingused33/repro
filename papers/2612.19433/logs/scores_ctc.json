@@ -1,0 +1,347 @@
+{
+  "scale_max": 100,
+  "benchmarks": {
+    "icdar_series": {
+      "samples": 2893,
+      "expected_samples": 2893,
+      "complete": true,
+      "primary_metric": "hmean",
+      "hmean": 38.76563303437466,
+      "nses": 92.86409796990111,
+      "nses_images": 2889,
+      "nses_targets": 192711,
+      "tasks": {
+        "icdar2013": {
+          "source_task_id": "icdar2013",
+          "samples": 233,
+          "expected_samples": 233,
+          "true_positives": 410,
+          "gt_regions": 1095,
+          "predicted_regions": 801,
+          "precision": 51.186017478152316,
+          "recall": 37.44292237442922,
+          "hmean": 43.24894514767932,
+          "nses": 96.81653563129652,
+          "nses_images": 233,
+          "nses_targets": 1090
+        },
+        "icdar2015": {
+          "source_task_id": "icdar2015",
+          "samples": 500,
+          "expected_samples": 500,
+          "true_positives": 741,
+          "gt_regions": 2077,
+          "predicted_regions": 2016,
+          "precision": 36.75595238095239,
+          "recall": 35.67645642753972,
+          "hmean": 36.208160273637915,
+          "nses": 94.31466399666031,
+          "nses_images": 496,
+          "nses_targets": 2077
+        },
+        "sroie": {
+          "source_task_id": "sroie",
+          "samples": 360,
+          "expected_samples": 360,
+          "true_positives": 15194,
+          "gt_regions": 19341,
+          "predicted_regions": 20184,
+          "precision": 75.27744748315497,
+          "recall": 78.5585026627372,
+          "hmean": 76.8829854522454,
+          "nses": 98.7983789924074,
+          "nses_images": 360,
+          "nses_targets": 19326
+        },
+        "hiertext": {
+          "source_task_id": "hiertext",
+          "samples": 1634,
+          "expected_samples": 1634,
+          "true_positives": 26348,
+          "gt_regions": 167188,
+          "predicted_regions": 88107,
+          "precision": 29.904547879283143,
+          "recall": 15.759504270641433,
+          "hmean": 20.641218981962044,
+          "nses": 94.49291672638842,
+          "nses_images": 1634,
+          "nses_targets": 166005
+        },
+        "maptext": {
+          "source_task_id": "maptext",
+          "samples": 166,
+          "expected_samples": 166,
+          "true_positives": 896,
+          "gt_regions": 4213,
+          "predicted_regions": 6424,
+          "precision": 13.947696139476962,
+          "recall": 21.26750534061239,
+          "hmean": 16.846855316348595,
+          "nses": 54.079581460381775,
+          "nses_images": 166,
+          "nses_targets": 4213
+        }
+      }
+    },
+    "cc_ocr": {
+      "samples": 4250,
+      "expected_samples": 4250,
+      "complete": true,
+      "primary_metric": "micro_f1",
+      "micro_f1": 76.73975651921451,
+      "nses": 90.11903906652115,
+      "nses_images": 4244,
+      "nses_targets": 101952,
+      "tasks": {
+        "cord": {
+          "source_task_id": "CCOCR_MultiSceneOcr_Cord",
+          "samples": 100,
+          "expected_samples": 100,
+          "macro_f1": 89.27676239537301,
+          "micro_f1": 88.27420319726245,
+          "nses": 99.19143238582149,
+          "nses_images": 100,
+          "nses_targets": 2373
+        },
+        "funsd": {
+          "source_task_id": "CCOCR_MultiSceneOcr_Funsd",
+          "samples": 50,
+          "expected_samples": 50,
+          "macro_f1": 81.98358550049063,
+          "micro_f1": 82.20923431585867,
+          "nses": 98.66233919472737,
+          "nses_images": 50,
+          "nses_targets": 8673
+        },
+        "iam": {
+          "source_task_id": "CCOCR_MultiSceneOcr_Iam",
+          "samples": 50,
+          "expected_samples": 50,
+          "macro_f1": 70.35452485578809,
+          "micro_f1": 71.38057417111689,
+          "nses": 92.33935296636895,
+          "nses_images": 50,
+          "nses_targets": 3261
+        },
+        "zh_doc": {
+          "source_task_id": "CCOCR_MultiSceneOcr_ZhDoc",
+          "samples": 100,
+          "expected_samples": 100,
+          "macro_f1": 90.88951022346504,
+          "micro_f1": 91.6746792493536,
+          "nses": 96.35153455976642,
+          "nses_images": 100,
+          "nses_targets": 6237
+        },
+        "zh_handwriting": {
+          "source_task_id": "CCOCR_MultiSceneOcr_ZhHandwriting",
+          "samples": 50,
+          "expected_samples": 50,
+          "macro_f1": 81.2067143004627,
+          "micro_f1": 84.54667018287915,
+          "nses": 90.57689545443174,
+          "nses_images": 50,
+          "nses_targets": 1675
+        },
+        "hieragent": {
+          "source_task_id": "CCOCR_MultiSceneOcr_Hieragent",
+          "samples": 100,
+          "expected_samples": 100,
+          "macro_f1": 79.05890295329837,
+          "micro_f1": 80.55193389178746,
+          "nses": 95.52665703394564,
+          "nses_images": 100,
+          "nses_targets": 9081
+        },
+        "ic15": {
+          "source_task_id": "CCOCR_MultiSceneOcr_Ic15",
+          "samples": 500,
+          "expected_samples": 500,
+          "macro_f1": 55.5401022449592,
+          "micro_f1": 52.818196977362305,
+          "nses": 94.46038661702568,
+          "nses_images": 496,
+          "nses_targets": 2098
+        },
+        "inversetext": {
+          "source_task_id": "CCOCR_MultiSceneOcr_Inversetext",
+          "samples": 500,
+          "expected_samples": 500,
+          "macro_f1": 46.09350317200445,
+          "micro_f1": 46.82257239701581,
+          "nses": 80.83031434952844,
+          "nses_images": 500,
+          "nses_targets": 3213
+        },
+        "totaltext": {
+          "source_task_id": "CCOCR_MultiSceneOcr_Totaltext",
+          "samples": 300,
+          "expected_samples": 300,
+          "macro_f1": 59.21488715127439,
+          "micro_f1": 57.72197304625877,
+          "nses": 89.84757465471293,
+          "nses_images": 300,
+          "nses_targets": 2215
+        },
+        "zh_scene": {
+          "source_task_id": "CCOCR_MultiSceneOcr_ZhScene",
+          "samples": 450,
+          "expected_samples": 450,
+          "macro_f1": 79.05503343392043,
+          "micro_f1": 81.35833920077398,
+          "nses": 83.59960031156236,
+          "nses_images": 450,
+          "nses_targets": 2452
+        },
+        "ugc_laion": {
+          "source_task_id": "CCOCR_MultiSceneOcr_UgcLaion",
+          "samples": 400,
+          "expected_samples": 400,
+          "macro_f1": 79.0269541297157,
+          "micro_f1": 76.66666661672394,
+          "nses": 96.71448188627282,
+          "nses_images": 400,
+          "nses_targets": 2817
+        },
+        "zh_dense": {
+          "source_task_id": "CCOCR_MultiSceneOcr_ZhDense",
+          "samples": 50,
+          "expected_samples": 50,
+          "macro_f1": 88.97666462601798,
+          "micro_f1": 89.31146047108278,
+          "nses": 92.87414220415812,
+          "nses_images": 50,
+          "nses_targets": 1732
+        },
+        "zh_vertical": {
+          "source_task_id": "CCOCR_MultiSceneOcr_ZhVertical",
+          "samples": 100,
+          "expected_samples": 100,
+          "macro_f1": 91.16751884407054,
+          "micro_f1": 90.31340584621906,
+          "nses": 97.1787164512572,
+          "nses_images": 100,
+          "nses_targets": 1190
+        },
+        "arabic": {
+          "source_task_id": "CCOCR_MultiLanOcr_Arabic",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 82.61035046729508,
+          "micro_f1": 82.26652670793432,
+          "nses": 84.5035834840424,
+          "nses_images": 150,
+          "nses_targets": 9089
+        },
+        "french": {
+          "source_task_id": "CCOCR_MultiLanOcr_French",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 74.00084471395843,
+          "micro_f1": 73.25157436181895,
+          "nses": 94.12794796170036,
+          "nses_images": 150,
+          "nses_targets": 3139
+        },
+        "german": {
+          "source_task_id": "CCOCR_MultiLanOcr_German",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 70.7198363143847,
+          "micro_f1": 71.15909972890452,
+          "nses": 91.93369406548028,
+          "nses_images": 150,
+          "nses_targets": 3936
+        },
+        "italian": {
+          "source_task_id": "CCOCR_MultiLanOcr_Italian",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 69.65678605203254,
+          "micro_f1": 81.04709642919275,
+          "nses": 92.45066108148386,
+          "nses_images": 150,
+          "nses_targets": 8802
+        },
+        "japanese": {
+          "source_task_id": "CCOCR_MultiLanOcr_Japanese",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 79.57037686834474,
+          "micro_f1": 85.24079459787079,
+          "nses": 83.11276475468858,
+          "nses_images": 150,
+          "nses_targets": 2778
+        },
+        "korean": {
+          "source_task_id": "CCOCR_MultiLanOcr_Korean",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 84.25899648794294,
+          "micro_f1": 85.33013667001215,
+          "nses": 85.13371496533888,
+          "nses_images": 150,
+          "nses_targets": 4256
+        },
+        "portuguese": {
+          "source_task_id": "CCOCR_MultiLanOcr_Portuguese",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 75.0209666424895,
+          "micro_f1": 78.20267681429753,
+          "nses": 95.24519753058931,
+          "nses_images": 149,
+          "nses_targets": 3793
+        },
+        "russian": {
+          "source_task_id": "CCOCR_MultiLanOcr_Russian",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 64.67806239312297,
+          "micro_f1": 68.77275086020998,
+          "nses": 86.8412863031237,
+          "nses_images": 150,
+          "nses_targets": 4054
+        },
+        "spanish": {
+          "source_task_id": "CCOCR_MultiLanOcr_Spanish",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 70.18649303283698,
+          "micro_f1": 79.47821404358227,
+          "nses": 93.39333126945003,
+          "nses_images": 150,
+          "nses_targets": 3747
+        },
+        "vietnamese": {
+          "source_task_id": "CCOCR_MultiLanOcr_Vietnamese",
+          "samples": 150,
+          "expected_samples": 150,
+          "macro_f1": 64.91657893924373,
+          "micro_f1": 66.61562016441542,
+          "nses": 90.43124175478742,
+          "nses_images": 149,
+          "nses_targets": 11341
+        }
+      },
+      "tracks": {
+        "multi_scene_ocr": {
+          "samples": 2750,
+          "micro_f1": 76.43460842797653,
+          "macro_f1": 76.29574337160312,
+          "nses": 90.34044601675106,
+          "nses_images": 2746,
+          "nses_targets": 47017
+        },
+        "multi_lan_ocr": {
+          "samples": 1500,
+          "micro_f1": 77.13644903782387,
+          "macro_f1": 73.56192919116515,
+          "nses": 89.71317559166712,
+          "nses_images": 1498,
+          "nses_targets": 54935
+        }
+      }
+    }
+  }
+}

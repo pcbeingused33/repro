@@ -1,0 +1,87 @@
+{
+  "scale_max": 100,
+  "benchmarks": {
+    "icdar_series": {
+      "samples": 2893,
+      "expected_samples": 2893,
+      "complete": true,
+      "primary_metric": "hmean",
+      "hmean": 49.594605340322225,
+      "nses": 92.86409796990111,
+      "nses_images": 2889,
+      "nses_targets": 192711,
+      "tasks": {
+        "icdar2013": {
+          "source_task_id": "icdar2013",
+          "samples": 233,
+          "expected_samples": 233,
+          "true_positives": 829,
+          "gt_regions": 1095,
+          "predicted_regions": 1195,
+          "precision": 69.3723849372385,
+          "recall": 75.70776255707763,
+          "hmean": 72.40174672489083,
+          "nses": 96.81653563129652,
+          "nses_images": 233,
+          "nses_targets": 1090
+        },
+        "icdar2015": {
+          "source_task_id": "icdar2015",
+          "samples": 500,
+          "expected_samples": 500,
+          "true_positives": 1076,
+          "gt_regions": 2077,
+          "predicted_regions": 2771,
+          "precision": 38.83074702273547,
+          "recall": 51.80548868560424,
+          "hmean": 44.38943894389439,
+          "nses": 94.31466399666031,
+          "nses_images": 496,
+          "nses_targets": 2077
+        },
+        "sroie": {
+          "source_task_id": "sroie",
+          "samples": 360,
+          "expected_samples": 360,
+          "true_positives": 15194,
+          "gt_regions": 19341,
+          "predicted_regions": 20184,
+          "precision": 75.27744748315497,
+          "recall": 78.5585026627372,
+          "hmean": 76.8829854522454,
+          "nses": 98.7983789924074,
+          "nses_images": 360,
+          "nses_targets": 19326
+        },
+        "hiertext": {
+          "source_task_id": "hiertext",
+          "samples": 1634,
+          "expected_samples": 1634,
+          "true_positives": 65200,
+          "gt_regions": 167188,
+          "predicted_regions": 180991,
+          "precision": 36.02389069069733,
+          "recall": 38.998014211546284,
+          "hmean": 37.452000264231906,
+          "nses": 94.49291672638842,
+          "nses_images": 1634,
+          "nses_targets": 166005
+        },
+        "maptext": {
+          "source_task_id": "maptext",
+          "samples": 166,
+          "expected_samples": 166,
+          "true_positives": 896,
+          "gt_regions": 4213,
+          "predicted_regions": 6424,
+          "precision": 13.947696139476962,
+          "recall": 21.26750534061239,
+          "hmean": 16.846855316348595,
+          "nses": 54.079581460381775,
+          "nses_images": 166,
+          "nses_targets": 4213
+        }
+      }
+    }
+  }
+}

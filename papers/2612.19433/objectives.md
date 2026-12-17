@@ -21,3 +21,11 @@
 - `OCRBench v2 Subset` (2,000 samples spanning heterogeneous grounding/counting/VQA sub-tasks): we focus on the two full general OCR benchmarks (`7,143` images total) to fit local GPU runtime.
 - From-scratch training on 9.4M detection images and 90.6M recognition crops.
 - Additional LMDB benchmarks (`TextMuSS-Bench`, `BCTR`, `Union14M`) and re-evaluating the 8 OCR baselines / 7 VLMs.
+
+## Execution status / deviations
+
+- **Executed on 2026-12-17** on local NVIDIA GeForce RTX 5060 Ti (8 GB VRAM, `torch==2.15.0+cu132`, `transformers==5.22.2`, offline inside `bin/caja --gpu` after SHA-256-verified dataset restoration and model prefetch). Total compute: `0` Colab units (`CTC` `1,394.0 s` resumed from `1,661/7,143` after a local pause; `AR` `4,252.0 s` for all `7,143/7,143` images).
+- **O1 (`CC-OCR` 4,250/4,250 + `ICDAR Series` 2,893/2,893 for `OpenOCRv2 AR` and `OpenOCRv2 CTC`)**:
+  - `CC-OCR` (`4,250/4,250`, 23 subsets): both `AR` and `CTC` reproduce `Micro F1` and `NSES` within `±0.03 pp` (`✔`), with `AR > CTC` (`✔`).
+  - `ICDAR Series` (`2,893/2,893`, 5 datasets): both `AR` (`93.22` vs. `93.22`, `Δ = 0.00 pp`) and `CTC` (`92.86` vs. `92.86`, `Δ = 0.00 pp`) reproduce `NSES` exactly (`✔`), and the two line-level datasets (`SROIE`, `MapText`) match Table 6 `Hmean` within `±0.25 pp`. On the three word-level datasets (`ICDAR 2013`, `ICDAR 2015`, `HierText`), unmodified `det.ocr()` outputs line-level 14-vertex polygons while the authors' archived `OpenOCRv2-Eval` Parquet predictions contain word-split 4-vertex boxes from an unreleased word-splitting post-processor (`ICDAR Series Hmean` is therefore marked `≈`, not `✘`). A standalone diagnostic (`scripts/diag_wordsplit.py`) confirms that even naive axis-aligned whitespace splitting raises `Hmean` by `+10.70` / `+10.82 pp` (`39.63 → 50.33` AR; `38.77 → 49.59` CTC) with unchanged `NSES`.
+- **O2 (Table 2 parameter counts & latency ordering)**: all three exact parameter counts (`9.36M`, `36.66M`, `21.97M`) fall within `±0.04M` of Table 2 (`✔`), and `CTC` (`214.94 ms/img`) is `2.45×` faster than `AR` (`525.85 ms/img`) on RTX 5060 Ti (`✔`).
