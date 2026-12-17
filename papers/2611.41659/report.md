@@ -48,4 +48,4 @@ None in upstream `src/` (`git diff` empty). The A/B diagnostic was run via an ex
 - Peak local disk: `40 MB` (`tmp/` removed after publication).
 
 ## Author Notification
-- Issue to be opened on `DANG-ai/ScreenSpot-Efficiency-Code` (URL will be recorded once verified `OPEN`).
+- Issue opened and verified (`OPEN`): https://github.com/DANG-ai/ScreenSpot-Efficiency-Code/issues/1 (2026-12-16).
