@@ -5,7 +5,7 @@
 - **Pre-registered objectives**: [objectives.md](objectives.md)
 - **Verdict**: **R3 partial** *(11/12 Table 4 unseen CIFAR cells + 24/24 `pytest` ✔)*
 - **Compute**: Local NVIDIA GeForce RTX 5060 Ti (8 GB VRAM, `5m 20s`, `0` Colab units)
-- **Authors notified**: *(pending issue creation)*
+- **Authors notified**: [weightspacelabs/theta#22](https://github.com/weightspacelabs/theta/issues/22)
 
 ## Results
 
