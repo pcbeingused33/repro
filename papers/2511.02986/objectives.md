@@ -30,3 +30,10 @@ Evaluate the VAE inside `dentate_gyrus_negative_binomial.ckpt` on `dentategyrus_
 - **R3 partial**: O3 and/or O2 verify within tolerance, while exact Table 2 evaluation differs due to unreleased upstream evaluation script.
 - **R2**: Unreleased evaluation code prevents strict comparison under identical protocol or checkpoint exceeds 8 GB VRAM.
 - **R4 (pending double review)**: Under identical protocol, `scLDM (NB)` substantially disagrees with Tables 1–2 (subject to independent double review).
+
+## Execution status / deviations
+- **Hardware & batch-size deviation**: Local RTX 5060 Ti (8 GB) passed `O3` (`pytest`: `13 passed, 1 skipped`) but `test_batch_size=16` generation was interrupted by local gaming pause; generation was moved to Google Colab **NVIDIA L4 (22 GB)** with `test_batch_size=64` (default `128` hit CUDA OOM at `20.37 / 22.03 GiB`).
+- **Dependency pin**: `pyproject.toml` pins `anndata<=0.10.9` with unpinned `scvi-tools>=1.2`, which breaks on `scvi-tools 1.5.x` (`anndata.io`); resolved with `scvi-tools==1.2.1` (`--exclude-newer 2025-12-01`) and `cellarium-ml==0.0.8`.
+- **O3 (`pytest`)**: Completed (`✔`), `13 passed, 1 skipped, 0 failed` on both local RTX 5060 Ti (`12.89 s`) and Colab L4 (`8.17 s`).
+- **O1 (`scLDM NB` & `Gauss`)**: Unmodified `inference.py` completed `57/57` batches for both `NB` (`48m 18s`) and `Gauss` (`55m 15s`), producing `(7286, 17002)` cells each (`3,643` unconditional + `3,643` conditional). Because the repository omits the Table 2 evaluation script, `NB` metrics were computed with our own script (`≈`: HVG PCA-30 `W2 12.79 / 11.91`, `MMD2_med 0.0236 / 0.0980` per-cluster, `1-NN 0.740`), and `Gauss` post-processing hit `NaN` in `log1p` on negative outputs (`—`).
+- **O2 (VAE reconstruction)**: Not reached (`—`) after the `o1_gauss` post-processing exception.

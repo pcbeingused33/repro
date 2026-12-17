@@ -1,0 +1,107 @@
+/content/scldm_venv/lib/python3.12/site-packages/docrep/decorators.py:43: SyntaxWarning: 'param_categorical_covariate_keys' is not a valid key!
+  doc = func(self, args[0].__doc__, *args[1:], **kwargs)
+[04:54:00] === O3: Running official pytest suite ===
+[04:54:15] O3 pytest: rc=0 | =================== 13 passed, 1 skipped, 1 warning in 8.17s ===================
+WARNING: adata.X seems to be already log-transformed.
+[04:54:24] Dentate Gyrus train=(14570, 17002) test=(3643, 17002) HVGs=2000
+[04:54:24] === Running o1_nb ===
+/content/scldm_venv/lib/python3.12/site-packages/docrep/decorators.py:43: SyntaxWarning: 'param_categorical_covariate_keys' is not a valid key!
+  doc = func(self, args[0].__doc__, *args[1:], **kwargs)
+[2026-12-17 04:54:31,997][lightning_fabric.utilities.seed][INFO] - Seed set to 42
+[34mINFO    [0m Single-process inference mode                                          
+[34mINFO    [0m Loading module config from disk[33m...[0m                                     
+[34mINFO    [0m Instantiating datamodule[33m...[0m                                            
+[34mINFO    [0m Instantiating module from module config[33m...[0m                             
+[34mINFO    [0m VAE model is frozen                                                    
+[34mINFO    [0m Freezing the vae model parameters                                      
+[34mINFO    [0m Instantiating callbacks and loggers from config[33m...[0m                     
+[2026-12-17 04:54:37,091][pytorch_lightning.utilities.rank_zero][INFO] - GPU available: True (cuda), used: True
+[2026-12-17 04:54:37,092][pytorch_lightning.utilities.rank_zero][INFO] - TPU available: False, using: 0 TPU cores
+[34mINFO    [0m Loading checkpoint weights from                                        
+         [35m/content/work/scldm_artifacts/resubmission/[0m[95mdentate_gyrus_negative_binom[0m
+         [95mial.ckpt[0m                                                               
+[34mINFO    [0m Skipping [1;36m188[0m keys not present in module                                
+[34mINFO    [0m Loading [1;36m430[0m matching keys from checkpoint                              
+[34mINFO    [0m Successfully loaded state dict into module                             
+[2026-12-17 04:54:38,049][pytorch_lightning.utilities.rank_zero][INFO] - You are using a CUDA device ('NVIDIA L4') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+[2026-12-17 04:54:40,277][pytorch_lightning.accelerators.cuda][INFO] - LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/content/scldm_venv/lib/python3.12/site-packages/cellarium/ml/utilities/distributed.py:52: UserWarning: Distributed package is available but the default process group has not been initialized. Falling back to ``rank=0`` and ``num_replicas=1``.
+  warnings.warn(
+/content/scldm_venv/lib/python3.12/site-packages/pytorch_lightning/utilities/data.py:123: Your `IterableDataset` has `__len__` defined. In combination with multi-process data loading (when num_workers > 1), `__len__` could be inaccurate if each worker is not configured independently to avoid having duplicate data.
+[33mWARNING [0m Inferred size-factor condition key [32m'clusters'[0m for independent sampling.
+/content/scldm_venv/lib/python3.12/site-packages/cellarium/ml/utilities/distributed.py:52: UserWarning: Distributed package is available but the default process group has not been initialized. Falling back to ``rank=0`` and ``num_replicas=1``.
+  warnings.warn(
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57/57 0:47:56 • 0:00:00 0.00it/s 
+[34mINFO    [0m Processing generation output                                           
+... storing 'clusters' as categorical
+... storing 'dataset' as categorical
+[05:42:42] DONE o1_nb: rc=0 elapsed=2898.3s outputs=['dentate_gyrus_generated_0.h5ad']
+[05:42:42]   nb combined shape=(7286, 17002) datasets={'generated_conditional': 3643, 'generated_unconditional': 3643}
+WARNING: adata.X seems to be already log-transformed.
+WARNING: adata.X seems to be already log-transformed.
+[05:43:34]   nb UNCOND raw={'n_cells': 3643, 'dim': 2000, 'W2': 45.8831, 'MMD2_RBF_multi': 0.00364, 'MMD2_RBF_med': 0.01002, '1-NN': 0.5021, 'Precision': 0.992, 'Recall': 0.0} pca30={'n_cells': 3643, 'dim': 30, 'W2': 12.7946, 'MMD2_RBF_multi': 0.03786, 'MMD2_RBF_med': 0.02357, '1-NN': 0.7395, 'Precision': 0.9539, 'Recall': 0.1046}
+[05:43:34]   nb COND per_cl_raw={'n_clusters': 14, 'W2': 47.6819, 'MMD2_RBF_multi': 0.0062, 'MMD2_RBF_med': 0.0187, '1-NN': 0.5083, 'Precision': 0.9853, 'Recall': 0.0062} pca30={'n_clusters': 14, 'W2': 20.6644, 'MMD2_RBF_multi': 0.3003, 'MMD2_RBF_med': 0.098, '1-NN': 0.5825, 'Precision': 1.0, 'Recall': 0.0}
+[05:43:34] === Running o1_gauss ===
+/content/scldm_venv/lib/python3.12/site-packages/docrep/decorators.py:43: SyntaxWarning: 'param_categorical_covariate_keys' is not a valid key!
+  doc = func(self, args[0].__doc__, *args[1:], **kwargs)
+[2026-12-17 05:43:42,719][lightning_fabric.utilities.seed][INFO] - Seed set to 42
+[34mINFO    [0m Single-process inference mode                                          
+[34mINFO    [0m Loading module config from disk[33m...[0m                                     
+[34mINFO    [0m Instantiating datamodule[33m...[0m                                            
+[34mINFO    [0m Instantiating module from module config[33m...[0m                             
+[34mINFO    [0m VAE model is frozen                                                    
+[34mINFO    [0m Freezing the vae model parameters                                      
+[34mINFO    [0m Instantiating callbacks and loggers from config[33m...[0m                     
+[2026-12-17 05:43:47,873][pytorch_lightning.utilities.rank_zero][INFO] - GPU available: True (cuda), used: True
+[2026-12-17 05:43:47,874][pytorch_lightning.utilities.rank_zero][INFO] - TPU available: False, using: 0 TPU cores
+[34mINFO    [0m Loading checkpoint weights from                                        
+         [35m/content/work/scldm_artifacts/resubmission/[0m[95mdentate_gyrus_gaussian.ckpt[0m 
+[34mINFO    [0m Skipping [1;36m189[0m keys not present in module                                
+[34mINFO    [0m Loading [1;36m431[0m matching keys from checkpoint                              
+[34mINFO    [0m Successfully loaded state dict into module                             
+[2026-12-17 05:43:49,126][pytorch_lightning.utilities.rank_zero][INFO] - You are using a CUDA device ('NVIDIA L4') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+[2026-12-17 05:43:50,153][pytorch_lightning.accelerators.cuda][INFO] - LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/content/scldm_venv/lib/python3.12/site-packages/cellarium/ml/utilities/distributed.py:52: UserWarning: Distributed package is available but the default process group has not been initialized. Falling back to ``rank=0`` and ``num_replicas=1``.
+  warnings.warn(
+/content/scldm_venv/lib/python3.12/site-packages/pytorch_lightning/utilities/data.py:123: Your `IterableDataset` has `__len__` defined. In combination with multi-process data loading (when num_workers > 1), `__len__` could be inaccurate if each worker is not configured independently to avoid having duplicate data.
+[33mWARNING [0m Inferred size-factor condition key [32m'clusters'[0m for independent sampling.
+/content/scldm_venv/lib/python3.12/site-packages/cellarium/ml/utilities/distributed.py:52: UserWarning: Distributed package is available but the default process group has not been initialized. Falling back to ``rank=0`` and ``num_replicas=1``.
+  warnings.warn(
+Predicting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57/57 0:54:49 • 0:00:00 0.00it/s 
+[34mINFO    [0m Processing generation output                                           
+... storing 'clusters' as categorical
+... storing 'dataset' as categorical
+[06:38:49] DONE o1_gauss: rc=0 elapsed=3314.6s outputs=['dentate_gyrus_generated_0.h5ad']
+[06:38:50]   gauss combined shape=(7286, 17002) datasets={'generated_conditional': 3643, 'generated_unconditional': 3643}
+WARNING: adata.X seems to be already log-transformed.
+/content/scldm_venv/lib/python3.12/site-packages/scanpy/preprocessing/_simple.py:391: RuntimeWarning: invalid value encountered in log1p
+  np.log1p(x, out=x)
+Traceback (most recent call last):
+  File "/content/run_scldm_colab.py", line 282, in <module>
+    main()
+  File "/content/run_scldm_colab.py", line 241, in main
+    r["uncond_metrics"] = eval_pair(test_ad, uncond, hvg_genes, per_cluster=False)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/run_scldm_colab.py", line 120, in eval_pair
+    "hvg_pca30": metrics_from_matrices(r_mat, g_mat, n_pcs=30),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/run_scldm_colab.py", line 84, in metrics_from_matrices
+    gz = pca.transform(gm).astype(np.float32)
+         ^^^^^^^^^^^^^^^^^
+  File "/content/scldm_venv/lib/python3.12/site-packages/sklearn/utils/_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/scldm_venv/lib/python3.12/site-packages/sklearn/decomposition/_base.py", line 138, in transform
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "/content/scldm_venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/scldm_venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1105, in check_array
+    _assert_all_finite(
+  File "/content/scldm_venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 120, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/content/scldm_venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 169, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+PCA does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
