@@ -5,7 +5,7 @@
 - **Pre-registered objectives**: [objectives.md](objectives.md)
 - **Verdict**: **R3**
 - **Compute**: Google Colab NVIDIA L4 22 GB (`~10.6` Colab units; `3h 47m` main run + `0.30` u. initial `ninja` failure)
-- **Authors notified**: *(pending issue creation)*
+- **Authors notified**: [facebookresearch/FLEx#4](https://github.com/facebookresearch/FLEx/issues/4)
 
 ## Results
 
