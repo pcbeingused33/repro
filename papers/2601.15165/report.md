@@ -43,4 +43,4 @@ None (`git diff` empty).
 - Peak local disk: `9.9 MB` (`tmp/` removed after publication).
 
 ## Author Notification
-- Issue to be opened on `LeapLabTHU/JustGRPO` (URL will be recorded once verified `OPEN`).
+- Issue opened and verified (`OPEN`): https://github.com/LeapLabTHU/JustGRPO/issues/14 (2026-12-16).
