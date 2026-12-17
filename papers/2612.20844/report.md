@@ -5,7 +5,7 @@
 - **Pre-registered objectives**: [objectives.md](objectives.md)
 - **Verdict**: **R3**
 - **Compute**: Google Colab NVIDIA L4 23.66 GB (`~1.7` Colab units total; `23m 11s` main run)
-- **Authors notified**: *(pending issue creation)*
+- **Authors notified**: [pgg3/delta-softmax#2](https://github.com/pgg3/delta-softmax/issues/2)
 
 ## Results
 
