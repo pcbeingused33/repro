@@ -1,0 +1,8 @@
+{
+  "task": "humaneval",
+  "n_samples": 164,
+  "metrics": {
+    "pass@1": 0.5
+  },
+  "pass@1": 0.5
+}

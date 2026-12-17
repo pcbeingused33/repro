@@ -30,3 +30,10 @@ Run unmodified `eval.py` over the complete official evaluation datasets (`datase
 ## Verdict Criteria
 - Per row: `✔` = same checkpoint, full dataset, unmodified `eval.py`, and `|obtained − published| ≤ tolerance`; `✘` = same conditions, outside tolerance (either direction); `≈` = subset or protocol difference; `—` = not executed or no published number.
 - Global: **R3** if O1a–O1d all achieve `✔`; **R3 partial (<scope>)** if a subset of full O1 benchmarks achieve `✔` while others do not finish within session limits; **R2** if none meet exact-protocol `✔`; **R4 pending double review** if official checkpoints fall systematically outside tolerance.
+
+## Execution status / deviations
+- **Hardware deviation**: Executed on Google Colab **NVIDIA L4 (22 GB)** instead of A100 (40 GB) due to sustained Colab `HTTP 503` errors on A100 and G4, keeping identical `bfloat16`, `batch_size=1`, `gen_length=256`, `steps=256`, `block_length=32`, and `seed=113` settings.
+- **O1a (`HumanEval`, 164/164)**: Completed (`✔`), **`50.00%`** (`82/164`) vs. `49.4%` (`Δ = +0.60 pp`, within `±2.5 pp`), scored offline via unmodified `utils/code_exec.py:evaluate_functional_correctness`.
+- **O1b (`MATH-500`, 500/500)**: Completed (`✔`), **`44.00%`** (`220/500`) vs. `45.1%` (`Δ = −1.10 pp`, within `±2.0 pp`) in `22,928.0 s` on Colab L4.
+- **O1c (`MBPP`)**: Interrupted at ~2 h by Colab L4 VM recycling (`HTTP 404`, `—`); subsequent A100 and G4 attempts returned `HTTP 503`.
+- **O1d (`GSM8K`) & A1**: Not executed (`—`).
