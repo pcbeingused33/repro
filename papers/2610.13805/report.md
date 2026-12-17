@@ -52,3 +52,6 @@ None in upstream `src/` (`git diff` empty). Output redirection, resume support, 
 - **Compute**: Local CPU (`2` threads), **`0` Colab units**.
 - **Cumulative solver time**: `MPC` `~4 s`, `MM` `~22 min` (`1,335 s`), `Synthetic (20/21)` `~2 h 31 min` (`9,051 s`), `IMRT_lung (60)` `~6 h 48 min` (`24,471 s`: `9,848 s` `Warm-IP` + `14,623 s` `IP`).
 - **Peak disk**: `7.8 GiB` prior to cleanup of `src/.venv` and `tmp/`.
+
+## Author notification
+- Opened and verified: [Radiotherapy-Optimization/Warm-IP#1](https://github.com/Radiotherapy-Optimization/Warm-IP/issues/1) (2026-12-17).
