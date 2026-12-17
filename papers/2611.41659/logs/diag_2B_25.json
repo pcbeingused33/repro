@@ -1,0 +1,80 @@
+{
+  "model": "gui_owl_2B_instruct",
+  "n_single_point": 25,
+  "elapsed_s": 88.0,
+  "acc_s_pct": 36.0,
+  "acc_pct": 20.0,
+  "mean_lat_s": 1.193,
+  "req_statuses": {
+    "parsed_answer": 24,
+    "retry": 3,
+    "retry_exhausted": 1
+  },
+  "verdicts": {
+    "fail": 16,
+    "pass": 5,
+    "spatial_pass": 4
+  },
+  "sample_answers": [
+    {
+      "id": "0002",
+      "verdict": "fail",
+      "lat_ms": 1101.4,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [648, 302]}}\n</tool_call>"
+    },
+    {
+      "id": "0003",
+      "verdict": "pass",
+      "lat_ms": 950.4,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [435, 638]}}\n</tool_call>"
+    },
+    {
+      "id": "0008",
+      "verdict": "fail",
+      "lat_ms": 943.9,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [288, 211]}}\n</tool_call>"
+    },
+    {
+      "id": "0009",
+      "verdict": "fail",
+      "lat_ms": 1484.8,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [981, 393]}}\n</tool_call>"
+    },
+    {
+      "id": "0010",
+      "verdict": "fail",
+      "lat_ms": 976.5,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [100, 443]}}\n</tool_call>"
+    },
+    {
+      "id": "0013",
+      "verdict": "pass",
+      "lat_ms": 968.3,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [230, 275]}}\n</tool_call>"
+    },
+    {
+      "id": "0015",
+      "verdict": "fail",
+      "lat_ms": 998.8,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [970, 59]}}\n</tool_call>"
+    },
+    {
+      "id": "0017",
+      "verdict": "spatial_pass",
+      "lat_ms": 1088.6,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [516, 393]}}\n</tool_call>"
+    },
+    {
+      "id": "0022",
+      "verdict": "fail",
+      "lat_ms": 1350.7,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [45, 959]}}\n</tool_call>"
+    },
+    {
+      "id": "0023",
+      "verdict": "spatial_pass",
+      "lat_ms": 982.5,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"left_click\", \"coordinate\": [124, 894]}}\n</tool_call>"
+    }
+  ]
+}

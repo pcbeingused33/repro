@@ -26,3 +26,9 @@
 - **R3 partial**: O3 verifies and only a secondary claim reproduces strictly within tolerance.
 - **R2**: Only a subset finishes within Colab session limits or hardware/protocol differences prevent a strict O1 comparison.
 - **R4 (pending double review)**: Full 9,160-task run with exact checkpoint and protocol falls outside the `Acc-S` tolerance (subject to independent double review).
+
+## Execution status / deviations
+- **O3 (`--check-inputs`)**: Completed (`✔`), `9,160 / 9,160` tasks valid (`rc=0`).
+- **O1 (`GUI-Owl-1.5-2B`)**: Stopped at `61/9,160` tasks (`—`) with unmodified `run_test.py` after observing `0/61` completions (`Acc-S = 0.0%`, `Acc = 0.0%`, `10.794 s/task`, projected `~27.5 h`) caused by `video_test.py:243` forcing `sequential=True` (`<FINAL>`) on all `gui_owl` tasks including single-point tasks (`0/273` responses had both `<tool_call>` and trailing `<FINAL>`). Added an independent A/B diagnostic (`scripts/diag_gui_owl_ab.py`, `25` single-point tasks without `<FINAL>` on the same live vLLM server), which raised parse success to `24/25` (`96.0%`), `Acc-S = 36.0%`, `Acc = 20.0%`, and mean latency to `1.193 s`.
+- **O2 (`GUI-Owl-1.5-4B`)**: Not executed (`—`) after isolating the `gui_owl` family-wide `SEQUENTIAL` conflict in `video_test.py:243`.
+- **Environment note**: `uv pip install` against `environments/native017.txt` required `--index-strategy unsafe-best-match` to resolve `flashinfer-python==0.6.4` from PyPI alongside the PyTorch `cu128` extra index.

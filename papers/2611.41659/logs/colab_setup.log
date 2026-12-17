@@ -1,0 +1,4 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: sse_venv
+Activate with: source sse_venv/bin/activate
+SSE OK 2.10.0+cu128 0.17.1 NVIDIA L4

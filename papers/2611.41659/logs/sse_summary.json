@@ -1,0 +1,32 @@
+{
+  "paper": "2611.41659",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.0,
+  "torch": "2.10.0+cu128",
+  "o3_check_inputs": {
+    "rc": 0,
+    "output": "9160 SS-E tasks found. Full benchmark: 9160."
+  },
+  "runs": {
+    "O1_gui_owl_2B": {
+      "status": "running",
+      "model": "gui_owl_2B_instruct",
+      "checkpoint": "mPLUG/GUI-Owl-1.5-2B-Instruct",
+      "paper_ref": {
+        "Acc-S": 21.8,
+        "Acc": 15.0,
+        "Time": 1.16,
+        "H-GATE": 30.4,
+        "ref_gpu": "RTX 3090 (Table 3)"
+      },
+      "elapsed_s": 2640.2,
+      "progress": {
+        "n_records": 61,
+        "acc_pct": 0.0,
+        "acc_s_pct": 0.0,
+        "mean_latency_s": 10.7938,
+        "acc_at_human_pct": 0.0
+      }
+    }
+  }
+}

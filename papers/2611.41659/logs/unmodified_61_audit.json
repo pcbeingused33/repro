@@ -1,0 +1,143 @@
+{
+  "dataset_rule_counts": {
+    "point": 5075,
+    "corners2": 1994,
+    "boxes": 700,
+    "window_point": 484,
+    "polygon": 360,
+    "drag_pair": 290,
+    "ordered_clicks": 120,
+    "repeated_clicks": 100,
+    "multi_point": 34,
+    "swipe": 3
+  },
+  "dataset_total": 9160,
+  "dataset_single_point_total": 5559,
+  "dataset_single_point_pct": 60.69,
+  "unmodified_all": {
+    "n": 61,
+    "correct": 0,
+    "spatial_correct": 0,
+    "acc_pct": 0.0,
+    "acc_s_pct": 0.0,
+    "mean_lat_s": 10.794,
+    "verdicts": {
+      "fail": 61
+    },
+    "total_reqs": 273,
+    "req_statuses": {
+      "retry": 190,
+      "retry_exhausted": 57,
+      "parsed_answer": 26
+    },
+    "reqs_with_tool_call": 26,
+    "reqs_ending_with_final": 12,
+    "reqs_with_both_tool_call_and_trailing_final": 0
+  },
+  "unmodified_single_point": {
+    "n": 35,
+    "correct": 0,
+    "spatial_correct": 0,
+    "acc_pct": 0.0,
+    "acc_s_pct": 0.0,
+    "mean_lat_s": 7.564,
+    "verdicts": {
+      "fail": 35
+    },
+    "total_reqs": 165,
+    "req_statuses": {
+      "retry": 112,
+      "retry_exhausted": 31,
+      "parsed_answer": 22
+    },
+    "reqs_with_tool_call": 22,
+    "reqs_ending_with_final": 12,
+    "reqs_with_both_tool_call_and_trailing_final": 0
+  },
+  "unmodified_multi_point": {
+    "n": 26,
+    "correct": 0,
+    "spatial_correct": 0,
+    "acc_pct": 0.0,
+    "acc_s_pct": 0.0,
+    "mean_lat_s": 15.141,
+    "verdicts": {
+      "fail": 26
+    },
+    "total_reqs": 108,
+    "req_statuses": {
+      "retry": 78,
+      "retry_exhausted": 26,
+      "parsed_answer": 4
+    },
+    "reqs_with_tool_call": 4,
+    "reqs_ending_with_final": 0,
+    "reqs_with_both_tool_call_and_trailing_final": 0
+  },
+  "paired_examples": [
+    {
+      "sample_id": "0002",
+      "rule": "point",
+      "verdict": "fail",
+      "lat_ms": 4806.7,
+      "n_reqs": 4,
+      "ans0": "{\"point\": [648, 294]}\n\n<FINAL>\n{\"point\": [648, 294]}\n</FINAL>"
+    },
+    {
+      "sample_id": "0003",
+      "rule": "point",
+      "verdict": "fail",
+      "lat_ms": 2475.4,
+      "n_reqs": 4,
+      "ans0": "no action"
+    },
+    {
+      "sample_id": "0006",
+      "rule": "corners2",
+      "verdict": "fail",
+      "lat_ms": 11107.3,
+      "n_reqs": 8,
+      "ans0": "<tool_call>\n{\"name\": \"computer_use\", \"arguments\": {\"action\": \"mouse_move\", \"coordinate\": [588, 594]}}\n</tool_call>"
+    },
+    {
+      "sample_id": "0008",
+      "rule": "point",
+      "verdict": "fail",
+      "lat_ms": 73359.6,
+      "n_reqs": 9,
+      "ans0": "{\"point\": [288, 213]}\n\n<FINAL>\n{\"point\": [288, 213]}\n</tool_call>"
+    },
+    {
+      "sample_id": "0009",
+      "rule": "point",
+      "verdict": "fail",
+      "lat_ms": 5687.6,
+      "n_reqs": 4,
+      "ans0": "{\"point\": [894, 376]}\n\n<FINAL>"
+    },
+    {
+      "sample_id": "0010",
+      "rule": "point",
+      "verdict": "fail",
+      "lat_ms": 4769.0,
+      "n_reqs": 4,
+      "ans0": "{\"native\": \"left_click\", \"coordinate\": [59, 444]}\n\n<FINAL>\n{\"native\": \"left_click\", \"coordinate\": [59, 444]}\n</tool_call>"
+    },
+    {
+      "sample_id": "0013",
+      "rule": "point",
+      "verdict": "fail",
+      "lat_ms": 2350.1,
+      "n_reqs": 4,
+      "ans0": "no action needed"
+    },
+    {
+      "sample_id": "0015",
+      "rule": "point",
+      "verdict": "fail",
+      "lat_ms": 4071.6,
+      "n_reqs": 4,
+      "ans0": "{\"point\": [12, 101]}\n\n<FINAL>\n{\"point\": [12, 101]}\n</FINAL>"
+    }
+  ]
+}
