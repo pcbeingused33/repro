@@ -1,0 +1,28 @@
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Using CPython 3.11.18
+Creating virtual environment at: src/venv
+Activate with: source src/venv/bin/activate
+torch        2.11.0+cu130 (cuda 13.0)
+vllm         0.23.0
+transformers 5.12.0
+cuda         True
+wrote 300 rows to /content/src/data/ifbench_test.jsonl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[aime25] loading math-ai/aime25 (test)
+Generating test split:   0%|          | 0/30 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 30/30 [00:00<00:00, 7721.00 examples/s]
+[aime25] wrote 30 -> /content/src/data/aime25.jsonl
+[aime26] loading math-ai/aime26 (test)
+Generating test split:   0%|          | 0/30 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 30/30 [00:00<00:00, 11123.51 examples/s]
+[aime26] wrote 30 -> /content/src/data/aime26.jsonl
+[hmmt26] loading MathArena/hmmt_feb_2026 (train)
+Generating train split:   0%|          | 0/33 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 33/33 [00:00<00:00, 8991.30 examples/s]
+[hmmt26] wrote 33 -> /content/src/data/hmmt26.jsonl
+[imo_answerbench] downloading https://raw.githubusercontent.com/google-deepmind/superhuman/main/imobench/answerbench_v2.csv
+[imo_answerbench] wrote 400 -> /content/src/data/imo_answerbench.jsonl
+    30 /content/src/data/aime25.jsonl
+    30 /content/src/data/aime26.jsonl
+    33 /content/src/data/hmmt26.jsonl
+   300 /content/src/data/ifbench_test.jsonl
+   400 /content/src/data/imo_answerbench.jsonl
+   793 total
