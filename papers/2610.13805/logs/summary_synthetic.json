@@ -1,0 +1,56 @@
+{
+  "n_instances": 20,
+  "solvers": {
+    "Warm-IP": {
+      "solved": 20,
+      "total": 20,
+      "failed": 0,
+      "fail_pct": 0.0,
+      "no_result": 0,
+      "high_kkt": 0,
+      "n_returned": 20,
+      "mean_time_s": 78.6276,
+      "median_time_s": 4.3825,
+      "total_time_s": 1572.55,
+      "mean_iters": 17.55,
+      "median_kkt_max": 2.3703477525925964e-07,
+      "obj_compared": 20,
+      "obj_within_1e4": 20,
+      "obj_max_rel_err": 1.3687051850123926e-13
+    },
+    "IP": {
+      "solved": 20,
+      "total": 20,
+      "failed": 0,
+      "fail_pct": 0.0,
+      "no_result": 0,
+      "high_kkt": 0,
+      "n_returned": 20,
+      "mean_time_s": 290.9033,
+      "median_time_s": 12.045,
+      "total_time_s": 5818.07,
+      "mean_iters": 29.0,
+      "median_kkt_max": 7.500005690205427e-07,
+      "obj_compared": 20,
+      "obj_within_1e4": 20,
+      "obj_max_rel_err": 5.671374715531618e-08
+    },
+    "Clarabel": {
+      "solved": 20,
+      "total": 20,
+      "failed": 0,
+      "fail_pct": 0.0,
+      "no_result": 0,
+      "high_kkt": 0,
+      "n_returned": 20,
+      "mean_time_s": 83.0347,
+      "median_time_s": 36.1081,
+      "total_time_s": 1660.69,
+      "mean_iters": null,
+      "median_kkt_max": 1.8784462417908226e-07,
+      "obj_compared": 20,
+      "obj_within_1e4": 20,
+      "obj_max_rel_err": 3.422571518498197e-14
+    }
+  }
+}

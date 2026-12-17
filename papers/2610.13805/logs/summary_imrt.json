@@ -1,0 +1,39 @@
+{
+  "n_instances": 60,
+  "solvers": {
+    "Warm-IP": {
+      "solved": 59,
+      "total": 60,
+      "failed": 1,
+      "fail_pct": 1.67,
+      "no_result": 1,
+      "high_kkt": 0,
+      "n_returned": 59,
+      "mean_time_s": 166.9151,
+      "median_time_s": 102.1934,
+      "total_time_s": 9847.99,
+      "mean_iters": 22.068,
+      "median_kkt_max": 3.5796890116599496e-07,
+      "obj_compared": 59,
+      "obj_within_1e4": 59,
+      "obj_max_rel_err": 1.3498816682155325e-14
+    },
+    "IP": {
+      "solved": 59,
+      "total": 60,
+      "failed": 1,
+      "fail_pct": 1.67,
+      "no_result": 0,
+      "high_kkt": 1,
+      "n_returned": 60,
+      "mean_time_s": 243.7171,
+      "median_time_s": 143.7378,
+      "total_time_s": 14623.02,
+      "mean_iters": 30.583,
+      "median_kkt_max": 3.545861938501535e-07,
+      "obj_compared": 59,
+      "obj_within_1e4": 59,
+      "obj_max_rel_err": 6.7663919335085665e-15
+    }
+  }
+}

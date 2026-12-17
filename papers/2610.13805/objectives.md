@@ -38,3 +38,10 @@ Run `Warm-IP` and cold-start `IP` from scratch on all 60 lung radiotherapy QPs f
 ### O4 — Per-Instance Objective Consistency & Shipped-Artifact Audit
 - Across all mutually solved instances (`KKTmax ≤ 10⁻³`), verify that `Warm-IP` objective values match the paper's reference CSV within relative error `≤ 1e-4` (or absolute error `≤ 1e-4` when `|obj| < 1`).
 - Verify that `scripts/generate_paper_figures.py` executes cleanly offline against the repository's shipped CSVs (kept strictly separate from our from-scratch O1–O3 results).
+
+## Execution status / deviations
+- **Completed (2026-12-17)**:
+  - **O1**: Executed `MPC` (`64/64`) and `MM` (`137/137`) from scratch across all 5 open-source solvers (`Warm-IP`, `IP`, `PIQP`, `Clarabel`, `OSQP`). All `MPC` metrics and `MM` `Warm-IP`/`PIQP`/`Clarabel`/`OSQP` solve rates, IP iterations, and runtime ordering matched pre-registered tolerances (`✔`); cold-start `IP` on `MM` solved `108/137` vs. `112/137` (`Δ = −4`, 1 instance outside `±3` tolerance, `✘`).
+  - **O2**: Executed `20/21` `Synthetic` configurations (`--skip 15`); `SYN_015_n20000_meq10_mineq500000_k1` was omitted to respect the `12 GiB` local sandbox RAM cap (marked `≈`).
+  - **O3**: Attempted `60/60` `IMRT_lung` instances (`Warm-IP` vs. `IP`); `Warm-IP` hit the local `8.5 GiB` child RSS guard on `IMRT_lung_013` (`8.59 GiB`), solving `59/59` remaining instances (`59/60` total), while cold-start `IP` solved `59/60` (stalling on `IMRT_lung_013`, `kkt_max = 1.0002`, mean `30.58` iterations exact).
+  - **O4**: `254/255` mutually solved `Warm-IP` instances matched reference objectives within `1e-4` (`MM_087_QFFFFF80` at `3.92e-4`, `✘`); `generate_paper_figures.py` exited `0` in `5.31 s` with `0` files emitted to `shipped_figures/` (`—`).
