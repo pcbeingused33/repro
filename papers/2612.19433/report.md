@@ -5,7 +5,7 @@
 - **Pre-registered objectives**: [objectives.md](objectives.md)
 - **Verdict**: **R3 partial** *(CC-OCR 4,250/4,250 AR & CTC + ICDAR Series NSES 2,893/2,893 + Table 2 params ✔; ICDAR word-level Hmean ≈ due to unreleased word-splitter)*
 - **Compute**: Local NVIDIA GeForce RTX 5060 Ti 8 GB (`0` Colab units; offline GPU evaluation across `14,286` inferences)
-- **Authors notified**: *(pending issue creation)*
+- **Authors notified**: [YesianRohn/OpenOCRv2#3](https://github.com/YesianRohn/OpenOCRv2/issues/3)
 
 ## Results
 
