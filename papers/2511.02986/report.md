@@ -45,4 +45,4 @@ None in upstream `src/` (`git diff` empty).
 - Peak local disk: `12 GB` (`.venv` and downloaded S3 artifacts in `tmp/`, cleaned up after publication).
 
 ## Author Notification
-- Issue to be opened on `czi-ai/scldm` (URL will be recorded once verified `OPEN`).
+- Issue opened and verified (`OPEN`): https://github.com/czi-ai/scldm/issues/24 (2026-12-17).
