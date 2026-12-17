@@ -1,0 +1,30 @@
+
+--- STDERR ---
+/content/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Traceback (most recent call last):
+  File "/content/src/scripts/demo_qwen35_9b_deltasoftmax.py", line 227, in <module>
+    main()
+  File "/content/src/scripts/demo_qwen35_9b_deltasoftmax.py", line 219, in main
+    run_smoke(args.device, quant_mode=args.quant_mode)
+  File "/content/src/scripts/demo_qwen35_9b_deltasoftmax.py", line 82, in run_smoke
+    gen_ids, stats = model.prefill_and_generate_stream(prompt_ids, max_new_tokens=16)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/content/src/delta_softmax/qwen35/model.py", line 781, in prefill_and_generate_stream
+    last_logits, st = self.forward_stream_chunk(chunk, beta_multiplier=beta_multiplier, logits_to_keep=1)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/content/src/delta_softmax/qwen35/model.py", line 368, in forward_stream_chunk
+    attn_out, _ = self.gdn_wrappers[idx].forward_chunk(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/src/delta_softmax/qwen35/stateful_gdn.py", line 416, in forward_chunk
+    rec_fn = c.recurrent_gated_delta_rule if query.is_cuda else torch_recurrent_gated_delta_rule
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1976, in __getattr__
+    raise AttributeError(
+AttributeError: 'Qwen3_5GatedDeltaNet' object has no attribute 'recurrent_gated_delta_rule'

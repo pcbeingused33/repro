@@ -25,3 +25,11 @@
 ## Explicitly excluded
 - From-scratch pretraining of 125M / 345M models (Exp. 2 / 2b) and RLSE/GRPO training of `Qwen3.5-9B`.
 - Full re-evaluation of the 13-task NVIDIA RULER suite up to 128K (100 samples × 13 tasks × 6 lengths × 4 models) and EvalScope / LongBench v2 suite (exceeds the 80 Colab-unit per-paper budget; bundled JSON artifacts under `results/` are audited via `test_results_integrity.py`).
+
+## Execution status / deviations
+
+- **Executed on 2026-12-17** on Google Colab **NVIDIA L4 (23.66 GB VRAM)**, Python `3.12.3`, `torch==2.15.0+cu132`, `transformers==5.3.0`, `flash-linear-attention==0.6.1` (`HAS_FLA_GDR=True`), unmodified `pgg3/delta-softmax@3b22fcd` (`git diff` empty). Total Colab cost: `~1.7` units (`~1.05` u. for the `23m 11s` successful L4 run + `~0.65` u. across earlier diagnostic L4 attempts that isolated the `transformers>=5.0.0` dependency breakage).
+- **Environment deviation (documented)**: Installing with unpinned `transformers>=5.0.0` from `pyproject.toml` resolves to `transformers==5.27.1`, where two internal `Qwen3_5` APIs fail immediately (`stateful_gdn.py:416` `AttributeError: 'Qwen3_5GatedDeltaNet' object has no attribute 'recurrent_gated_delta_rule'` on CUDA without `flash-linear-attention`, and `model.py:863` `TypeError: Qwen3_5TextRotaryEmbedding.__init__() got an unexpected keyword argument 'device'`). Pinning `transformers==5.3.0` alongside `flash-linear-attention` (and uninstalling the optional `kernels` package whose `LayerRepository` breaks `transformers==5.3.0` import) runs unmodified `pgg3/delta-softmax` with zero code edits.
+- **O1a (`pool_mb=640.0`) & O1b (`pool_mb=2048.0`)**: executed unmodified `scripts/demo_qwen35_9b_deltasoftmax.py --mode profile-262k` from `4,096` to `262,144` tokens (`rc=0`); both match Table 16 and the bundled reference curves to the exact byte (`722,532,480` bytes = `689.06 MB` and `2,198,927,840` bytes = `2,097.06 MB`, `0.0 B/tok` slope, `✔`).
+- **O1c (`pool_mb=0.0`, Unlimited)**: skipped (`—`) on 22 GB L4 as pre-registered (`vram_gb 23.66 < 32.0`; A100/G4 were unavailable during allocation).
+- **O2 (`pytest -q`, `--mode smoke`, `--mode generate`)**: all three passed (`13 passed`, `0.0 B/tok` CUDA smoke, and `558`-char `Qwen3.5-9B-DeltaSoftmax` generation at `640 MB` pool, `✔`).

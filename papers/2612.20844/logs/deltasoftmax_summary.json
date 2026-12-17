@@ -1,0 +1,183 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "gpu_vram_gb": 23.66,
+  "torch_version": "2.15.0+cu132",
+  "cuda_version": "13.2",
+  "o2_pytest": {
+    "returncode": 0,
+    "elapsed_s": 13.78,
+    "summary_line": "13 passed in 11.58s"
+  },
+  "o2_smoke": {
+    "returncode": 0,
+    "elapsed_s": 68.62,
+    "report": {
+      "mode": "smoke",
+      "device": "cuda",
+      "quant_mode": "none",
+      "apple_metal_jit_enabled": false,
+      "streamed_tokens": 2064,
+      "pool_allocated_bytes_start": 253920,
+      "pool_allocated_bytes_end": 253920,
+      "marginal_bytes_per_token": 0.0,
+      "evicted_by_measure": 0,
+      "evicted_by_watermark": 226,
+      "max_layer_active_tokens": 288
+    }
+  },
+  "o2_generate": {
+    "returncode": 0,
+    "elapsed_s": 172.15,
+    "reply_chars": 558,
+    "reply_preview": "Here's a thinking process that leads to the explanation of why append-only KV caches struggle with multi-step edits:\n\n1.  **Deconstruct the Request:**\n    *   **Topic:** KV Caches (Key-Value caches) in Large Language Models (LLMs).\n    *   **Specific Constraint:** \"Append-only\" (the standard behavior where new tokens are added to the end of the cache, and old ones are never removed or modified).\n ",
+    "telemetry": {
+      "evicted_by_measure": 0,
+      "evicted_by_watermark": 0,
+      "max_layer_active_tokens": 150
+    }
+  },
+  "o1_profile_262k": {
+    "o1c_unlim": {
+      "skipped": true,
+      "reason": "GPU VRAM 23.66 GB < 32 GB threshold for unlimited 262K regime"
+    },
+    "o1a_640mb": {
+      "returncode": 0,
+      "elapsed_s": 372.77,
+      "pool_mb": 640.0,
+      "result": {
+        "pool_mb": 640.0,
+        "marginal_bytes_per_tok": 0.0,
+        "marginal_active_bytes_per_tok": 0.0,
+        "marginal_allocated_bytes_per_tok": 0.0,
+        "points": [
+          {
+            "tokens": 4096,
+            "allocated_state_mb": 689.06,
+            "active_state_mb": 181.19,
+            "decode_tok_per_s": 6.42,
+            "allocated_bytes": 722532480,
+            "active_bytes": 189988864
+          },
+          {
+            "tokens": 16384,
+            "allocated_state_mb": 689.06,
+            "active_state_mb": 577.05,
+            "decode_tok_per_s": 6.92,
+            "allocated_bytes": 722532480,
+            "active_bytes": 605083488
+          },
+          {
+            "tokens": 32768,
+            "allocated_state_mb": 689.06,
+            "active_state_mb": 689.06,
+            "decode_tok_per_s": 14.8,
+            "allocated_bytes": 722532480,
+            "active_bytes": 722532480
+          },
+          {
+            "tokens": 65536,
+            "allocated_state_mb": 689.06,
+            "active_state_mb": 689.06,
+            "decode_tok_per_s": 14.77,
+            "allocated_bytes": 722532480,
+            "active_bytes": 722532480
+          },
+          {
+            "tokens": 131072,
+            "allocated_state_mb": 689.06,
+            "active_state_mb": 689.06,
+            "decode_tok_per_s": 14.78,
+            "allocated_bytes": 722532480,
+            "active_bytes": 722532480
+          },
+          {
+            "tokens": 196608,
+            "allocated_state_mb": 689.06,
+            "active_state_mb": 689.06,
+            "decode_tok_per_s": 14.77,
+            "allocated_bytes": 722532480,
+            "active_bytes": 722532480
+          },
+          {
+            "tokens": 262144,
+            "allocated_state_mb": 689.06,
+            "active_state_mb": 689.06,
+            "decode_tok_per_s": 14.76,
+            "allocated_bytes": 722532480,
+            "active_bytes": 722532480
+          }
+        ]
+      }
+    },
+    "o1b_2048mb": {
+      "returncode": 0,
+      "elapsed_s": 729.01,
+      "pool_mb": 2048.0,
+      "result": {
+        "pool_mb": 2048.0,
+        "marginal_bytes_per_tok": 0.0,
+        "marginal_active_bytes_per_tok": 1105.6107,
+        "marginal_allocated_bytes_per_tok": 0.0,
+        "points": [
+          {
+            "tokens": 4096,
+            "allocated_state_mb": 2097.06,
+            "active_state_mb": 181.19,
+            "decode_tok_per_s": 15.25,
+            "allocated_bytes": 2198927840,
+            "active_bytes": 189988864
+          },
+          {
+            "tokens": 16384,
+            "allocated_state_mb": 2097.06,
+            "active_state_mb": 577.05,
+            "decode_tok_per_s": 14.97,
+            "allocated_bytes": 2198927840,
+            "active_bytes": 605083488
+          },
+          {
+            "tokens": 32768,
+            "allocated_state_mb": 2097.06,
+            "active_state_mb": 1050.75,
+            "decode_tok_per_s": 14.55,
+            "allocated_bytes": 2198927840,
+            "active_bytes": 1101790624
+          },
+          {
+            "tokens": 65536,
+            "allocated_state_mb": 2097.06,
+            "active_state_mb": 1866.73,
+            "decode_tok_per_s": 13.86,
+            "allocated_bytes": 2198927840,
+            "active_bytes": 1957403488
+          },
+          {
+            "tokens": 131072,
+            "allocated_state_mb": 2097.06,
+            "active_state_mb": 2097.06,
+            "decode_tok_per_s": 13.6,
+            "allocated_bytes": 2198927840,
+            "active_bytes": 2198927840
+          },
+          {
+            "tokens": 196608,
+            "allocated_state_mb": 2097.06,
+            "active_state_mb": 2097.06,
+            "decode_tok_per_s": 13.56,
+            "allocated_bytes": 2198927840,
+            "active_bytes": 2198927840
+          },
+          {
+            "tokens": 262144,
+            "allocated_state_mb": 2097.06,
+            "active_state_mb": 2097.06,
+            "decode_tok_per_s": 13.59,
+            "allocated_bytes": 2198927840,
+            "active_bytes": 2198927840
+          }
+        ]
+      }
+    }
+  }
+}

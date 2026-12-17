@@ -1,0 +1,73 @@
+{
+  "pool_mb": 640.0,
+  "marginal_bytes_per_tok": 0.0,
+  "marginal_active_bytes_per_tok": 0.0,
+  "marginal_allocated_bytes_per_tok": 0.0,
+  "points": [
+    {
+      "tokens": 4096,
+      "allocated_state_mb": 689.06,
+      "active_state_mb": 181.19,
+      "decode_tok_per_s": 6.42,
+      "allocated_bytes": 722532480,
+      "active_bytes": 189988864
+    },
+    {
+      "tokens": 16384,
+      "allocated_state_mb": 689.06,
+      "active_state_mb": 577.05,
+      "decode_tok_per_s": 6.92,
+      "allocated_bytes": 722532480,
+      "active_bytes": 605083488
+    },
+    {
+      "tokens": 32768,
+      "allocated_state_mb": 689.06,
+      "active_state_mb": 689.06,
+      "decode_tok_per_s": 14.8,
+      "allocated_bytes": 722532480,
+      "active_bytes": 722532480
+    },
+    {
+      "tokens": 65536,
+      "allocated_state_mb": 689.06,
+      "active_state_mb": 689.06,
+      "decode_tok_per_s": 14.77,
+      "allocated_bytes": 722532480,
+      "active_bytes": 722532480
+    },
+    {
+      "tokens": 131072,
+      "allocated_state_mb": 689.06,
+      "active_state_mb": 689.06,
+      "decode_tok_per_s": 14.78,
+      "allocated_bytes": 722532480,
+      "active_bytes": 722532480
+    },
+    {
+      "tokens": 196608,
+      "allocated_state_mb": 689.06,
+      "active_state_mb": 689.06,
+      "decode_tok_per_s": 14.77,
+      "allocated_bytes": 722532480,
+      "active_bytes": 722532480
+    },
+    {
+      "tokens": 262144,
+      "allocated_state_mb": 689.06,
+      "active_state_mb": 689.06,
+      "decode_tok_per_s": 14.76,
+      "allocated_bytes": 722532480,
+      "active_bytes": 722532480
+    }
+  ]
+}
+
+--- STDERR ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]
+Fetching 16 files: 100%|██████████| 16/16 [00:00<00:00, 1645.47it/s]
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+/content/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
