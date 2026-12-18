@@ -55,4 +55,4 @@ None (`git diff` empty).
 - **Peak local disk**: `~2.0 MB` after cleanup of `tmp/`.
 
 ## Author notification
-- Pending issue verification on `hku-sail/SdLIP`.
+- Opened and verified: [hku-sail/SdLIP#3](https://github.com/hku-sail/SdLIP/issues/3) (2026-12-18).
