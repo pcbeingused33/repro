@@ -20,3 +20,9 @@ Evaluate `almoonysl/SdLIP-256px-Qwen3-2B-SI` on `nyu-visionx/VSI-Bench` (`config
 
 ### O2 (Secondary) — Clean Model Loading & Decoupled Token Verification (`SdLIPQwen3ForCausalLM`)
 - Verify unmodified loading of `almoonysl/SdLIP-256px-Qwen3-2B-SI` (`SdLIPVisionTower` + `almoonysl/SdLIP-300M-256px-pretrain`), checking decoupled composer/patch visual token forward pass and measured inference latency (README reference: `~3 FPS`).
+
+
+## Execution status / deviations
+- **2026-12-18 (Completed — R3)**: Executed on Colab **NVIDIA L4** (`22.03 GB` VRAM, `bfloat16`) using the official `deploy/sdlip_vllm` plugin (`vllm==0.14.0`, `FLASH_ATTN`, `16` uniform frames/video) instead of Tesla T4 (`float16` without FlashAttention-2), preserving native `bfloat16` precision.
+- **O1 (`✔`)**: Full `nyu-visionx/VSI-Bench` (`288/288` scenes, `5,130/5,130` questions, `0` missing videos) achieved **`67.96%`** (10-subtype mean; `66.00%` 8-category macro mean), within `±3.0 pp` of the README's `67.4%` (`Δ = +0.56 pp` / `−1.40 pp`), and well above `Qwen2.5-VL-7B-Instruct` (`32.7%`) and `ViLaSR-7B` (`45.4%`).
+- **O2 (`≈`)**: Unmodified loading verified (`SdLIPQwen3ForCausalLM`, `69.5 s`, `3.79 GiB`, smoke `'blue'`); single-image throughput measured `16.44 FPS` on L4 (qualitative vs. README `~3 FPS` on unspecified hardware).

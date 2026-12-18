@@ -1,0 +1,3 @@
+Current balance: 2109.72 compute units
+Usage rate: 3.43/hr
+Active assignments: 1

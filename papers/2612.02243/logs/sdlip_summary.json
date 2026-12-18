@@ -1,0 +1,34 @@
+{
+  "model": "almoonysl/SdLIP-256px-Qwen3-2B-SI",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "dtype": "bfloat16",
+  "num_frames": 16,
+  "paper_readme_ref_vsibench": 67.4,
+  "o2_load_and_fps": {
+    "load_s": 69.5,
+    "smoke_text": "blue",
+    "single_image_fps": 16.44
+  },
+  "o1_vsibench": {
+    "scenes_done": 288,
+    "scenes_total": 288,
+    "questions_done": 5130,
+    "questions_total": 5130,
+    "missing_videos": 0,
+    "avg_pct": 67.96,
+    "per_category": {
+      "obj_appearance_order": 78.8,
+      "object_abs_distance": 50.42,
+      "object_counting": 67.2,
+      "object_rel_direction_easy": 80.18,
+      "object_rel_direction_hard": 67.83,
+      "object_rel_direction_medium": 79.37,
+      "object_rel_distance": 64.93,
+      "object_size_estimation": 74.31,
+      "room_size_estimation": 71.7,
+      "route_planning": 44.85
+    },
+    "elapsed_s": 1490.8
+  }
+}
