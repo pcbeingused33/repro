@@ -11,10 +11,12 @@
 Global verdict is **R2**: upstream `samplers.py`, `potentials.py`, and `experiments/figure1_metastable_demo.py` execute without code patches (`git diff` empty). On **O1 (Fig. 1, 2-D metastable trap)** with the repository's `seed=1` and Appendix A parameters ($\alpha=3, N=100\text{k}$), SR-ULA crosses $x_1 > 0$ at step **`1,770`** (within `[1k, 3k]`, ✔), ULA remains trapped (`0.0%` time in $x_1 > 0$, ✔), and $\|\theta_{100\text{k}}\| = 0.030$ vs. median $\|s\| = 4.94$ (✔). On **O2 (Fig. 2 top row, 10-D correlated Gaussian, 30 replicates)**, because the repository omits the published Fig. 2 script and implements an equicorrelated covariance rather than Eq. (83)'s Toeplitz matrix, all rows are graded qualitative (`≈`): the ordering $\alpha = 5 < 2 < 1 < \text{baseline}$ and larger gain for HMC than MALA hold across Variants A and B, whereas absolute MSEs are `4–40×` higher than the figure, HMC `baseline/α=5` is `8.6×` (vs. `≈3.7×`), `α=0.1` already halves HMC MSE (contrary to *"limited separation from baseline"*), and Variant C (literal Eq. 83 Toeplitz) overflows (`30/30` runs) for SR-HMC at $\alpha \in \{1, 2, 5\}$.
 
 ### O1 — Figure 1 (2-D Metastable Trap, Appendix A: $\alpha = 3.0, N = 100{,}000$, [o1_fig1.log](logs/o1_fig1.log), [o1_resumen.txt](logs/o1_resumen.txt))
+**Correction (2026-12-27):** O1a and O1b were first marked ✔ using only `seed=1`. The check fixed in `objectives.md` was over 10 seeds, and there it fails: only 1 of 10 first crossings falls in `[1k, 3k]`, and ULA escapes in 6 of 10. The 10-seed results were already listed under Additional Checks. The global verdict stays at R2.
+
 | Claim | Published (Fig. 1 / Ap. A) | Obtained (`seed=1`, repo seed) | Verdict |
 | --- | --- | --- | --- |
-| **O1a** SR-ULA first crossing $x_1 > 0$ | `≈ 2,000` (tol. `[1,000, 3,000]`) | **`1,770`** (`cross>1: 1,944`) | **✔** |
-| **O1b** ULA remains trapped for 100k steps | Trapped (`0%` at $x_1 > 0$) | **`None`** (`frac_right = 0.000`) | **✔** |
+| **O1a** SR-ULA first crossing $x_1 > 0$ | `≈ 2,000` (tol. `[1,000, 3,000]`) | **`1,770`** (`cross>1: 1,944`) | **✘** *(✔ on `seed=1` only)* |
+| **O1b** ULA remains trapped for 100k steps | Trapped (`0%` at $x_1 > 0$) | **`None`** (`frac_right = 0.000`) | **✘** *(✔ on `seed=1` only)* |
 | **O1c** $\theta_N \approx 0$ at $N = 100\text{k}$ | `≈ 0` | **`\|θ_N\| = 0.030`** vs. `med\|s\| = 4.94` (`0.004–0.063` across 10 seeds) | **✔** |
 
 ### O2 — Figure 2, Top Row (10-D Correlated Gaussian, $\rho = 0.9$, 100k grad evals, 30 replicates, per-dimension MSE; [o2_A_paper_settings.log](logs/o2_A_paper_settings.log), [o2_B_mala0.1_L20.log](logs/o2_B_mala0.1_L20.log), [o2_C_toeplitz_paper_settings.log](logs/o2_C_toeplitz_paper_settings.log), [o2_C_divergencias.txt](logs/o2_C_divergencias.txt))

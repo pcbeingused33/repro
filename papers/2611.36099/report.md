@@ -1,6 +1,6 @@
 # LingBot-Map 2.0: Reconsolidatable Streaming 3D Reconstruction (arXiv 2611.36099)
 
-Repo: `Robbyant/lingbot-map-v2@6d38be3d17a5ed926d6e1f9edc2eb23e9e7d94cf` (public checkpoint `robbyant/lingbot-map-v2-base-streaming`, SHA256 `9dcd47971f8915e731f19ff50cc42bbdbca97ffd50e3fa138d1e98f707732aeb`) · Date: 2026-12-14 · Result: **R3** *(on `Diag-0` ATE within `±15%`; `Colosseo-0` ATE `−23.6%` is outside `±15%` even though lower than published, and `Micro AUC` compares 2 scenes vs. Table 2's 7-scene global)*
+Repo: `Robbyant/lingbot-map-v2@6d38be3d17a5ed926d6e1f9edc2eb23e9e7d94cf` (public checkpoint `robbyant/lingbot-map-v2-base-streaming`, SHA256 `9dcd47971f8915e731f19ff50cc42bbdbca97ffd50e3fa138d1e98f707732aeb`) · Date: 2026-12-14 · Result: **R2** (corrected on 2026-12-27; first published as R3) *(on `Diag-0` ATE within `±15%`; `Colosseo-0` ATE `−23.6%` is outside `±15%` even though lower than published, and `Micro AUC` compares 2 scenes vs. Table 2's 7-scene global)*
 
 ## What the Paper Claims
 *LingBot-Map 2.0* (Robbyant Team) introduces a causal geometric streaming base model (`GCRStream`, DINOv3-ViT-L/16 backbone + FlashInfer FA2 paged attention + FP32 Camera4 head) paired with optional Global Context Reconsolidation (GCR). The publicly released checkpoint (`robbyant/lingbot-map-v2-base-streaming`) is the pure causal **`Ours (Online)`** model (without GCR). In Table S1 (p. 27) and Table 2 (p. 11) on the **VBR** long-trajectory benchmark (`512×288`, `Uniform320`, `input_scope: full_stream`, persistent memory `prefix8 + ceil(N/320)`, Sim(3) alignment), the paper claims for `Ours (Online)`:
@@ -18,7 +18,9 @@ Repo: `Robbyant/lingbot-map-v2@6d38be3d17a5ed926d6e1f9edc2eb23e9e7d94cf` (public
   4. `evaluate.py --config vbr.yaml --plot-trajectory` → `logs/lingbot_summary.json`.
 
 ## Results
-Global verdict is **R3** based on **O1b (`Diag-0` ATE = `10.66 m` vs. `11.62 m`, `−8.2%`, within `±15%`)**; **O1a (`Colosseo-0` ATE = `8.33 m` vs. `10.90 m`, `−23.6%`)** falls outside the pre-registered `±15%` tolerance even though the error is lower than published (marked `≈`), and **O2b (`Micro AUC@5 / AUC@30`)** compares 2 scenes against Table 2's 7-scene global aggregate (marked `≈`).
+**Correction (2026-12-27):** the verdict changes from R3 to R2. The authors explained that the paper's `Ours (Online)` row comes from a different checkpoint, trained jointly and run in causal mode, and from `Uniform480` (see Author Response). So the published `11.62 m` and our `10.66 m` were not measured under the same conditions, and the match does not confirm the published number. Our run does agree with the figures the authors gave for the public checkpoint (`8.38 m` and `10.98 m`).
+
+The first version based R3 on **O1b (`Diag-0` ATE = `10.66 m` vs. `11.62 m`, `−8.2%`, within `±15%`)**; **O1a (`Colosseo-0` ATE = `8.33 m` vs. `10.90 m`, `−23.6%`)** falls outside the pre-registered `±15%` tolerance even though the error is lower than published (marked `≈`), and **O2b (`Micro AUC@5 / AUC@30`)** compares 2 scenes against Table 2's 7-scene global aggregate (marked `≈`).
 
 | Claim | Published (`Ours (Online)`) | Obtained (`lingbot-map-v2-base-streaming`) | Verdict |
 |---|---|---|---|

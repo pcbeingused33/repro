@@ -6,16 +6,20 @@
   - `zgcagi/Recurloop-113M` (`model_sha256`: `be7baf670edd43033a05c9bc270dd5f6e9c71c6111ac2dc35dc0520097cb3077`)
   - `zgcagi/Recurloop-400M` (`model_sha256`: `375f12b8b2f561753db7a71be0b0a93c32586c9410e0b4047a756a375dbeeb45`)
   - `zgcagi/Recurloop-1.3B` (`model_sha256`: `e2ee2a58d4c0450fb83323c686f47eaa7be4de231ea7bcb4f81cca78f44d40cb`)
-- **Verdict**: **R3**
+- **Verdict**: **R2** (corrected on 2026-12-27; first published as R3)
 - **Date**: 2026-12-16
 - **Compute**: Local `NVIDIA GeForce RTX 5060 Ti` (`8 GB` VRAM, Blackwell `sm_120`, `PyTorch 2.15.0+cu132`, offline inside `bin/caja --gpu`) + Colab `NVIDIA L4` (`22 GB` VRAM, `PyTorch 2.14.1+cu130`, `transformers 4.57.6`, `8h 54m`, **`24.68` Colab units**: `2244.82 → 2220.14`)
 - **Author notification**: [zgcagi/Recurloop#4](https://github.com/zgcagi/Recurloop/issues/4) (`OPEN`)
+
+## Correction (2026-12-27)
+
+This report was first published with verdict R3. The criteria fixed in `objectives.md` give R2 when only a subset runs, and `1.3B math500` never produced a result, because our setup script left out a dependency. That run is the largest model in the `math500` scaling claim (41.20% published), so the claim was checked only at 113M and 400M. The first version said that the run was missing, but called it secondary and still gave R3. The measured numbers have not changed, and nothing was run again for this correction.
 
 ## Summary
 
 We ran the unmodified official evaluator `python -m evaluation.public_eval` (`ParallelKV`, `K=2, T=8`, `BF16`, `reference` backend) on the SHA-256-verified official checkpoints (`113M`, `400M`, `1.3B`). All **6/6 executed benchmarks** (**3/3** O1 multiple-choice benchmarks on `1.3B` and **3/4** O2 math reasoning benchmarks across `113M`, `400M`, and `1.3B`) reproduce the published Table 2 / `evaluation/paper_results.json` scores within pre-registered tolerances (`±2.5 pp` for O1, `±3.0 pp` for O2), including an exact **`0.00 pp`** match on `Recurloop-1.3B` `gsm8k` (`966/1,319 = 73.24%` vs. `73.24%`).
 
-Two secondary items were not executed (`—`): `1.3B math500` (local `8 GB` RTX 5060 Ti hit a WSL2 CUDA mapping OOM, and our Colab `L4` setup script omitted `antlr4-python3-runtime==4.11.*` required by `_minerva_math_utils.py`) and `benchmarks.latency` (`113M`), which requires `flash_attn` (`recurloop/fast_engine.py:15`).
+Two planned items were not executed (`—`): `1.3B math500` (local `8 GB` RTX 5060 Ti hit a WSL2 CUDA mapping OOM, and our Colab `L4` setup script omitted `antlr4-python3-runtime==4.11.*` required by `_minerva_math_utils.py`) and `benchmarks.latency` (`113M`), which requires `flash_attn` (`recurloop/fast_engine.py:15`).
 
 ## Numerical Comparison (Table 2 / `evaluation/paper_results.json`)
 

@@ -9,6 +9,8 @@
 
 ## Results
 
+**Correction (2026-12-27):** the two `ICDAR Series Hmean` rows were marked `≈` and are now `✘`. The criterion we fixed before running set `±1.5 pp` and defined no `≈` category; those rows miss it by `16.44 pp` and `16.74 pp`. The explanation below (the authors' archived predictions are word-split, and no word-splitter is released) still stands, but it is an explanation, not a pass. Note also that our word-split diagnostic recovers about `10.7 pp` of the gap and leaves `~5.8 pp` unexplained, and that the latency figures compare different image sets (`5,482` images timed for `CTC`, per `logs/openocrv2_summary.json`). The verdict stays at R3 partial, carried by `CC-OCR`, `NSES` and the parameter counts.
+
 Unmodified `Yesianrohn/OpenOCRv2` (`det.ocr(image, rec)`, FP32, local RTX 5060 Ti, `0` Colab units) scored by the unmodified official `Yesianrohn/OpenOCRv2-Eval` `evaluate.py` reproduces **full `CC-OCR` (`4,250/4,250`, 23 subsets)** within `±0.03 pp` (**`AR`**: `Micro F1 78.09` vs. `78.11`, `NSES 90.96` vs. `90.94`; **`CTC`**: `Micro F1 76.74` vs. `76.75`, `NSES 90.12` vs. `90.09`, ✔), **`ICDAR Series NSES` (`2,893/2,893`)** identically (**`AR 93.22` vs. `93.22`**, **`CTC 92.86` vs. `92.86`**, `Δ = 0.00 pp`, ✔), and all **Table 2 parameter counts** (`Det 9.36M`, `Rec-AR 36.66M`, `Rec-CTC 21.97M`, ✔) with `CTC` `2.45×` faster than `AR`. On `ICDAR Series Hmean`, the two line-level datasets match Table 6 within `0.25 pp` (`SROIE AR 79.06` vs. `79.19`, `MapText AR 17.50` vs. `17.49`), whereas the three word-level datasets (`ICDAR 2013`, `ICDAR 2015`, `HierText`) score lower (`AR 39.63` vs. `56.07`, `CTC 38.77` vs. `55.51`, `≈`) because `det.ocr()` returns line-level 14-vertex polygons while the authors' archived `OpenOCRv2-Eval` Parquet predictions contain word-split 4-vertex boxes from an unreleased post-processor.
 
 ### Table 5 & Table 2 Comparison (`O1` and `O2`)
@@ -21,8 +23,8 @@ Unmodified `Yesianrohn/OpenOCRv2` (`det.ocr(image, rec)`, FP32, local RTX 5060 T
 | **O1** | `CC-OCR` NSES (`4,244` eligible images) | `OpenOCRv2 CTC` | `90.12` | `90.09` | `+0.03 pp` | `±1.5 pp` | ✔ |
 | **O1** | `ICDAR Series` NSES (`2,889` eligible / `192,711` targets) | `OpenOCRv2 AR` | `93.22` | `93.22` | `0.00 pp` | `±1.5 pp` | ✔ |
 | **O1** | `ICDAR Series` NSES (`2,889` eligible / `192,711` targets) | `OpenOCRv2 CTC` | `92.86` | `92.86` | `0.00 pp` | `±1.5 pp` | ✔ |
-| **O1** | `ICDAR Series` Hmean (`2,893/2,893`, raw `det.ocr()`) | `OpenOCRv2 AR` | `39.63` | `56.07` | `−16.44 pp` | `±1.5 pp` | ≈ |
-| **O1** | `ICDAR Series` Hmean (`2,893/2,893`, raw `det.ocr()`) | `OpenOCRv2 CTC` | `38.77` | `55.51` | `−16.74 pp` | `±1.5 pp` | ≈ |
+| **O1** | `ICDAR Series` Hmean (`2,893/2,893`, raw `det.ocr()`) | `OpenOCRv2 AR` | `39.63` | `56.07` | `−16.44 pp` | `±1.5 pp` |✘ |
+| **O1** | `ICDAR Series` Hmean (`2,893/2,893`, raw `det.ocr()`) | `OpenOCRv2 CTC` | `38.77` | `55.51` | `−16.74 pp` | `±1.5 pp` |✘ |
 | **O1** | Ordering (`AR > CTC` on `CC-OCR` and `ICDAR Series`) | `AR − CTC` | `+1.35` / `+0.86` | `+1.36` / `+0.56` | — | `AR > CTC` | ✔ |
 | **O2** | Table 2 params: `Det` / `Rec-AR` / `Rec-CTC` | released weights | `9.36M` / `36.66M` / `21.97M` | `9.4M` / `36.7M` / `22.0M` | `−0.04M` / `−0.04M` / `−0.03M` | `±0.2M` | ✔ |
 | **O2** | Mean GPU latency (`RTX 5060 Ti`, FP32, `7,143` imgs) | `CTC` vs. `AR` | `214.94` vs. `525.85 ms/img` | `256.39` vs. `452.88` (RTX 3090) | `CTC < AR` (`2.45×`) | descriptive | ✔ |

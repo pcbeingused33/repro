@@ -20,3 +20,4 @@
 
 ## Out of Scope
 - Full 400,000-compound sweep (~250 GPU-h), GNINA baseline, multi-pose strategies (`Top-3`/`Top-5`), and post-v1 `bioir` backend.
+- **Correction (2026-12-27)**: O3 is `✘` on the pre-registered end-to-end threshold (`3.91×` / `5.06×` against `≥ 4×` / `≥ 6×`); the score-only comparison that was marked `✔` is a different metric and is now `≈`.

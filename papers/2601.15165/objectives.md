@@ -37,3 +37,4 @@ Run unmodified `eval.py` over the complete official evaluation datasets (`datase
 - **O1b (`MATH-500`, 500/500)**: Completed (`✔`), **`44.00%`** (`220/500`) vs. `45.1%` (`Δ = −1.10 pp`, within `±2.0 pp`) in `22,928.0 s` on Colab L4.
 - **O1c (`MBPP`)**: Interrupted at ~2 h by Colab L4 VM recycling (`HTTP 404`, `—`); subsequent A100 and G4 attempts returned `HTTP 503`.
 - **O1d (`GSM8K`) & A1**: Not executed (`—`).
+- **Correction (2026-12-27)**: O1a changes from ✔ to ≈, because the script and log that generated its completions were not kept.

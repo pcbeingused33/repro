@@ -21,7 +21,9 @@
 - **Colab GPU consumption**: `NVIDIA L4`, **`5.90` actual compute units** across all runs and environment debugging (~`2.4` units/h; ~`2.45 h` cumulative VM time, of which `51.6 min` for the final staged run).
 
 ## Results
-The paper's core claims reproduce within tolerance: O1 matches published Mean AP to the third decimal across all 6 methods on ~400k compounds; O2 on `588689` (`3EVG`) reproduces `Cycle=5` and `Cycle=1` ROC-AUC, strong ligand-level correlation (`ρ = 0.795`), and clear enrichment over AutoDock Vina; O3 confirms the GPU scoring speedup and confirms §3.1's observation that Vina CPU docking becomes the bottleneck with fewer CPU cores. The second tested assay (`434954-2097` / `1J1B`) could not run without patching `src/` due to a Meeko 0.7.1 error on the Boltz-2 predicted receptor.
+**Correction (2026-12-27):** the O3 speedup did not meet the threshold we fixed before running. That threshold (`≥ 4×` for `Cycle=5`, `≥ 6×` for `Cycle=1`) was written "accounting for fewer Colab CPUs (12 vs. 48)", so it applies to the paper's own metric, total runtime per ligand including Vina docking. End to end we measured `3.91×` and `5.06×` (`n=59`), below both. The `✔` was given to a GPU-score-only comparison, which leaves Vina out and is not the check we had set; that row is now `≈` and the end-to-end row is `✘`. O2 also covered one of the two planned assays. The numbers are unchanged, and the paper's qualitative claim (GPU scoring is much faster, and Vina becomes the bottleneck with fewer CPUs) still holds.
+
+O1 matches published Mean AP to the third decimal across all 6 methods on ~400k compounds; O2 on `588689` (`3EVG`) reproduces `Cycle=5` and `Cycle=1` ROC-AUC, strong ligand-level correlation (`ρ = 0.795`), and clear enrichment over AutoDock Vina; O3 confirms the GPU scoring speedup and confirms §3.1's observation that Vina CPU docking becomes the bottleneck with fewer CPU cores. The second tested assay (`434954-2097` / `1J1B`) could not run without patching `src/` due to a Meeko 0.7.1 error on the Boltz-2 predicted receptor.
 
 | Claim | Published | Obtained | Verdict |
 | --- | --- | --- | --- |
@@ -32,8 +34,8 @@ The paper's core claims reproduce within tolerance: O1 matches published Mean AP
 | **O2** `588689` (`3EVG`, `n=59`): ligand-level correlation (`Cycle=5` / `Cycle=1`) | `ρ ≥ 0.70` (target threshold) | `C5`: Spearman `0.7950`, Pearson `0.8252`; `C1`: Spearman `0.7240`, Pearson `0.7636` | ✔ |
 | **O2** `588689` (`3EVG`, `n=59`): gain over AutoDock Vina | `+0.227` AUC (`0.779` vs. `0.552`) | `+0.137` AUC (`0.761` vs. `0.624`; Vina Spearman `0.9068`) | ✔ |
 | **O2** `434954-2097` (`1J1B`): end-to-end with Boltz-2 predicted receptor | `0.88` AUC | Failed in `mk_prepare_receptor.py` (Meeko `RuntimeError` at `A:12`–`A:96`) | — |
-| **O3** GPU scoring speedup vs. Boltz-2 (`3EVG`, L4, `n=8` / amortized `n=59`) | `7.3×` (`C5`) / `11.8×` (`C1`) on H100 + 48 CPU | Score-only: `6.33×`–`8.9×` (`C5`, `5.13 s`/lig GPU) and `9.29×`–`19.2×` (`C1`, `1.88 s`/lig GPU) vs. Boltz-2 (`64.81 s`/lig) | ✔ |
-| **O3** End-to-end speedup incl. Vina (12 Colab vCPU vs. 48 CPU in paper) | `7.3×` (`C5`) / `11.8×` (`C1`), Vina `0.8 s`/lig | `3.91×` (`C5`, `16.56 s`/lig) / `5.06×` (`C1`, `~12.8 s`/lig) on `n=59` (`3.11×`/`3.69×` on `n=8`); Vina `~9.4–10.6 s`/lig on 12 CPUs | ≈ |
+| **O3** GPU scoring speedup vs. Boltz-2 (`3EVG`, L4, `n=8` / amortized `n=59`) | `7.3×` (`C5`) / `11.8×` (`C1`) on H100 + 48 CPU | Score-only: `6.33×`–`8.9×` (`C5`, `5.13 s`/lig GPU) and `9.29×`–`19.2×` (`C1`, `1.88 s`/lig GPU) vs. Boltz-2 (`64.81 s`/lig) | ≈ |
+| **O3** End-to-end speedup incl. Vina (12 Colab vCPU vs. 48 CPU in paper) | `7.3×` (`C5`) / `11.8×` (`C1`), Vina `0.8 s`/lig | `3.91×` (`C5`, `16.56 s`/lig) / `5.06×` (`C1`, `~12.8 s`/lig) on `n=59` (`3.11×`/`3.69×` on `n=8`); Vina `~9.4–10.6 s`/lig on 12 CPUs | ✘ |
 | **O3 extra** Unit test suite & `sample/CDK2` smoke test | — | `151 passed, 7 skipped` (`6.62 s`) · `sample/CDK2`: `5/5` (`163.1 s`, `rc=0`) | ✔ |
 
 ## Paper vs. Code Differences & Setup Notes
