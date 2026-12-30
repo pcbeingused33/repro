@@ -4,12 +4,14 @@
 - **Upstream repository**: [facebookresearch/flex@a00ac13](https://github.com/facebookresearch/flex/tree/a00ac13105e5945203ca5d71eb748c8746376f80) (unmodified; `git diff` empty)
 - **Pre-registered objectives**: [objectives.md](objectives.md)
 - **Verdict**: **R3**
-- **Compute**: Google Colab NVIDIA L4 22 GB (`~10.6` Colab units; `3h 47m` main run + `0.30` u. initial `ninja` failure)
+- **Compute**: Google Colab NVIDIA L4 22 GB (`~10.6` Colab units; `3h 47m` main run + `0.30` u. for a first run that stopped because `ninja` was not on `PATH`)
 - **Authors notified**: [facebookresearch/FLEx#4](https://github.com/facebookresearch/FLEx/issues/4)
 
 ## Results
 
-Unmodified `facebookresearch/flex@a00ac13` (`Qwen/Qwen3-4B`, `vllm==0.23.0`, `torch==2.11.0+cu130`, `transformers==5.12.0`, Colab L4 22 GB) reproduces all **3/3 engine-matched IFBench (`300/300`)** Table 1 arms within pre-registered `±4.0 pp` tolerances and preserves `FLEx > pass@8 > rev@8` (✔): **`flex8` = `48.67%`** (`146/300`, vs. `46.00%`, `Δ = +2.67 pp`), **`pass8 --force_flex_engine` = `43.00%`** (`129/300`, vs. `44.00%`, `Δ = −1.00 pp`), and **`rev8 --force_flex_engine` = `36.67%`** (`110/300`, vs. `36.83%`, `Δ = −0.16 pp`). The `O2` AIME 2025 probe (`max_model_len=163840`) requires `22.5 GiB` KV cache vs. `10.82 GiB` available on 22 GB L4 (`—`). Reports `ninja` omitted from `requirements.txt` (`FileNotFoundError: 'ninja'` in `flashinfer` on fresh containers).
+**Correction (2026-12-30):** this report said that `requirements.txt` omits `ninja`. That was wrong. `vllm==0.23.0` and `flashinfer-python==0.6.12` both declare it, and resolving the unmodified `requirements.txt` gives `ninja==1.13.2`. The likely cause of the first failure is on our side: our launcher called the virtualenv's `python` by its full path without activating the environment, so `venv/bin` was not on `PATH`. The line about `ninja` in the execution notes of [objectives.md](objectives.md) has the same mistake and is kept as written. The measured numbers and the R3 verdict do not change.
+
+Unmodified `facebookresearch/flex@a00ac13` (`Qwen/Qwen3-4B`, `vllm==0.23.0`, `torch==2.11.0+cu130`, `transformers==5.12.0`, Colab L4 22 GB) reproduces all **3/3 engine-matched IFBench (`300/300`)** Table 1 arms within pre-registered `±4.0 pp` tolerances and preserves `FLEx > pass@8 > rev@8` (✔): **`flex8` = `48.67%`** (`146/300`, vs. `46.00%`, `Δ = +2.67 pp`), **`pass8 --force_flex_engine` = `43.00%`** (`129/300`, vs. `44.00%`, `Δ = −1.00 pp`), and **`rev8 --force_flex_engine` = `36.67%`** (`110/300`, vs. `36.83%`, `Δ = −0.16 pp`). The `O2` AIME 2025 probe (`max_model_len=163840`) requires `22.5 GiB` KV cache vs. `10.82 GiB` available on 22 GB L4 (`—`).
 
 ### Table 1 Comparison — `Qwen/Qwen3-4B` on IFBench (`300/300` tasks, `seed=42`, `k=8`, `temp=0.7`)
 
@@ -31,7 +33,7 @@ The per-turn pass rates in [logs/flex_summary.json](logs/flex_summary.json) conf
 - **FLEx (`flex8`)** maintains positive solve probability across every turn (`10.80% → 4.21% → 4.95% → 4.62% → 1.21% → 3.68% → 1.91%`), solving 59 additional tasks across turns 1–7 (`87 → 146`).
 
 ### Setup & Packaging Notes
-1. **Missing `ninja` dependency in `requirements.txt`**: On a fresh Colab L4 container without a system `ninja` binary, running `vllm==0.23.0` (`flashinfer`) fails immediately with `FileNotFoundError: [Errno 2] No such file or directory: 'ninja'`. Installing `ninja` into the virtualenv (and ensuring `venv/bin` is on `PATH`) resolves the error with zero edits to upstream files.
+1. **`ninja` must be on `PATH`** *(corrected 2026-12-30)*: `requirements.txt` already installs `ninja` through `vllm` and `flashinfer-python`, but `flashinfer` calls it as a program. Our first run used `venv/bin/python` without activating the environment and failed with `FileNotFoundError: [Errno 2] No such file or directory: 'ninja'`. The run that worked both added `venv/bin` to `PATH` and installed `ninja` explicitly, so our logs do not separate the two. Activating the environment, as `REPRODUCE.md` says, should be enough.
 2. **CUDA 13 wheel variance (`REPRODUCE.md`)**: As noted in the repository's `REPRODUCE.md`, PyPI `torch==2.11.0` ships `+cu130` rather than `+cu128`, drawing different sampling trajectories while remaining within `±2.67 pp` of all three published Table 1 numbers.
 3. **AIME 2025 VRAM requirement**: Serving `Qwen/Qwen3-4B` with `--max_model_len 163840` requires `22.5 GiB` of KV cache alone (vLLM reports `10.82 GiB` available on a 22 GB L4, maximum sequence length `78,784`), so `O2` requires an A100-40GB / H100 / multi-GPU host.
 
