@@ -3,11 +3,24 @@
 - **Paper**: *OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems* (Xingsong Ye, Yongkun Du, Yuchen Su, Yanglin Huang, Zhixian Li, Cong Xu, Leyu Zhou, Conghan Yue, Zuxuan Wu, Yu-Gang Jiang, Zhineng Chen — Fudan University, [arXiv:2612.19433](https://arxiv.org/abs/2612.19433))
 - **Upstream repository & models**: [YesianRohn/OpenOCRv2@5cc8be2](https://github.com/YesianRohn/OpenOCRv2/tree/5cc8be29cb89cf25d99272f8b5d50d8c647ab041) · Hugging Face weights [Yesianrohn/OpenOCRv2](https://huggingface.co/Yesianrohn/OpenOCRv2) · Official evaluator [Yesianrohn/OpenOCRv2-Eval](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval) (all unmodified)
 - **Pre-registered objectives**: [objectives.md](objectives.md)
-- **Verdict**: **R3 partial** *(CC-OCR 4,250/4,250 AR & CTC + ICDAR Series NSES 2,893/2,893 + Table 2 params ✔; ICDAR word-level Hmean ≈ due to unreleased word-splitter)*
+- **Verdict**: **R3** *(CC-OCR 4,250/4,250 AR & CTC, ICDAR Series Hmean and NSES 2,893/2,893, and Table 2 params ✔; ICDAR Hmean needs the word adapter the authors posted in [OpenOCRv2#3](https://github.com/YesianRohn/OpenOCRv2/issues/3))*
 - **Compute**: Local NVIDIA GeForce RTX 5060 Ti 8 GB (`0` Colab units; offline GPU evaluation across `14,286` inferences)
 - **Authors notified**: [YesianRohn/OpenOCRv2#3](https://github.com/YesianRohn/OpenOCRv2/issues/3)
 
 ## Results
+
+**Update (2026-12-30):** the authors posted the adapter they used for Tables 5 and 6 (oriented `region["quad"]`, lines split at whitespace on `ICDAR 2013`, `ICDAR 2015` and `HierText`). We ran ICDAR Series again with it, on all `2,893` images and with the same evaluator ([scripts/run_icdar_words.py](scripts/run_icdar_words.py)):
+
+| Dataset | `AR` Hmean (measured / paper) | `CTC` Hmean (measured / paper) |
+| --- | :---: | :---: |
+| `ICDAR 2013` | `77.82` / `77.88` | `78.12` / `78.10` |
+| `ICDAR 2015` | `61.14` / `61.08` | `60.77` / `60.88` |
+| `SROIE` | `79.15` / `79.19` | `76.99` / `77.02` |
+| `HierText` | `44.71` / `44.72` | `44.46` / `44.45` |
+| `MapText` | `17.52` / `17.49` | `17.10` / `17.10` |
+| **5-dataset mean** | **`56.07` / `56.07`** ✔ | **`55.49` / `55.51`** ✔ |
+
+`NSES` is unchanged (`93.22` / `92.86`). Both means are inside the `±1.5 pp` fixed before the first run, so every metric we set out to check now passes and the verdict moves from R3 partial to R3. The adapter is in the issue, not in the released package: the raw output of `det.ocr()` still scores `39.63` / `38.77`. The visual-gap splitter we asked for below was the wrong explanation; the authors used it only in Appendix F. Logs: [logs/scores_icdar_words_ar.json](logs/scores_icdar_words_ar.json), [logs/scores_icdar_words_ctc.json](logs/scores_icdar_words_ctc.json). The rest of this report is kept as it was.
 
 **Correction (2026-12-27):** the two `ICDAR Series Hmean` rows were marked `≈` and are now `✘`. The criterion we fixed before running set `±1.5 pp` and defined no `≈` category; those rows miss it by `16.44 pp` and `16.74 pp`. The explanation below (the authors' archived predictions are word-split, and no word-splitter is released) still stands, but it is an explanation, not a pass. Note also that our word-split diagnostic recovers about `10.7 pp` of the gap and leaves `~5.8 pp` unexplained, and that the latency figures compare different image sets (`5,482` images timed for `CTC`, per `logs/openocrv2_summary.json`). The verdict stays at R3 partial, carried by `CC-OCR`, `NSES` and the parameter counts.
 
